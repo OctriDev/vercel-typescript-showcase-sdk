@@ -133,16 +133,16 @@ export const checkGetMicrofrontendsInGroupResponseProjectsItemCreator: ResponseC
 };
 
 export type GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyDeploymentSourcesItemEnvironmentsItem =
-    | {
-        target: "preview" | "production" | (string & {});
-        type: "system";
-        [key: string]: any;
-      }
-    | {
-        environmentId: string;
-        type: "custom";
-        [key: string]: any;
-      };
+  | {
+      target: "preview" | "production" | (string & {});
+      type: "system";
+      [key: string]: any;
+    }
+  | {
+      environmentId: string;
+      type: "custom";
+      [key: string]: any;
+    };
 
 /** Checks a {@link GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyDeploymentSourcesItemEnvironmentsItem} as the API sent it. */
 export const checkGetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyDeploymentSourcesItemEnvironmentsItem: ResponseCheck =
@@ -162,16 +162,16 @@ export const checkGetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyDe
   };
 
 export type GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyGitSourcesItemEnvironmentsItem =
-    | {
-        target: "preview" | "production" | (string & {});
-        type: "system";
-        [key: string]: any;
-      }
-    | {
-        environmentId: string;
-        type: "custom";
-        [key: string]: any;
-      };
+  | {
+      target: "preview" | "production" | (string & {});
+      type: "system";
+      [key: string]: any;
+    }
+  | {
+      environmentId: string;
+      type: "custom";
+      [key: string]: any;
+    };
 
 /** Checks a {@link GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyGitSourcesItemEnvironmentsItem} as the API sent it. */
 export const checkGetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyGitSourcesItemEnvironmentsItem: ResponseCheck =
