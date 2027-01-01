@@ -114,9 +114,6 @@ export function editRoute(
       check?: boolean;
       continue?: boolean;
       dest?: string;
-      /**
-       * Typed representation of the `EditRouteResponseRouteRouteDestination` API schema.
-       */
       destination?: EditRouteResponseRouteRouteDestination;
       env?: string[];
       has?: EditRouteResponseRouteRouteHasItem[];
@@ -251,9 +248,6 @@ export function editRoute(
             check?: boolean;
             continue?: boolean;
             dest?: string;
-            /**
-             * Typed representation of the `EditRouteResponseRouteRouteDestination` API schema.
-             */
             destination?: EditRouteResponseRouteRouteDestination;
             env?: string[];
             has?: EditRouteResponseRouteRouteHasItem[];
@@ -368,9 +362,9 @@ export function editRoute(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["version"]);
           checkField(value, path, "route", (value, path) => {
             requireFields(value, path, ["id", "name", "route"]);

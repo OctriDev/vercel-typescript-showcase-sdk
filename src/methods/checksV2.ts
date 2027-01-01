@@ -72,9 +72,6 @@ export function listProjectChecks(
     ownerId: string;
     projectId: string;
     requires: "build-ready" | "deployment-url" | "none" | (string & {});
-    /**
-     * Typed representation of the `ListProjectChecksResponseChecksItemSource` API schema.
-     */
     source: ListProjectChecksResponseChecksItemSource;
     sourceIntegrationConfigurationId?: string;
     sourceKind: "git-provider" | "integration" | "vercel" | "webhook" | (string & {});
@@ -105,9 +102,6 @@ export function listProjectChecks(
           ownerId: string;
           projectId: string;
           requires: "build-ready" | "deployment-url" | "none" | (string & {});
-          /**
-           * Typed representation of the `ListProjectChecksResponseChecksItemSource` API schema.
-           */
           source: ListProjectChecksResponseChecksItemSource;
           sourceIntegrationConfigurationId?: string;
           sourceKind: "git-provider" | "integration" | "vercel" | "webhook" | (string & {});
@@ -130,9 +124,9 @@ export function listProjectChecks(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["availableNativeChecks", "checks"]);
           checkItems(value, path, "checks", (value, path) => {
             requireFields(value, path, [
@@ -186,8 +180,6 @@ export interface CreateProjectCheckParams {
  *
  * @param teamId - The Team identifier to perform the request on behalf of.
  * @param slug - The Team slug to perform the request on behalf of.
- * @param source - Typed representation of the `CreateProjectCheckRequestSource`
- *   API schema.
  */
 export function createProjectCheck(
   config: ClientConfig,
@@ -221,9 +213,6 @@ export function createProjectCheck(
   ownerId: string;
   projectId: string;
   requires: "build-ready" | "deployment-url" | "none" | (string & {});
-  /**
-   * Typed representation of the `CreateProjectCheckResponseSource` API schema.
-   */
   source: CreateProjectCheckResponseSource;
   sourceIntegrationConfigurationId?: string;
   sourceKind: "git-provider" | "integration" | "vercel" | "webhook" | (string & {});
@@ -250,9 +239,6 @@ export function createProjectCheck(
         ownerId: string;
         projectId: string;
         requires: "build-ready" | "deployment-url" | "none" | (string & {});
-        /**
-         * Typed representation of the `CreateProjectCheckResponseSource` API schema.
-         */
         source: CreateProjectCheckResponseSource;
         sourceIntegrationConfigurationId?: string;
         sourceKind: "git-provider" | "integration" | "vercel" | "webhook" | (string & {});
@@ -282,9 +268,9 @@ export function createProjectCheck(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, [
             "blocks",
             "createdAt",
@@ -342,9 +328,6 @@ export function getProjectCheck(
   ownerId: string;
   projectId: string;
   requires: "build-ready" | "deployment-url" | "none" | (string & {});
-  /**
-   * Typed representation of the `GetProjectCheckResponseSource` API schema.
-   */
   source: GetProjectCheckResponseSource;
   sourceIntegrationConfigurationId?: string;
   sourceKind: "git-provider" | "integration" | "vercel" | "webhook" | (string & {});
@@ -371,9 +354,6 @@ export function getProjectCheck(
         ownerId: string;
         projectId: string;
         requires: "build-ready" | "deployment-url" | "none" | (string & {});
-        /**
-         * Typed representation of the `GetProjectCheckResponseSource` API schema.
-         */
         source: GetProjectCheckResponseSource;
         sourceIntegrationConfigurationId?: string;
         sourceKind: "git-provider" | "integration" | "vercel" | "webhook" | (string & {});
@@ -393,9 +373,9 @@ export function getProjectCheck(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, [
             "blocks",
             "createdAt",
@@ -477,9 +457,6 @@ export function updateProjectCheck(
   ownerId: string;
   projectId: string;
   requires: "build-ready" | "deployment-url" | "none" | (string & {});
-  /**
-   * Typed representation of the `UpdateProjectCheckResponseSource` API schema.
-   */
   source: UpdateProjectCheckResponseSource;
   sourceIntegrationConfigurationId?: string;
   sourceKind: "git-provider" | "integration" | "vercel" | "webhook" | (string & {});
@@ -506,9 +483,6 @@ export function updateProjectCheck(
         ownerId: string;
         projectId: string;
         requires: "build-ready" | "deployment-url" | "none" | (string & {});
-        /**
-         * Typed representation of the `UpdateProjectCheckResponseSource` API schema.
-         */
         source: UpdateProjectCheckResponseSource;
         sourceIntegrationConfigurationId?: string;
         sourceKind: "git-provider" | "integration" | "vercel" | "webhook" | (string & {});
@@ -536,9 +510,9 @@ export function updateProjectCheck(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, [
             "blocks",
             "createdAt",
@@ -600,9 +574,9 @@ export function deleteProjectCheck(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["success"]);
         }),
       ),
@@ -651,9 +625,9 @@ export function listCheckRuns(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["runs"]);
           checkItems(value, path, "runs", checkListCheckRunsResponseRunsItem);
         }),
@@ -701,9 +675,9 @@ export function listDeploymentCheckRuns(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["runs"]);
           checkItems(value, path, "runs", checkListDeploymentCheckRunsResponseRunsItem);
         }),
@@ -752,8 +726,10 @@ export function createDeploymentCheckRun(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () => checkResponse(_resp.data, checkCreateDeploymentCheckRunResponse)),
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, checkCreateDeploymentCheckRunResponse),
+      ),
   );
 }
 
@@ -794,8 +770,8 @@ export function getDeploymentCheckRun(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () => checkResponse(_resp.data, checkGetDeploymentCheckRunResponse)),
+    (response) =>
+      sdkDecode(response, () => checkResponse(response.data, checkGetDeploymentCheckRunResponse)),
   );
 }
 
@@ -849,7 +825,7 @@ export function updateDeploymentCheckRun(
 ): SdkPromise<UpdateDeploymentCheckRunResponse> {
   return sdkPromise(
     async () => {
-      if (externalUrl != null) {
+      if (externalUrl !== undefined) {
         validatePattern("externalUrl", externalUrl, "^https?://|^sso:");
         validateUri("externalUrl", externalUrl);
       }
@@ -876,8 +852,10 @@ export function updateDeploymentCheckRun(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () => checkResponse(_resp.data, checkUpdateDeploymentCheckRunResponse)),
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, checkUpdateDeploymentCheckRunResponse),
+      ),
   );
 }
 

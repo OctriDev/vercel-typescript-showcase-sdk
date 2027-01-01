@@ -256,9 +256,9 @@ export function getDomains(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["domain"]);
           checkField(value, path, "domain", (value, path) => {
             requireFields(value, path, [
@@ -543,9 +543,9 @@ export function listDomains(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["domains", "pagination"]);
           checkItems(value, path, "domains", (value, path) => {
             requireFields(value, path, [

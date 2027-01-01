@@ -92,9 +92,6 @@ export function getVercelCiTaskLogs(
     taskDefinitionId: string;
     taskName: string;
     taskRunAttempt?: number;
-    /**
-     * Typed representation of the `GetVercelCiTaskLogsResponseTasksItemConclusion` API schema.
-     */
     conclusion?: GetVercelCiTaskLogsResponseTasksItemConclusion;
     lines: {
       level: string;
@@ -112,19 +109,19 @@ export function getVercelCiTaskLogs(
 }> {
   return sdkPromise(
     async () => {
-      if (task != null) {
+      if (task !== undefined) {
         validateItems("task", task, { min: 1 });
       }
 
-      if (conclusion != null) {
+      if (conclusion !== undefined) {
         validateItems("conclusion", conclusion, { min: 1 });
       }
 
-      if (level != null) {
+      if (level !== undefined) {
         validateItems("level", level, { min: 1 });
       }
 
-      if (search != null) {
+      if (search !== undefined) {
         validateLength("search", search, { max: 256 });
       }
 
@@ -136,9 +133,6 @@ export function getVercelCiTaskLogs(
           taskDefinitionId: string;
           taskName: string;
           taskRunAttempt?: number;
-          /**
-           * Typed representation of the `GetVercelCiTaskLogsResponseTasksItemConclusion` API schema.
-           */
           conclusion?: GetVercelCiTaskLogsResponseTasksItemConclusion;
           lines: {
             level: string;
@@ -177,9 +171,9 @@ export function getVercelCiTaskLogs(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["tasks", "hasMore"]);
           checkItems(value, path, "tasks", (value, path) => {
             requireFields(value, path, [
@@ -269,7 +263,7 @@ export function getVercelCiJobRunLogs(
 }> {
   return sdkPromise(
     async () => {
-      if (level != null) {
+      if (level !== undefined) {
         validateItems("level", level, { min: 1 });
       }
 
@@ -307,9 +301,9 @@ export function getVercelCiJobRunLogs(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["lines"]);
           checkItems(value, path, "lines", (value, path) => {
             requireFields(value, path, ["level", "timestamp", "message"]);
@@ -392,7 +386,7 @@ export function getVercelCiTaskRunLogs(
 }> {
   return sdkPromise(
     async () => {
-      if (level != null) {
+      if (level !== undefined) {
         validateItems("level", level, { min: 1 });
       }
 
@@ -432,9 +426,9 @@ export function getVercelCiTaskRunLogs(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["lines"]);
           checkItems(value, path, "lines", (value, path) => {
             requireFields(value, path, ["level", "timestamp", "message"]);

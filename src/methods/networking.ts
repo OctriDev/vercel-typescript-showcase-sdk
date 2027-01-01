@@ -58,7 +58,7 @@ export function listNetworks(
 ): SdkPromise<SdkResource<Network>[]> {
   return sdkPromise(
     async () => {
-      if (search != null) {
+      if (search !== undefined) {
         validateLength("search", search, { max: 255 });
       }
 
@@ -84,14 +84,14 @@ export function listNetworks(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResources(
-        sdkDecode(_resp, () =>
-          checkResponse(_resp.data, (value, path) => {
+        sdkDecode(response, () =>
+          checkResponse(response.data, (value, path) => {
             checkEach(value, path, checkNetwork);
           }),
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -127,7 +127,7 @@ export function createNetwork(
     async () => {
       validateLength("name", name, { max: 255 });
 
-      if (awsAvailabilityZoneIds != null) {
+      if (awsAvailabilityZoneIds !== undefined) {
         validateItems("awsAvailabilityZoneIds", awsAvailabilityZoneIds, { min: 2, max: 2 });
       }
 
@@ -150,10 +150,10 @@ export function createNetwork(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkNetwork)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkNetwork)),
+        response.data,
       ),
   );
 }
@@ -242,10 +242,10 @@ export function updateNetwork(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkNetwork)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkNetwork)),
+        response.data,
       ),
   );
 }
@@ -286,10 +286,10 @@ export function readNetwork(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkNetwork)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkNetwork)),
+        response.data,
       ),
   );
 }
@@ -365,10 +365,10 @@ export function createPrivateLinkEndpoint(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkPrivateLinkEndpoint)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkPrivateLinkEndpoint)),
+        response.data,
       ),
   );
 }
@@ -410,14 +410,14 @@ export function listPrivateLinkEndpoints(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
-        sdkDecode(_resp, () =>
-          checkResponse(_resp.data, (value, path) => {
+        sdkDecode(response, () =>
+          checkResponse(response.data, (value, path) => {
             checkEach(value, path, checkPrivateLinkEndpoint);
           }),
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -461,10 +461,10 @@ export function readPrivateLinkEndpoint(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkPrivateLinkEndpoint)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkPrivateLinkEndpoint)),
+        response.data,
       ),
   );
 }
@@ -544,7 +544,7 @@ export function updatePrivateLinkEndpoint(
 ): SdkPromise<SdkResource<PrivateLinkEndpoint>> {
   return sdkPromise(
     async () => {
-      if (name != null) {
+      if (name !== undefined) {
         validateLength("name", name, { max: 255 });
       }
 
@@ -566,10 +566,10 @@ export function updatePrivateLinkEndpoint(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkPrivateLinkEndpoint)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkPrivateLinkEndpoint)),
+        response.data,
       ),
   );
 }
@@ -618,7 +618,7 @@ export function updateStaticIps(
 > {
   return sdkPromise(
     async () => {
-      if (regions != null) {
+      if (regions !== undefined) {
         validateItems("regions", regions, { min: 0, max: 3 });
       }
 
@@ -656,9 +656,9 @@ export function updateStaticIps(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           checkEach(value, path, (value, path) => {
             requireFields(value, path, [
               "buildsEnabled",

@@ -53,6 +53,6 @@ export function getContactInfoSchema(
         },
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }

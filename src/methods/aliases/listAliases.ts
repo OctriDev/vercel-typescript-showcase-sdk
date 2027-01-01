@@ -519,9 +519,9 @@ export function listAliases(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["aliases", "pagination"]);
           checkItems(value, path, "aliases", (value, path) => {
             requireFields(value, path, ["alias", "created", "uid"]);

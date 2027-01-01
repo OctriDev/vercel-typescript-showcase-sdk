@@ -3,21 +3,9 @@
 
 import { type ResponseCheck, checkField, checkFirstFit, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `GetVercelCiInvocationTreeInternalServerError` API schema.
- */
 export interface GetVercelCiInvocationTreeInternalServerError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };
@@ -32,21 +20,9 @@ export const checkGetVercelCiInvocationTreeInternalServerError: ResponseCheck = 
   });
 };
 
-/**
- * Typed representation of the `GetVercelCiInvocationTreePermissionDeniedError` API schema.
- */
 export interface GetVercelCiInvocationTreePermissionDeniedError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };
@@ -61,29 +37,11 @@ export const checkGetVercelCiInvocationTreePermissionDeniedError: ResponseCheck 
   });
 };
 
-/**
- * Typed representation of the `GetVercelCiInvocationTreeRateLimitError` API schema.
- */
 export interface GetVercelCiInvocationTreeRateLimitError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
     name: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
-    /**
-     * Required `number` value serialized in the `limit` wire field.
-     */
     limit: number;
     [key: string]: any;
   };
@@ -233,21 +191,9 @@ export const checkGetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompleted
     }
   };
 
-/**
- * Typed representation of the `GetVercelCiInvocationTreeUnauthorizedError` API schema.
- */
 export interface GetVercelCiInvocationTreeUnauthorizedError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };

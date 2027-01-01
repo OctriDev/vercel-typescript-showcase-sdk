@@ -6,195 +6,75 @@ import type { DeploymentCheckUpdatedPayload } from "./user-list-user-events";
 export type UserEventPayload =
   | { [key: string]: unknown }
   | {
-      /**
-       * Required enumerated value serialized in the `enabled` wire field.
-       */
       enabled: boolean;
-      /**
-       * Required enumerated value serialized in the `slackConfigured` wire field.
-       */
       slackConfigured: boolean;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `action` wire field.
-       */
       action: "archived" | "created" | "deleted" | "unarchived" | "updated" | (string & {});
-      /**
-       * Required `string` value serialized in the `id` wire field.
-       */
       id: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
-      /**
-       * Required `string` value serialized in the `slug` wire field.
-       */
       slug: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `action` wire field.
-       */
       action: "created" | "deleted" | "transitioned" | "updated" | (string & {});
-      /**
-       * Required `string` value serialized in the `id` wire field.
-       */
       id: string;
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
-      /**
-       * Required `string` value serialized in the `slug` wire field.
-       */
       slug: string;
-      /**
-       * Required `string` value serialized in the `state` wire field.
-       */
       state: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `action` wire field.
-       */
       action: "added" | "deleted" | "rotated" | (string & {});
-      /**
-       * Required `string` value serialized in the `environment` wire field.
-       */
       environment: string;
-      /**
-       * Optional `string` value serialized in the `label` wire field.
-       */
       label?: string;
-      /**
-       * Optional `string` value serialized in the `projectId` wire field.
-       */
       projectId?: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `action` wire field.
-       */
       action: "read" | (string & {});
-      /**
-       * Required array value serialized in the `environment` wire field.
-       */
       environment: string[];
-      /**
-       * Optional `string` value serialized in the `projectId` wire field.
-       */
       projectId?: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `policyId` wire field.
-       */
       policyId: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `boardId` wire field.
-       */
       boardId: string;
-      /**
-       * Required `string` value serialized in the `operationId` wire field.
-       */
       operationId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `boardId` wire field.
-       */
       boardId: string;
-      /**
-       * Required `string` value serialized in the `operationId` wire field.
-       */
       operationId: string;
-      /**
-       * Required `string` value serialized in the `spaceId` wire field.
-       */
       spaceId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `boardId` wire field.
-       */
       boardId: string;
-      /**
-       * Required array value serialized in the `fields` wire field.
-       */
       fields: string[];
-      /**
-       * Required `string` value serialized in the `operationId` wire field.
-       */
       operationId: string;
-      /**
-       * Required `string` value serialized in the `spaceId` wire field.
-       */
       spaceId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `boardId` wire field.
-       */
       boardId: string;
-      /**
-       * Required `string` value serialized in the `operationId` wire field.
-       */
       operationId: string;
-      /**
-       * Required enumerated value serialized in the `visibility` wire field.
-       */
       visibility: "private" | "team" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `operationId` wire field.
-       */
       operationId: string;
-      /**
-       * Required `string` value serialized in the `schemaId` wire field.
-       */
       schemaId: string;
       [key: string]: any;
     }
@@ -215,13 +95,7 @@ export type UserEventPayload =
        * Present when `provider` is "stripe".
        */
       stripeOrganisation?: string;
-      /**
-       * Required `string` value serialized in the `accountRequestId` wire field.
-       */
       accountRequestId: string;
-      /**
-       * Required `string` value serialized in the `teamId` wire field.
-       */
       teamId: string;
       [key: string]: any;
     }
@@ -242,9 +116,6 @@ export type UserEventPayload =
        * Present when `provider` is "stripe".
        */
       stripeOrganisation?: string;
-      /**
-       * Required `string` value serialized in the `teamId` wire field.
-       */
       teamId: string;
       [key: string]: any;
     }
@@ -265,13 +136,7 @@ export type UserEventPayload =
        * Present when `provider` is "stripe".
        */
       stripeOrganisation?: string;
-      /**
-       * Required `string` value serialized in the `teamId` wire field.
-       */
       teamId: string;
-      /**
-       * Required `string` value serialized in the `teamSlug` wire field.
-       */
       teamSlug: string;
       [key: string]: any;
     }
@@ -292,13 +157,7 @@ export type UserEventPayload =
        * Present when `provider` is "stripe".
        */
       stripeOrganisation?: string;
-      /**
-       * Required `string` value serialized in the `blockCode` wire field.
-       */
       blockCode: string;
-      /**
-       * Required `string` value serialized in the `reason` wire field.
-       */
       reason: string;
       [key: string]: any;
     }
@@ -315,13 +174,7 @@ export type UserEventPayload =
        * Present when `provider` is "stripe". Equivalent to `providerAccount`.
        */
       stripeAccount?: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Required `string` value serialized in the `resourceId` wire field.
-       */
       resourceId: string;
       [key: string]: any;
     }
@@ -342,21 +195,12 @@ export type UserEventPayload =
        * Present when `provider` is "stripe".
        */
       stripeOrganisation?: string;
-      /**
-       * Required `string` value serialized in the `teamId` wire field.
-       */
       teamId: string;
       /**
        * Okta user id.
        */
       actorId: string;
-      /**
-       * Optional `string` value serialized in the `actorName` wire field.
-       */
       actorName?: string;
-      /**
-       * Required enumerated value serialized in the `actorType` wire field.
-       */
       actorType: "admin" | (string & {});
       [key: string]: any;
     }
@@ -377,109 +221,46 @@ export type UserEventPayload =
        * Present when `provider` is "stripe".
        */
       stripeOrganisation?: string;
-      /**
-       * Required enumerated value serialized in the `fromPlan` wire field.
-       */
       fromPlan: "hobby" | "pro" | (string & {});
-      /**
-       * Required `string` value serialized in the `resourceId` wire field.
-       */
       resourceId: string;
-      /**
-       * Required `string` value serialized in the `teamId` wire field.
-       */
       teamId: string;
-      /**
-       * Required enumerated value serialized in the `toPlan` wire field.
-       */
       toPlan: "hobby" | "pro" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `accessPolicy` wire field.
-       */
       accessPolicy: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `accessPolicy` wire field.
-       */
       accessPolicy: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
-      /**
-       * Optional `string` value serialized in the `previousName` wire field.
-       */
       previousName?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `accessPolicy` wire field.
-       */
       accessPolicy: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `member` wire field.
-       */
       member: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required enumerated value serialized in the `kind` wire field.
-         */
         kind: "project" | "team" | "user" | (string & {});
-        /**
-         * Optional `string` value serialized in the `name` wire field.
-         */
         name?: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `apiKey` wire field.
-       */
       apiKey: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
@@ -490,17 +271,11 @@ export type UserEventPayload =
        * aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`.
        */
       budget?: {
-        /**
-         * Optional array value serialized in the `alertThresholds` wire field.
-         */
         alertThresholds?: number[];
         /**
          * Spend cap, in dollars.
          */
         limitAmount: number;
-        /**
-         * Required enumerated value serialized in the `refreshPeriod` wire field.
-         */
         refreshPeriod: "daily" | "monthly" | "none" | "weekly" | (string & {});
         [key: string]: any;
       } | null;
@@ -515,34 +290,16 @@ export type UserEventPayload =
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `apiKey` wire field.
-       */
       apiKey: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `apiKey` wire field.
-       */
       apiKey: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
@@ -553,30 +310,18 @@ export type UserEventPayload =
        * aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`.
        */
       budget?: {
-        /**
-         * Optional array value serialized in the `alertThresholds` wire field.
-         */
         alertThresholds?: number[];
         /**
          * Spend cap, in dollars.
          */
         limitAmount: number;
-        /**
-         * Required enumerated value serialized in the `refreshPeriod` wire field.
-         */
         refreshPeriod: "daily" | "monthly" | "none" | "weekly" | (string & {});
         [key: string]: any;
       } | null;
-      /**
-       * Required enumerated value serialized in the `change` wire field.
-       */
       change: "disable" | "enable" | "remove" | "set" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `change` wire field.
-       */
       change:
         | "disable"
         | "disable-commitment"
@@ -584,53 +329,20 @@ export type UserEventPayload =
         | "enable-commitment"
         | "update"
         | (string & {});
-      /**
-       * Optional object value serialized in the `commitment` wire field.
-       */
       commitment?: {
-        /**
-         * Required `string` value serialized in the `deferredInvoiceTargetBalance` wire field.
-         */
         deferredInvoiceTargetBalance: string;
-        /**
-         * Required `string` value serialized in the `maximumMonthlySpend` wire field.
-         */
         maximumMonthlySpend: string | null;
         [key: string]: any;
       };
-      /**
-       * Optional object value serialized in the `previous` wire field.
-       */
       previous?: {
-        /**
-         * Required `string` value serialized in the `maximumMonthlySpend` wire field.
-         */
         maximumMonthlySpend: string | null;
-        /**
-         * Required `string` value serialized in the `minimumBalance` wire field.
-         */
         minimumBalance: string;
-        /**
-         * Required `string` value serialized in the `targetBalance` wire field.
-         */
         targetBalance: string;
         [key: string]: any;
       };
-      /**
-       * Optional object value serialized in the `settings` wire field.
-       */
       settings?: {
-        /**
-         * Required `string` value serialized in the `maximumMonthlySpend` wire field.
-         */
         maximumMonthlySpend: string | null;
-        /**
-         * Required `string` value serialized in the `minimumBalance` wire field.
-         */
         minimumBalance: string;
-        /**
-         * Required `string` value serialized in the `targetBalance` wire field.
-         */
         targetBalance: string;
         [key: string]: any;
       };
@@ -644,27 +356,15 @@ export type UserEventPayload =
        * aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`.
        */
       budget?: {
-        /**
-         * Optional array value serialized in the `alertThresholds` wire field.
-         */
         alertThresholds?: number[];
         /**
          * Spend cap, in dollars.
          */
         limitAmount: number;
-        /**
-         * Required enumerated value serialized in the `refreshPeriod` wire field.
-         */
         refreshPeriod: "daily" | "monthly" | "none" | "weekly" | (string & {});
         [key: string]: any;
       } | null;
-      /**
-       * Required enumerated value serialized in the `change` wire field.
-       */
       change: "disable" | "enable" | "remove" | "set" | (string & {});
-      /**
-       * Required enumerated value serialized in the `scopeType` wire field.
-       */
       scopeType: "api-key" | "project" | "team" | "user" | (string & {});
       [key: string]: any;
     }
@@ -676,333 +376,150 @@ export type UserEventPayload =
        * aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`.
        */
       budget?: {
-        /**
-         * Optional array value serialized in the `alertThresholds` wire field.
-         */
         alertThresholds?: number[];
         /**
          * Spend cap, in dollars.
          */
         limitAmount: number;
-        /**
-         * Required enumerated value serialized in the `refreshPeriod` wire field.
-         */
         refreshPeriod: "daily" | "monthly" | "none" | "weekly" | (string & {});
         [key: string]: any;
       } | null;
-      /**
-       * Required enumerated value serialized in the `change` wire field.
-       */
       change: "disable" | "enable" | "remove" | "set" | (string & {});
       /**
        * Associates the event with a project for filtering; not rendered.
        */
       projectId?: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
-      /**
-       * Required enumerated value serialized in the `scopeType` wire field.
-       */
       scopeType: "project" | "team" | "user" | (string & {});
       /**
        * Associates the event with a member for filtering; not rendered.
        */
       userId?: string;
-      /**
-       * Optional `string` value serialized in the `userName` wire field.
-       */
       userName?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `credential` wire field.
-       */
       credential: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
-        /**
-         * Required `string` value serialized in the `providerSlug` wire field.
-         */
         providerSlug: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required array value serialized in the `added` wire field.
-       */
       added: string[];
-      /**
-       * Required array value serialized in the `changed` wire field.
-       */
       changed: string[];
-      /**
-       * Required object value serialized in the `credential` wire field.
-       */
       credential: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
-        /**
-         * Required `string` value serialized in the `providerSlug` wire field.
-         */
         providerSlug: string;
         [key: string]: any;
       };
-      /**
-       * Required array value serialized in the `removed` wire field.
-       */
       removed: string[];
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `enabled` wire field.
-       */
       enabled: boolean;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `amount` wire field.
-       */
       amount: string;
-      /**
-       * Required `string` value serialized in the `purchaseIntentId` wire field.
-       */
       purchaseIntentId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required array value serialized in the `added` wire field.
-       */
       added: string[];
-      /**
-       * Required array value serialized in the `removed` wire field.
-       */
       removed: string[];
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `privateModel` wire field.
-       */
       privateModel: {
-        /**
-         * Required `string` value serialized in the `providerSlug` wire field.
-         */
         providerSlug: string;
-        /**
-         * Required `string` value serialized in the `slug` wire field.
-         */
         slug: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `privateModel` wire field.
-       */
       privateModel: {
-        /**
-         * Required `string` value serialized in the `slug` wire field.
-         */
         slug: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `privateProvider` wire field.
-       */
       privateProvider: {
-        /**
-         * Required `string` value serialized in the `slug` wire field.
-         */
         slug: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required `number` value serialized in the `moderationPolicyCount` wire field.
-       */
       moderationPolicyCount: number;
-      /**
-       * Required object value serialized in the `piiRedaction` wire field.
-       */
       piiRedaction: {
-        /**
-         * Required enumerated value serialized in the `from` wire field.
-         */
         from: boolean;
-        /**
-         * Required enumerated value serialized in the `to` wire field.
-         */
         to: boolean;
         [key: string]: any;
       };
-      /**
-       * Required array value serialized in the `policiesAdded` wire field.
-       */
       policiesAdded: string[];
-      /**
-       * Required array value serialized in the `policiesModified` wire field.
-       */
       policiesModified: string[];
-      /**
-       * Required array value serialized in the `policiesRemoved` wire field.
-       */
       policiesRemoved: string[];
       [key: string]: any;
     }
   | {
-      /**
-       * Required array value serialized in the `regions` wire field.
-       */
       regions: string[];
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `retention` wire field.
-       */
       retention: {
-        /**
-         * Optional `number` value serialized in the `ceilingDays` wire field.
-         */
         ceilingDays?: number;
-        /**
-         * Required enumerated value serialized in the `ceilingMode` wire field.
-         */
         ceilingMode: "days" | "until-requested" | (string & {});
-        /**
-         * Optional `number` value serialized in the `defaultDays` wire field.
-         */
         defaultDays?: number;
-        /**
-         * Required enumerated value serialized in the `defaultMode` wire field.
-         */
         defaultMode: "days" | "until-requested" | (string & {});
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `rule` wire field.
-       */
       rule: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `string` value serialized in the `model` wire field.
-         */
         model?: string;
-        /**
-         * Optional `string` value serialized in the `rewriteModel` wire field.
-         */
         rewriteModel?: string;
-        /**
-         * Required `string` value serialized in the `type` wire field.
-         */
         type: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `rule` wire field.
-       */
       rule: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `string` value serialized in the `model` wire field.
-         */
         model?: string;
-        /**
-         * Required `string` value serialized in the `type` wire field.
-         */
         type: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Optional enumerated value serialized in the `enabled` wire field.
-       */
       enabled?: boolean;
-      /**
-       * Required object value serialized in the `rule` wire field.
-       */
       rule: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `string` value serialized in the `model` wire field.
-         */
         model?: string;
-        /**
-         * Required `string` value serialized in the `type` wire field.
-         */
         type: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `virtualModelConfig` wire field.
-       */
       virtualModelConfig: {
-        /**
-         * Optional `string` value serialized in the `displayName` wire field.
-         */
         displayName?: string;
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `string` value serialized in the `modelSlug` wire field.
-         */
         modelSlug?: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Optional array value serialized in the `changedFields` wire field.
-       */
       changedFields?: (
         | "allowFallbackFromFast"
         | "baseUrl"
@@ -1031,94 +548,40 @@ export type UserEventPayload =
         | "zeroDataRetention"
         | (string & {})
       )[];
-      /**
-       * Required object value serialized in the `virtualModelConfig` wire field.
-       */
       virtualModelConfig: {
-        /**
-         * Optional `string` value serialized in the `displayName` wire field.
-         */
         displayName?: string;
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `string` value serialized in the `modelSlug` wire field.
-         */
         modelSlug?: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `accessGroup` wire field.
-       */
       accessGroup: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
-      /**
-       * Optional array value serialized in the `entitlements` wire field.
-       */
       entitlements?: string[];
-      /**
-       * Optional array value serialized in the `teamPermissions` wire field.
-       */
       teamPermissions?: string[];
-      /**
-       * Optional array value serialized in the `teamRoles` wire field.
-       */
       teamRoles?: string[];
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `accessGroup` wire field.
-       */
       accessGroup: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
-      /**
-       * Required `string` value serialized in the `author` wire field.
-       */
       author: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `accessGroup` wire field.
-       */
       accessGroup: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
-      /**
-       * Optional enumerated value serialized in the `next_role` wire field.
-       */
       nextRole?:
         | "ADMIN"
         | "PROJECT_DEVELOPER"
@@ -1126,142 +589,58 @@ export type UserEventPayload =
         | "PROJECT_VIEWER"
         | null
         | (string & {});
-      /**
-       * Optional enumerated value serialized in the `previous_role` wire field.
-       */
       previousRole?:
         | "ADMIN"
         | "PROJECT_DEVELOPER"
         | "PROJECT_GUEST"
         | "PROJECT_VIEWER"
         | (string & {});
-      /**
-       * Required object value serialized in the `project` wire field.
-       */
       project: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `string` value serialized in the `name` wire field.
-         */
         name?: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `accessGroup` wire field.
-       */
       accessGroup: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
-      /**
-       * Optional array value serialized in the `entitlementsAdded` wire field.
-       */
       entitlementsAdded?: string[];
-      /**
-       * Optional array value serialized in the `entitlementsRemoved` wire field.
-       */
       entitlementsRemoved?: string[];
-      /**
-       * Optional `string` value serialized in the `name` wire field.
-       */
       name?: string;
-      /**
-       * Optional `string` value serialized in the `previousName` wire field.
-       */
       previousName?: string;
-      /**
-       * Optional array value serialized in the `previousTeamPermissions` wire field.
-       */
       previousTeamPermissions?: string[];
-      /**
-       * Optional array value serialized in the `previousTeamRoles` wire field.
-       */
       previousTeamRoles?: string[];
-      /**
-       * Optional array value serialized in the `teamPermissions` wire field.
-       */
       teamPermissions?: string[];
-      /**
-       * Optional array value serialized in the `teamRoles` wire field.
-       */
       teamRoles?: string[];
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `accessGroup` wire field.
-       */
       accessGroup: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `string` value serialized in the `name` wire field.
-         */
         name?: string;
         [key: string]: any;
       };
-      /**
-       * Optional `string` value serialized in the `directoryType` wire field.
-       */
       directoryType?: string;
-      /**
-       * Required object value serialized in the `user` wire field.
-       */
       user: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `string` value serialized in the `username` wire field.
-         */
         username?: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `currency` wire field.
-       */
       currency?: string;
-      /**
-       * Optional `number` value serialized in the `price` wire field.
-       */
       price?: number;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `alias` wire field.
-       */
       alias?: string;
-      /**
-       * Optional `string` value serialized in the `aliasId` wire field.
-       */
       aliasId?: string;
-      /**
-       * Optional `number` value serialized in the `aliasUpdatedAt` wire field.
-       */
       aliasUpdatedAt?: number;
-      /**
-       * Optional object value serialized in the `deployment` wire field.
-       */
       deployment?: {
         /**
          * A narrowed subset of the deployment's `readyStateReasonInternal` — only values in the public
@@ -1276,70 +655,25 @@ export type UserEventPayload =
           | "UNAFFECTED_PROJECT"
           | "UNVERIFIED_COMMIT"
           | (string & {});
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required object value serialized in the `meta` wire field.
-         */
         meta: { [key: string]: string };
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
-        /**
-         * Optional `string` value serialized in the `readyState` wire field.
-         */
         readyState?: string;
-        /**
-         * Required `string` value serialized in the `url` wire field.
-         */
         url: string;
         [key: string]: any;
       } | null;
-      /**
-       * Optional `string` value serialized in the `deploymentId` wire field.
-       */
       deploymentId?: string | null;
-      /**
-       * Optional `string` value serialized in the `deploymentUrl` wire field.
-       */
       deploymentUrl?: string;
-      /**
-       * Optional `string` value serialized in the `oldDeploymentId` wire field.
-       */
       oldDeploymentId?: string | null;
-      /**
-       * Optional `string` value serialized in the `redirect` wire field.
-       */
       redirect?: string;
-      /**
-       * Optional `number` value serialized in the `redirectStatusCode` wire field.
-       */
       redirectStatusCode?: number | null;
-      /**
-       * Optional `number` value serialized in the `ruleCount` wire field.
-       */
       ruleCount?: number;
-      /**
-       * Optional enumerated value serialized in the `system` wire field.
-       */
       system?: boolean;
-      /**
-       * Optional `string` value serialized in the `target` wire field.
-       */
       target?: string | null;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `number` value serialized in the `aliasCount` wire field.
-       */
       aliasCount: number;
-      /**
-       * Optional object value serialized in the `deployment` wire field.
-       */
       deployment?: {
         /**
          * A narrowed subset of the deployment's `readyStateReasonInternal` — only values in the public
@@ -1354,212 +688,86 @@ export type UserEventPayload =
           | "UNAFFECTED_PROJECT"
           | "UNVERIFIED_COMMIT"
           | (string & {});
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required object value serialized in the `meta` wire field.
-         */
         meta: { [key: string]: string };
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
-        /**
-         * Optional `string` value serialized in the `readyState` wire field.
-         */
         readyState?: string;
-        /**
-         * Required `string` value serialized in the `url` wire field.
-         */
         url: string;
         [key: string]: any;
       } | null;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `alias` wire field.
-       */
       alias: string;
-      /**
-       * Optional `string` value serialized in the `name` wire field.
-       */
       name?: string;
-      /**
-       * Optional object value serialized in the `newTeam` wire field.
-       */
       newTeam?: {
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
-      /**
-       * Optional object value serialized in the `oldTeam` wire field.
-       */
       oldTeam?: {
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `alias` wire field.
-       */
       alias: string;
-      /**
-       * Required `string` value serialized in the `aliasId` wire field.
-       */
       aliasId: string;
-      /**
-       * Required `string` value serialized in the `deploymentId` wire field.
-       */
       deploymentId: string | null;
-      /**
-       * Optional `string` value serialized in the `name` wire field.
-       */
       name?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `alias` wire field.
-       */
       alias?: string;
-      /**
-       * Optional `string` value serialized in the `email` wire field.
-       */
       email?: string;
-      /**
-       * Optional `string` value serialized in the `username` wire field.
-       */
       username?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `alias` wire field.
-       */
       alias?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `alias` wire field.
-       */
       alias?: string;
-      /**
-       * Optional `string` value serialized in the `email` wire field.
-       */
       email?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `alias` wire field.
-       */
       alias?: string;
-      /**
-       * Optional `string` value serialized in the `aliasId` wire field.
-       */
       aliasId?: string;
-      /**
-       * Optional `string` value serialized in the `projectId` wire field.
-       */
       projectId?: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `action` wire field.
-       */
       action: "created" | "removed" | (string & {});
-      /**
-       * Required `string` value serialized in the `alias` wire field.
-       */
       alias: string;
-      /**
-       * Optional `string` value serialized in the `projectId` wire field.
-       */
       projectId?: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `alias` wire field.
-       */
       alias: string;
-      /**
-       * Required `string` value serialized in the `deploymentUrl` wire field.
-       */
       deploymentUrl: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `alias` wire field.
-       */
       alias?: string;
-      /**
-       * Optional `string` value serialized in the `userId` wire field.
-       */
       userId?: string;
-      /**
-       * Optional `string` value serialized in the `username` wire field.
-       */
       username?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `alias` wire field.
-       */
       alias?: string;
-      /**
-       * Optional `string` value serialized in the `aliasId` wire field.
-       */
       aliasId?: string;
-      /**
-       * Optional `string` value serialized in the `userId` wire field.
-       */
       userId?: string;
-      /**
-       * Optional `string` value serialized in the `username` wire field.
-       */
       username?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `appId` wire field.
-       */
       appId?: string;
-      /**
-       * Required `string` value serialized in the `appName` wire field.
-       */
       appName: string;
-      /**
-       * Optional array value serialized in the `permissions` wire field.
-       */
       permissions?: (
         | "*"
         | "manage:speed-insights"
@@ -1638,35 +846,17 @@ export type UserEventPayload =
         | "use:ai-gateway"
         | (string & {})
       )[];
-      /**
-       * Required array value serialized in the `scopes` wire field.
-       */
       scopes: ("email" | "offline_access" | "openid" | "profile" | (string & {}))[];
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `appId` wire field.
-       */
       appId?: string;
-      /**
-       * Required `string` value serialized in the `appName` wire field.
-       */
       appName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `appId` wire field.
-       */
       appId?: string;
-      /**
-       * Required `string` value serialized in the `appName` wire field.
-       */
       appName: string;
-      /**
-       * Optional array value serialized in the `nextPermissions` wire field.
-       */
       nextPermissions?: (
         | "*"
         | "manage:speed-insights"
@@ -1745,20 +935,11 @@ export type UserEventPayload =
         | "use:ai-gateway"
         | (string & {})
       )[];
-      /**
-       * Required array value serialized in the `nextScopes` wire field.
-       */
       nextScopes: ("email" | "offline_access" | "openid" | "profile" | (string & {}))[];
       [key: string]: any;
     }
   | {
-      /**
-       * Optional object value serialized in the `after` wire field.
-       */
       after?: {
-        /**
-         * Optional array value serialized in the `permissions` wire field.
-         */
         permissions?: (
           | "manage:speed-insights"
           | "manage:web-analytics"
@@ -1835,31 +1016,16 @@ export type UserEventPayload =
           | "use:ai-gateway"
           | (string & {})
         )[];
-        /**
-         * Optional object value serialized in the `resources` wire field.
-         */
         resources?: {
           /**
            * Specific project IDs or all projects on the team (`['*']`).
            */
           projectIds: {
-            /**
-             * Required object value serialized in the `items` wire field.
-             */
             items: {
-              /**
-               * Required enumerated value serialized in the `type` wire field.
-               */
               type: "string" | (string & {});
               [key: string]: any;
             };
-            /**
-             * Required enumerated value serialized in the `required` wire field.
-             */
             required: boolean;
-            /**
-             * Required enumerated value serialized in the `type` wire field.
-             */
             type: "list" | (string & {});
             [key: string]: any;
           };
@@ -1867,21 +1033,9 @@ export type UserEventPayload =
         };
         [key: string]: any;
       };
-      /**
-       * Optional `string` value serialized in the `appId` wire field.
-       */
       appId?: string;
-      /**
-       * Required `string` value serialized in the `appName` wire field.
-       */
       appName: string;
-      /**
-       * Optional object value serialized in the `before` wire field.
-       */
       before?: {
-        /**
-         * Optional array value serialized in the `permissions` wire field.
-         */
         permissions?: (
           | "manage:speed-insights"
           | "manage:web-analytics"
@@ -1958,31 +1112,16 @@ export type UserEventPayload =
           | "use:ai-gateway"
           | (string & {})
         )[];
-        /**
-         * Optional object value serialized in the `resources` wire field.
-         */
         resources?: {
           /**
            * Specific project IDs or all projects on the team (`['*']`).
            */
           projectIds: {
-            /**
-             * Required object value serialized in the `items` wire field.
-             */
             items: {
-              /**
-               * Required enumerated value serialized in the `type` wire field.
-               */
               type: "string" | (string & {});
               [key: string]: any;
             };
-            /**
-             * Required enumerated value serialized in the `required` wire field.
-             */
             required: boolean;
-            /**
-             * Required enumerated value serialized in the `type` wire field.
-             */
             type: "list" | (string & {});
             [key: string]: any;
           };
@@ -1990,24 +1129,12 @@ export type UserEventPayload =
         };
         [key: string]: any;
       };
-      /**
-       * Optional `string` value serialized in the `installationId` wire field.
-       */
       installationId?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `appId` wire field.
-       */
       appId?: string;
-      /**
-       * Required `string` value serialized in the `appName` wire field.
-       */
       appName: string;
-      /**
-       * Optional array value serialized in the `permissions` wire field.
-       */
       permissions?: (
         | "manage:speed-insights"
         | "manage:web-analytics"
@@ -2084,31 +1211,16 @@ export type UserEventPayload =
         | "use:ai-gateway"
         | (string & {})
       )[];
-      /**
-       * Optional object value serialized in the `resources` wire field.
-       */
       resources?: {
         /**
          * Specific project IDs or all projects on the team (`['*']`).
          */
         projectIds: {
-          /**
-           * Required object value serialized in the `items` wire field.
-           */
           items: {
-            /**
-             * Required enumerated value serialized in the `type` wire field.
-             */
             type: "string" | (string & {});
             [key: string]: any;
           };
-          /**
-           * Required enumerated value serialized in the `required` wire field.
-           */
           required: boolean;
-          /**
-           * Required enumerated value serialized in the `type` wire field.
-           */
           type: "list" | (string & {});
           [key: string]: any;
         };
@@ -2117,17 +1229,8 @@ export type UserEventPayload =
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `appId` wire field.
-       */
       appId?: string;
-      /**
-       * Required `string` value serialized in the `appName` wire field.
-       */
       appName: string;
-      /**
-       * Optional `string` value serialized in the `secretLastFourChars` wire field.
-       */
       secretLastFourChars?: string;
       [key: string]: any;
     }
@@ -2161,85 +1264,34 @@ export type UserEventPayload =
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `number` value serialized in the `attackModeActiveUntil` wire field.
-       */
       attackModeActiveUntil?: number | null;
-      /**
-       * Required enumerated value serialized in the `attackModeEnabled` wire field.
-       */
       attackModeEnabled: boolean;
-      /**
-       * Optional `number` value serialized in the `prevAttackModeActiveUntil` wire field.
-       */
       prevAttackModeActiveUntil?: number | null;
-      /**
-       * Optional enumerated value serialized in the `prevAttackModeEnabled` wire field.
-       */
       prevAttackModeEnabled?: boolean;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `autoExposeSystemEnvs` wire field.
-       */
       autoExposeSystemEnvs: boolean;
-      /**
-       * Optional `string` value serialized in the `projectId` wire field.
-       */
       projectId?: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `avatar` wire field.
-       */
       avatar?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `number` value serialized in the `amount` wire field.
-       */
       amount: number;
-      /**
-       * Required `string` value serialized in the `invoiceId` wire field.
-       */
       invoiceId: string;
-      /**
-       * Required `number` value serialized in the `lineItemCount` wire field.
-       */
       lineItemCount: number;
-      /**
-       * Required `string` value serialized in the `refundReason` wire field.
-       */
       refundReason: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `number` value serialized in the `amount` wire field.
-       */
       amount: number;
-      /**
-       * Required `string` value serialized in the `invoiceId` wire field.
-       */
       invoiceId: string;
-      /**
-       * Required `string` value serialized in the `newInvoiceId` wire field.
-       */
       newInvoiceId: string;
-      /**
-       * Required enumerated value serialized in the `settlementMethod` wire field.
-       */
       settlementMethod:
         | "credited-paid"
         | "credited-payment-pending"
@@ -2249,42 +1301,21 @@ export type UserEventPayload =
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `subscriptionId` wire field.
-       */
       subscriptionId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `paymentMethodId` wire field.
-       */
       paymentMethodId: string;
-      /**
-       * Required `string` value serialized in the `subscriptionId` wire field.
-       */
       subscriptionId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `brand` wire field.
-       */
       brand?: string;
-      /**
-       * Optional `string` value serialized in the `last4` wire field.
-       */
       last4?: string;
-      /**
-       * Required `string` value serialized in the `paymentMethodId` wire field.
-       */
       paymentMethodId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required array value serialized in the `changedFields` wire field.
-       */
       changedFields: (
         | "address"
         | "email"
@@ -2297,750 +1328,303 @@ export type UserEventPayload =
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `subscriptionId` wire field.
-       */
       subscriptionId?: string;
-      /**
-       * Required `string` value serialized in the `planSlug` wire field.
-       */
       planSlug: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `subscriptionId` wire field.
-       */
       subscriptionId?: string;
-      /**
-       * Required enumerated value serialized in the `action` wire field.
-       */
       action: "cancel_plan" | (string & {});
-      /**
-       * Required object value serialized in the `data` wire field.
-       */
       data: {
-        /**
-         * Required enumerated value serialized in the `planSlug` wire field.
-         */
         planSlug: "v0_business" | "v0_teams" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `reason` wire field.
-         */
         reason?: "non-payment" | (string & {});
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `subscriptionId` wire field.
-       */
       subscriptionId?: string;
-      /**
-       * Required enumerated value serialized in the `action` wire field.
-       */
       action: "resume_plan" | (string & {});
-      /**
-       * Required object value serialized in the `data` wire field.
-       */
       data: {
-        /**
-         * Required enumerated value serialized in the `planSlug` wire field.
-         */
         planSlug: "v0_business" | "v0_teams" | (string & {});
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `subscriptionId` wire field.
-       */
       subscriptionId?: string;
-      /**
-       * Required enumerated value serialized in the `action` wire field.
-       */
       action: "mutate" | (string & {});
-      /**
-       * Required object value serialized in the `data` wire field.
-       */
       data: { [key: string]: unknown };
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `subscriptionId` wire field.
-       */
       subscriptionId?: string;
-      /**
-       * Required array value serialized in the `productAliases` wire field.
-       */
       productAliases: string[];
       [key: string]: any;
     }
   | {
-      /**
-       * Required `number` value serialized in the `bulkRedirectsLimit` wire field.
-       */
       bulkRedirectsLimit: number;
-      /**
-       * Required `number` value serialized in the `prevBulkRedirectsLimit` wire field.
-       */
       prevBulkRedirectsLimit: number;
-      /**
-       * Required object value serialized in the `project` wire field.
-       */
       project: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `project` wire field.
-       */
       project: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
-      /**
-       * Required `string` value serialized in the `versionId` wire field.
-       */
       versionId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `cn` wire field.
-       */
       cn?: string;
-      /**
-       * Optional array value serialized in the `cns` wire field.
-       */
       cns?: string[];
-      /**
-       * Required enumerated value serialized in the `custom` wire field.
-       */
       custom: boolean;
-      /**
-       * Optional `string` value serialized in the `id` wire field.
-       */
       id?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required array value serialized in the `cns` wire field.
-       */
       cns: string[];
-      /**
-       * Required enumerated value serialized in the `custom` wire field.
-       */
       custom: boolean;
-      /**
-       * Required `string` value serialized in the `id` wire field.
-       */
       id: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `cn` wire field.
-       */
       cn?: string;
-      /**
-       * Optional array value serialized in the `cns` wire field.
-       */
       cns?: string[];
-      /**
-       * Optional `string` value serialized in the `id` wire field.
-       */
       id?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `id` wire field.
-       */
       id: string;
-      /**
-       * Optional object value serialized in the `newTeam` wire field.
-       */
       newTeam?: {
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
-      /**
-       * Optional object value serialized in the `oldTeam` wire field.
-       */
       oldTeam?: {
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `dst` wire field.
-       */
       dst: string;
-      /**
-       * Required `string` value serialized in the `src` wire field.
-       */
       src: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `cn` wire field.
-       */
       cn?: string;
-      /**
-       * Optional array value serialized in the `cns` wire field.
-       */
       cns?: string[];
-      /**
-       * Required `string` value serialized in the `id` wire field.
-       */
       id: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `cn` wire field.
-       */
       cn?: string;
-      /**
-       * Optional array value serialized in the `cns` wire field.
-       */
       cns?: string[];
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `gitOwnerName` wire field.
-       */
       gitOwnerName: string;
-      /**
-       * Required `string` value serialized in the `gitRepositoryName` wire field.
-       */
       gitRepositoryName: string;
-      /**
-       * Required object value serialized in the `next` wire field.
-       */
       next: {
-        /**
-         * Required enumerated value serialized in the `autoAddReviewers` wire field.
-         */
         autoAddReviewers: boolean;
-        /**
-         * Required enumerated value serialized in the `enabled` wire field.
-         */
         enabled: boolean;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `previous` wire field.
-       */
       previous: {
-        /**
-         * Required enumerated value serialized in the `autoAddReviewers` wire field.
-         */
         autoAddReviewers: boolean;
-        /**
-         * Required enumerated value serialized in the `enabled` wire field.
-         */
         enabled: boolean;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `documentId` wire field.
-       */
       documentId: string;
-      /**
-       * Required `string` value serialized in the `fingerprint` wire field.
-       */
       fingerprint: string;
-      /**
-       * Required `string` value serialized in the `slug` wire field.
-       */
       slug: string;
-      /**
-       * Required `string` value serialized in the `title` wire field.
-       */
       title: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `number` value serialized in the `count` wire field.
-       */
       count: number;
-      /**
-       * Required array value serialized in the `documents` wire field.
-       */
       documents: {
-        /**
-         * Required `string` value serialized in the `documentId` wire field.
-         */
         documentId: string;
-        /**
-         * Required `string` value serialized in the `fingerprint` wire field.
-         */
         fingerprint: string;
-        /**
-         * Required `string` value serialized in the `slug` wire field.
-         */
         slug: string;
-        /**
-         * Required `string` value serialized in the `title` wire field.
-         */
         title: string;
         [key: string]: any;
       }[];
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `configuration` wire field.
-       */
       configuration: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Optional enumerated value serialized in the `buildsEnabled` wire field.
-       */
       buildsEnabled?: boolean;
-      /**
-       * Required object value serialized in the `configuration` wire field.
-       */
       configuration: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `string` value serialized in the `name` wire field.
-         */
         name?: string;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `project` wire field.
-       */
       project: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `string` value serialized in the `name` wire field.
-         */
         name?: string;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `team` wire field.
-       */
       team: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Optional enumerated value serialized in the `buildsEnabled` wire field.
-       */
       buildsEnabled?: boolean;
-      /**
-       * Required object value serialized in the `configuration` wire field.
-       */
       configuration: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `string` value serialized in the `name` wire field.
-         */
         name?: string;
         [key: string]: any;
       };
-      /**
-       * Optional enumerated value serialized in the `passive` wire field.
-       */
       passive?: boolean;
-      /**
-       * Required object value serialized in the `project` wire field.
-       */
       project: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `string` value serialized in the `name` wire field.
-         */
         name?: string;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `team` wire field.
-       */
       team: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `configuration` wire field.
-       */
       configuration: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `string` value serialized in the `name` wire field.
-         */
         name?: string;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `project` wire field.
-       */
       project: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `string` value serialized in the `name` wire field.
-         */
         name?: string;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `team` wire field.
-       */
       team: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `configuration` wire field.
-       */
       configuration: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `string` value serialized in the `name` wire field.
-         */
         name?: string;
         [key: string]: any;
       };
-      /**
-       * Required `string` value serialized in the `newName` wire field.
-       */
       newName: string;
-      /**
-       * Required object value serialized in the `team` wire field.
-       */
       team: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `githubLogin` wire field.
-       */
       githubLogin: string;
-      /**
-       * Optional `string` value serialized in the `host` wire field.
-       */
       host?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `githubLogin` wire field.
-       */
       githubLogin: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `githubLogin` wire field.
-       */
       githubLogin: string;
-      /**
-       * Required `string` value serialized in the `host` wire field.
-       */
       host: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `gitlabEmail` wire field.
-       */
       gitlabEmail: string;
-      /**
-       * Required `string` value serialized in the `gitlabLogin` wire field.
-       */
       gitlabLogin: string;
-      /**
-       * Optional `string` value serialized in the `gitlabName` wire field.
-       */
       gitlabName?: string;
-      /**
-       * Optional `string` value serialized in the `zeitAccount` wire field.
-       */
       zeitAccount?: string;
-      /**
-       * Optional `string` value serialized in the `zeitAccountType` wire field.
-       */
       zeitAccountType?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `gitlabLogin` wire field.
-       */
       gitlabLogin: string;
-      /**
-       * Required `number` value serialized in the `gitlabUserId` wire field.
-       */
       gitlabUserId: number;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `bitbucketEmail` wire field.
-       */
       bitbucketEmail: string;
-      /**
-       * Required `string` value serialized in the `bitbucketLogin` wire field.
-       */
       bitbucketLogin: string;
-      /**
-       * Optional `string` value serialized in the `bitbucketName` wire field.
-       */
       bitbucketName?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `bitbucketAccountId` wire field.
-       */
       bitbucketAccountId: string;
-      /**
-       * Required `string` value serialized in the `bitbucketLogin` wire field.
-       */
       bitbucketLogin: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `number` value serialized in the `acceptedTokenCount` wire field.
-       */
       acceptedTokenCount?: number;
-      /**
-       * Optional `string` value serialized in the `clientId` wire field.
-       */
       clientId?: string;
-      /**
-       * Optional `string` value serialized in the `clientName` wire field.
-       */
       clientName?: string;
-      /**
-       * Optional `string` value serialized in the `clientUid` wire field.
-       */
       clientUid?: string;
-      /**
-       * Optional array value serialized in the `environments` wire field.
-       */
       environments?: string[];
-      /**
-       * Optional array value serialized in the `fields` wire field.
-       */
       fields?: string[];
-      /**
-       * Optional `number` value serialized in the `importedTokenCount` wire field.
-       */
       importedTokenCount?: number;
-      /**
-       * Optional `string` value serialized in the `installationId` wire field.
-       */
       installationId?: string;
-      /**
-       * Optional `string` value serialized in the `projectId` wire field.
-       */
       projectId?: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
-      /**
-       * Optional enumerated value serialized in the `subjectType` wire field.
-       */
       subjectType?: "app" | "user" | (string & {});
-      /**
-       * Optional `number` value serialized in the `tokenCount` wire field.
-       */
       tokenCount?: number;
-      /**
-       * Optional `number` value serialized in the `tokensDeleted` wire field.
-       */
       tokensDeleted?: number;
-      /**
-       * Optional `number` value serialized in the `triggerDestinationCount` wire field.
-       */
       triggerDestinationCount?: number;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `number` value serialized in the `prevPurchasedAmount` wire field.
-       */
       prevPurchasedAmount: number;
-      /**
-       * Required object value serialized in the `project` wire field.
-       */
       project: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
-      /**
-       * Required `number` value serialized in the `purchasedAmount` wire field.
-       */
       purchasedAmount: number;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `metricName` wire field.
-       */
       metricName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `reason` wire field.
-       */
       reason?: string;
-      /**
-       * Required `string` value serialized in the `suffix` wire field.
-       */
       suffix: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `status` wire field.
-       */
       status: string;
-      /**
-       * Required `string` value serialized in the `suffix` wire field.
-       */
       suffix: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `suffix` wire field.
-       */
       suffix: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `oldPasswordProtection` wire field.
-       */
       oldPasswordProtection: {
-        /**
-         * Required enumerated value serialized in the `deploymentType` wire field.
-         */
         deploymentType:
           | "all"
           | "all_except_custom_domains"
@@ -3049,17 +1633,8 @@ export type UserEventPayload =
           | (string & {});
         [key: string]: any;
       } | null;
-      /**
-       * Optional enumerated value serialized in the `passwordChanged` wire field.
-       */
       passwordChanged?: boolean;
-      /**
-       * Required object value serialized in the `passwordProtection` wire field.
-       */
       passwordProtection: {
-        /**
-         * Required enumerated value serialized in the `deploymentType` wire field.
-         */
         deploymentType:
           | "all"
           | "all_except_custom_domains"
@@ -3068,20 +1643,11 @@ export type UserEventPayload =
           | (string & {});
         [key: string]: any;
       } | null;
-      /**
-       * Required enumerated value serialized in the `scope` wire field.
-       */
       scope: "team" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `oldSsoProtection` wire field.
-       */
       oldSsoProtection: {
-        /**
-         * Optional enumerated value serialized in the `april2026SecurityIncidentMigrationAppliedFrom` wire field.
-         */
         april2026SecurityIncidentMigrationAppliedFrom?:
           | "all"
           | "all_except_custom_domains"
@@ -3089,9 +1655,6 @@ export type UserEventPayload =
           | "prod_deployment_urls_and_all_previews"
           | null
           | (string & {});
-        /**
-         * Optional enumerated value serialized in the `cve55182MigrationAppliedFrom` wire field.
-         */
         cve55182MigrationAppliedFrom?:
           | "all"
           | "all_except_custom_domains"
@@ -3099,9 +1662,6 @@ export type UserEventPayload =
           | "prod_deployment_urls_and_all_previews"
           | null
           | (string & {});
-        /**
-         * Required enumerated value serialized in the `deploymentType` wire field.
-         */
         deploymentType:
           | "all"
           | "all_except_custom_domains"
@@ -3110,17 +1670,8 @@ export type UserEventPayload =
           | (string & {});
         [key: string]: any;
       };
-      /**
-       * Required enumerated value serialized in the `scope` wire field.
-       */
       scope: "organization" | "team" | (string & {});
-      /**
-       * Required object value serialized in the `ssoProtection` wire field.
-       */
       ssoProtection: {
-        /**
-         * Optional enumerated value serialized in the `april2026SecurityIncidentMigrationAppliedFrom` wire field.
-         */
         april2026SecurityIncidentMigrationAppliedFrom?:
           | "all"
           | "all_except_custom_domains"
@@ -3128,9 +1679,6 @@ export type UserEventPayload =
           | "prod_deployment_urls_and_all_previews"
           | null
           | (string & {});
-        /**
-         * Optional enumerated value serialized in the `cve55182MigrationAppliedFrom` wire field.
-         */
         cve55182MigrationAppliedFrom?:
           | "all"
           | "all_except_custom_domains"
@@ -3138,9 +1686,6 @@ export type UserEventPayload =
           | "prod_deployment_urls_and_all_previews"
           | null
           | (string & {});
-        /**
-         * Required enumerated value serialized in the `deploymentType` wire field.
-         */
         deploymentType:
           | "all"
           | "all_except_custom_domains"
@@ -3152,97 +1697,40 @@ export type UserEventPayload =
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `hookName` wire field.
-       */
       hookName: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Required `string` value serialized in the `ref` wire field.
-       */
       ref: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `job` wire field.
-       */
       job: {
-        /**
-         * Required object value serialized in the `deployHook` wire field.
-         */
         deployHook: {
-          /**
-           * Required `number` value serialized in the `createdAt` wire field.
-           */
           createdAt: number;
-          /**
-           * Required `string` value serialized in the `id` wire field.
-           */
           id: string;
-          /**
-           * Required `string` value serialized in the `name` wire field.
-           */
           name: string;
-          /**
-           * Required `string` value serialized in the `ref` wire field.
-           */
           ref: string;
           [key: string]: any;
         };
-        /**
-         * Required `string` value serialized in the `state` wire field.
-         */
         state: string;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `project` wire field.
-       */
       project: {
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `checkId` wire field.
-       */
       checkId: string;
-      /**
-       * Required `string` value serialized in the `checkName` wire field.
-       */
       checkName: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | DeploymentCheckUpdatedPayload
   | {
-      /**
-       * Optional array value serialized in the `alias` wire field.
-       */
       alias?: string[];
-      /**
-       * Optional object value serialized in the `deployment` wire field.
-       */
       deployment?: {
         /**
          * A narrowed subset of the deployment's `readyStateReasonInternal` — only values in the public
@@ -3257,87 +1745,30 @@ export type UserEventPayload =
           | "UNAFFECTED_PROJECT"
           | "UNVERIFIED_COMMIT"
           | (string & {});
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required object value serialized in the `meta` wire field.
-         */
         meta: { [key: string]: string };
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
-        /**
-         * Optional `string` value serialized in the `readyState` wire field.
-         */
         readyState?: string;
-        /**
-         * Required `string` value serialized in the `url` wire field.
-         */
         url: string;
         [key: string]: any;
       } | null;
-      /**
-       * Optional `string` value serialized in the `deploymentId` wire field.
-       */
       deploymentId?: string;
-      /**
-       * Optional enumerated value serialized in the `forced` wire field.
-       */
       forced?: boolean;
-      /**
-       * Optional enumerated value serialized in the `gitCredentialSource` wire field.
-       */
       gitCredentialSource?: "external-token" | (string & {});
-      /**
-       * Optional `string` value serialized in the `name` wire field.
-       */
       name?: string;
-      /**
-       * Optional `string` value serialized in the `plan` wire field.
-       */
       plan?: string;
-      /**
-       * Optional `string` value serialized in the `project` wire field.
-       */
       project?: string;
-      /**
-       * Optional `string` value serialized in the `projectId` wire field.
-       */
       projectId?: string;
-      /**
-       * Optional array value serialized in the `regions` wire field.
-       */
       regions?: string[];
-      /**
-       * Optional `string` value serialized in the `target` wire field.
-       */
       target?: string | null;
-      /**
-       * Optional `string` value serialized in the `type` wire field.
-       */
       type?: string;
-      /**
-       * Required `string` value serialized in the `url` wire field.
-       */
       url: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required API value serialized in the `job` wire field.
-       */
       job:
         | {
-            /**
-             * Optional enumerated value serialized in the `authorized` wire field.
-             */
             authorized?: boolean;
-            /**
-             * Optional `string` value serialized in the `authorizedBy` wire field.
-             */
             authorizedBy?: string;
             /**
              * Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is
@@ -3349,59 +1780,23 @@ export type UserEventPayload =
              * Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the road in the main flow.
              */
             connectedProjectCount?: number;
-            /**
-             * Optional `number` value serialized in the `createdAt` wire field.
-             */
             createdAt?: number;
-            /**
-             * Optional `string` value serialized in the `customEnvId` wire field.
-             */
             customEnvId?: string | null;
-            /**
-             * Optional object value serialized in the `deployHook` wire field.
-             */
             deployHook?: {
-              /**
-               * Required `number` value serialized in the `createdAt` wire field.
-               */
               createdAt: number;
-              /**
-               * Required `string` value serialized in the `id` wire field.
-               */
               id: string;
-              /**
-               * Required `string` value serialized in the `name` wire field.
-               */
               name: string;
-              /**
-               * Required `string` value serialized in the `ref` wire field.
-               */
               ref: string;
               [key: string]: any;
             };
-            /**
-             * Optional `string` value serialized in the `deploymentId` wire field.
-             */
             deploymentId?: string;
-            /**
-             * Optional enumerated value serialized in the `eventful` wire field.
-             */
             eventful?: boolean;
-            /**
-             * Optional enumerated value serialized in the `forceNew` wire field.
-             */
             forceNew?: boolean;
             /**
              * Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json.
              */
             gitComments?: {
-              /**
-               * Required enumerated value serialized in the `onCommit` wire field.
-               */
               onCommit: boolean;
-              /**
-               * Required enumerated value serialized in the `onPullRequest` wire field.
-               */
               onPullRequest: boolean;
               [key: string]: any;
             };
@@ -3430,29 +1825,11 @@ export type UserEventPayload =
               | "#VERCEL_V0_MESSAGE"
               | (string & {})
             )[];
-            /**
-             * Required object value serialized in the `headInfo` wire field.
-             */
             headInfo: {
-              /**
-               * Required `string` value serialized in the `owner` wire field.
-               */
               owner: string;
-              /**
-               * Required `string` value serialized in the `ref` wire field.
-               */
               ref: string;
-              /**
-               * Required `string` value serialized in the `repoUuid` wire field.
-               */
               repoUuid: string;
-              /**
-               * Required `string` value serialized in the `sha` wire field.
-               */
               sha: string;
-              /**
-               * Required `string` value serialized in the `slug` wire field.
-               */
               slug: string;
               [key: string]: any;
             };
@@ -3468,35 +1845,17 @@ export type UserEventPayload =
              * Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project.
              */
             jobProjectIds?: string[];
-            /**
-             * Optional `string` value serialized in the `linkedProjectId` wire field.
-             */
             linkedProjectId?: string;
-            /**
-             * Required `string` value serialized in the `name` wire field.
-             */
             name: string;
             /**
              * Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy.
              */
             nsnbSideEffect?: {
-              /**
-               * Required enumerated value serialized in the `action` wire field.
-               */
               action: "auto-approved-member" | "auto-approved-pending-invite" | (string & {});
-              /**
-               * Required `string` value serialized in the `gitUserLogin` wire field.
-               */
               gitUserLogin: string;
               [key: string]: any;
             };
-            /**
-             * Required `string` value serialized in the `owner` wire field.
-             */
             owner: string;
-            /**
-             * Optional `number` value serialized in the `prId` wire field.
-             */
             prId?: number;
             /**
              * Since April 2023 If set then it is a cached result of asking the remote for the PR ID the
@@ -3504,179 +1863,59 @@ export type UserEventPayload =
              * trips by the git updater.
              */
             prIdOrZero?: number;
-            /**
-             * Optional `string` value serialized in the `projectId` wire field.
-             */
             projectId?: string;
-            /**
-             * Required enumerated value serialized in the `provider` wire field.
-             */
             provider: "bitbucket" | (string & {});
-            /**
-             * Required `string` value serialized in the `ref` wire field.
-             */
             ref: string;
-            /**
-             * Optional `number` value serialized in the `repoPushedAt` wire field.
-             */
             repoPushedAt?: number | null;
-            /**
-             * Required `string` value serialized in the `repoUuid` wire field.
-             */
             repoUuid: string;
-            /**
-             * Required `string` value serialized in the `sha` wire field.
-             */
             sha: string;
-            /**
-             * Optional enumerated value serialized in the `silent` wire field.
-             */
             silent?: boolean;
             /**
              * Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state.
              */
             skippedJobPairs?: string[][];
-            /**
-             * Required `string` value serialized in the `slug` wire field.
-             */
             slug: string;
-            /**
-             * Optional `string` value serialized in the `target` wire field.
-             */
             target?: string | null;
-            /**
-             * Required enumerated value serialized in the `type` wire field.
-             */
             type: "bitbucket-push";
-            /**
-             * Optional `string` value serialized in the `url` wire field.
-             */
             url?: string;
-            /**
-             * Optional enumerated value serialized in the `withCache` wire field.
-             */
             withCache?: boolean;
-            /**
-             * Required `string` value serialized in the `workspaceUuid` wire field.
-             */
             workspaceUuid: string;
             [key: string]: any;
           }
         | {
-            /**
-             * Optional `number` value serialized in the `createdAt` wire field.
-             */
             createdAt?: number;
-            /**
-             * Optional `string` value serialized in the `customEnvId` wire field.
-             */
             customEnvId?: string | null;
-            /**
-             * Optional enumerated value serialized in the `eventful` wire field.
-             */
             eventful?: boolean;
-            /**
-             * Optional object value serialized in the `gitComments` wire field.
-             */
             gitComments?: {
-              /**
-               * Required enumerated value serialized in the `onCommit` wire field.
-               */
               onCommit: boolean;
-              /**
-               * Required enumerated value serialized in the `onPullRequest` wire field.
-               */
               onPullRequest: boolean;
               [key: string]: any;
             };
-            /**
-             * Required object value serialized in the `headInfo` wire field.
-             */
             headInfo: {
-              /**
-               * Required `string` value serialized in the `owner` wire field.
-               */
               owner: string;
-              /**
-               * Required `string` value serialized in the `ref` wire field.
-               */
               ref: string;
-              /**
-               * Required `string` value serialized in the `repoUuid` wire field.
-               */
               repoUuid: string;
-              /**
-               * Required `string` value serialized in the `sha` wire field.
-               */
               sha: string;
-              /**
-               * Required `string` value serialized in the `slug` wire field.
-               */
               slug: string;
               [key: string]: any;
             };
-            /**
-             * Optional `string` value serialized in the `linkedProjectId` wire field.
-             */
             linkedProjectId?: string;
-            /**
-             * Required `string` value serialized in the `name` wire field.
-             */
             name: string;
-            /**
-             * Required `string` value serialized in the `owner` wire field.
-             */
             owner: string;
-            /**
-             * Required `number` value serialized in the `prId` wire field.
-             */
             prId: number;
-            /**
-             * Optional `string` value serialized in the `projectId` wire field.
-             */
             projectId?: string;
-            /**
-             * Required enumerated value serialized in the `provider` wire field.
-             */
             provider: "bitbucket" | (string & {});
-            /**
-             * Required `string` value serialized in the `ref` wire field.
-             */
             ref: string;
-            /**
-             * Required `string` value serialized in the `repoUuid` wire field.
-             */
             repoUuid: string;
-            /**
-             * Required `string` value serialized in the `sha` wire field.
-             */
             sha: string;
-            /**
-             * Required `string` value serialized in the `slug` wire field.
-             */
             slug: string;
-            /**
-             * Required enumerated value serialized in the `type` wire field.
-             */
             type: "bitbucket-now-comment";
-            /**
-             * Required `string` value serialized in the `workspaceUuid` wire field.
-             */
             workspaceUuid: string;
             [key: string]: any;
           }
         | {
-            /**
-             * Optional enumerated value serialized in the `authorized` wire field.
-             */
             authorized?: boolean;
-            /**
-             * Optional `string` value serialized in the `authorizedBy` wire field.
-             */
             authorizedBy?: string;
-            /**
-             * Optional `string` value serialized in the `beforeSha` wire field.
-             */
             beforeSha?: string;
             /**
              * Remote account id of the committer details (github id etc, not vercel). Note that the
@@ -3706,67 +1945,25 @@ export type UserEventPayload =
              * Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the road in the main flow.
              */
             connectedProjectCount?: number;
-            /**
-             * Optional `number` value serialized in the `createdAt` wire field.
-             */
             createdAt?: number;
-            /**
-             * Optional `string` value serialized in the `customEnvId` wire field.
-             */
             customEnvId?: string | null;
-            /**
-             * Optional `string` value serialized in the `customHost` wire field.
-             */
             customHost?: string;
-            /**
-             * Optional `string` value serialized in the `defaultBranch` wire field.
-             */
             defaultBranch?: string;
-            /**
-             * Optional object value serialized in the `deployHook` wire field.
-             */
             deployHook?: {
-              /**
-               * Required `number` value serialized in the `createdAt` wire field.
-               */
               createdAt: number;
-              /**
-               * Required `string` value serialized in the `id` wire field.
-               */
               id: string;
-              /**
-               * Required `string` value serialized in the `name` wire field.
-               */
               name: string;
-              /**
-               * Required `string` value serialized in the `ref` wire field.
-               */
               ref: string;
               [key: string]: any;
             };
-            /**
-             * Optional `string` value serialized in the `deploymentId` wire field.
-             */
             deploymentId?: string;
-            /**
-             * Optional enumerated value serialized in the `eventful` wire field.
-             */
             eventful?: boolean;
-            /**
-             * Optional enumerated value serialized in the `forceNew` wire field.
-             */
             forceNew?: boolean;
             /**
              * Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json.
              */
             gitComments?: {
-              /**
-               * Required enumerated value serialized in the `onCommit` wire field.
-               */
               onCommit: boolean;
-              /**
-               * Required enumerated value serialized in the `onPullRequest` wire field.
-               */
               onPullRequest: boolean;
               [key: string]: any;
             };
@@ -3795,47 +1992,23 @@ export type UserEventPayload =
               | "#VERCEL_V0_MESSAGE"
               | (string & {})
             )[];
-            /**
-             * Optional `string` value serialized in the `githubDeploymentId` wire field.
-             */
             githubDeploymentId?: string;
             /**
              * Information about the head commit/branch for a GitHub repository
              */
             headInfo: {
-              /**
-               * Required `string` value serialized in the `org` wire field.
-               */
               org: string;
-              /**
-               * Required `string` value serialized in the `ref` wire field.
-               */
               ref: string;
-              /**
-               * Required `string` value serialized in the `repo` wire field.
-               */
               repo: string;
-              /**
-               * Required `number` value serialized in the `repoId` wire field.
-               */
               repoId: number;
-              /**
-               * Required `string` value serialized in the `sha` wire field.
-               */
               sha: string;
               [key: string]: any;
             };
-            /**
-             * Required `number` value serialized in the `installationId` wire field.
-             */
             installationId: number;
             /**
              * Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment
              */
             isManualGitDeploy?: boolean;
-            /**
-             * Required enumerated value serialized in the `isPrivate` wire field.
-             */
             isPrivate: boolean;
             /**
              * Since December 2022 Pairs of projects and owner ids to build for this build request.
@@ -3845,31 +2018,16 @@ export type UserEventPayload =
              * Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project.
              */
             jobProjectIds?: string[];
-            /**
-             * Optional `string` value serialized in the `linkedProjectId` wire field.
-             */
             linkedProjectId?: string;
             /**
              * Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy.
              */
             nsnbSideEffect?: {
-              /**
-               * Required enumerated value serialized in the `action` wire field.
-               */
               action: "auto-approved-member" | "auto-approved-pending-invite" | (string & {});
-              /**
-               * Required `string` value serialized in the `gitUserLogin` wire field.
-               */
               gitUserLogin: string;
               [key: string]: any;
             };
-            /**
-             * Required `string` value serialized in the `org` wire field.
-             */
             org: string;
-            /**
-             * Required `number` value serialized in the `prId` wire field.
-             */
             prId: number;
             /**
              * Since April 2023 If set then it is a cached result of asking the remote for the PR ID the
@@ -3877,68 +2035,26 @@ export type UserEventPayload =
              * trips by the git updater.
              */
             prIdOrZero?: number;
-            /**
-             * Optional `string` value serialized in the `projectId` wire field.
-             */
             projectId?: string;
-            /**
-             * Required enumerated value serialized in the `provider` wire field.
-             */
             provider: "github" | "github-custom-host" | "github-limited" | (string & {});
-            /**
-             * Required `string` value serialized in the `repo` wire field.
-             */
             repo: string;
-            /**
-             * Required `number` value serialized in the `repoId` wire field.
-             */
             repoId: number;
             /**
              * Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state.
              */
             skippedJobPairs?: string[][];
-            /**
-             * Optional `string` value serialized in the `target` wire field.
-             */
             target?: string | null;
-            /**
-             * Required enumerated value serialized in the `type` wire field.
-             */
             type: "pr";
-            /**
-             * Optional `string` value serialized in the `url` wire field.
-             */
             url?: string;
-            /**
-             * Optional enumerated value serialized in the `withCache` wire field.
-             */
             withCache?: boolean;
             [key: string]: any;
           }
         | {
-            /**
-             * Optional enumerated value serialized in the `authorized` wire field.
-             */
             authorized?: boolean;
-            /**
-             * Optional `string` value serialized in the `authorizedBy` wire field.
-             */
             authorizedBy?: string;
-            /**
-             * Optional `string` value serialized in the `beforeSha` wire field.
-             */
             beforeSha?: string;
-            /**
-             * Optional object value serialized in the `commitInfo` wire field.
-             */
             commitInfo?: {
-              /**
-               * Optional `string` value serialized in the `earliestSha` wire field.
-               */
               earliestSha?: string;
-              /**
-               * Required `number` value serialized in the `total` wire field.
-               */
               total: number;
               [key: string]: any;
             };
@@ -3970,71 +2086,26 @@ export type UserEventPayload =
              * Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the road in the main flow.
              */
             connectedProjectCount?: number;
-            /**
-             * Optional `number` value serialized in the `createdAt` wire field.
-             */
             createdAt?: number;
-            /**
-             * Optional `string` value serialized in the `customEnvId` wire field.
-             */
             customEnvId?: string | null;
-            /**
-             * Optional `string` value serialized in the `customHost` wire field.
-             */
             customHost?: string;
-            /**
-             * Optional `string` value serialized in the `defaultBranch` wire field.
-             */
             defaultBranch?: string;
-            /**
-             * Optional object value serialized in the `deployHook` wire field.
-             */
             deployHook?: {
-              /**
-               * Required `number` value serialized in the `createdAt` wire field.
-               */
               createdAt: number;
-              /**
-               * Required `string` value serialized in the `id` wire field.
-               */
               id: string;
-              /**
-               * Required `string` value serialized in the `name` wire field.
-               */
               name: string;
-              /**
-               * Required `string` value serialized in the `ref` wire field.
-               */
               ref: string;
               [key: string]: any;
             };
-            /**
-             * Optional `string` value serialized in the `deploymentId` wire field.
-             */
             deploymentId?: string;
-            /**
-             * Optional enumerated value serialized in the `eventful` wire field.
-             */
             eventful?: boolean;
-            /**
-             * Optional enumerated value serialized in the `forced` wire field.
-             */
             forced?: boolean;
-            /**
-             * Optional enumerated value serialized in the `forceNew` wire field.
-             */
             forceNew?: boolean;
             /**
              * Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json.
              */
             gitComments?: {
-              /**
-               * Required enumerated value serialized in the `onCommit` wire field.
-               */
               onCommit: boolean;
-              /**
-               * Required enumerated value serialized in the `onPullRequest` wire field.
-               */
               onPullRequest: boolean;
               [key: string]: any;
             };
@@ -4063,47 +2134,23 @@ export type UserEventPayload =
               | "#VERCEL_V0_MESSAGE"
               | (string & {})
             )[];
-            /**
-             * Optional `string` value serialized in the `githubDeploymentId` wire field.
-             */
             githubDeploymentId?: string;
             /**
              * Information about the head commit/branch for a GitHub repository
              */
             headInfo: {
-              /**
-               * Required `string` value serialized in the `org` wire field.
-               */
               org: string;
-              /**
-               * Required `string` value serialized in the `ref` wire field.
-               */
               ref: string;
-              /**
-               * Required `string` value serialized in the `repo` wire field.
-               */
               repo: string;
-              /**
-               * Required `number` value serialized in the `repoId` wire field.
-               */
               repoId: number;
-              /**
-               * Required `string` value serialized in the `sha` wire field.
-               */
               sha: string;
               [key: string]: any;
             };
-            /**
-             * Required `number` value serialized in the `installationId` wire field.
-             */
             installationId: number;
             /**
              * Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment
              */
             isManualGitDeploy?: boolean;
-            /**
-             * Required enumerated value serialized in the `isPrivate` wire field.
-             */
             isPrivate: boolean;
             /**
              * Since December 2022 Pairs of projects and owner ids to build for this build request.
@@ -4113,31 +2160,16 @@ export type UserEventPayload =
              * Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project.
              */
             jobProjectIds?: string[];
-            /**
-             * Optional `string` value serialized in the `linkedProjectId` wire field.
-             */
             linkedProjectId?: string;
             /**
              * Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy.
              */
             nsnbSideEffect?: {
-              /**
-               * Required enumerated value serialized in the `action` wire field.
-               */
               action: "auto-approved-member" | "auto-approved-pending-invite" | (string & {});
-              /**
-               * Required `string` value serialized in the `gitUserLogin` wire field.
-               */
               gitUserLogin: string;
               [key: string]: any;
             };
-            /**
-             * Required `string` value serialized in the `org` wire field.
-             */
             org: string;
-            /**
-             * Required `number` value serialized in the `prId` wire field.
-             */
             prId: number | null;
             /**
              * Since April 2023 If set then it is a cached result of asking the remote for the PR ID the
@@ -4145,80 +2177,29 @@ export type UserEventPayload =
              * trips by the git updater.
              */
             prIdOrZero?: number;
-            /**
-             * Optional `string` value serialized in the `projectId` wire field.
-             */
             projectId?: string;
-            /**
-             * Required enumerated value serialized in the `provider` wire field.
-             */
             provider: "github" | "github-custom-host" | "github-limited" | (string & {});
-            /**
-             * Required `string` value serialized in the `repo` wire field.
-             */
             repo: string;
-            /**
-             * Required `number` value serialized in the `repoId` wire field.
-             */
             repoId: number;
-            /**
-             * Required `number` value serialized in the `repoPushedAt` wire field.
-             */
             repoPushedAt: number | null;
             /**
              * Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state.
              */
             skippedJobPairs?: string[][];
-            /**
-             * Optional `string` value serialized in the `target` wire field.
-             */
             target?: string | null;
-            /**
-             * Required enumerated value serialized in the `type` wire field.
-             */
             type: "push";
-            /**
-             * Optional `string` value serialized in the `url` wire field.
-             */
             url?: string;
-            /**
-             * Optional enumerated value serialized in the `withCache` wire field.
-             */
             withCache?: boolean;
             [key: string]: any;
           }
         | {
-            /**
-             * Optional `string` value serialized in the `beforeSha` wire field.
-             */
             beforeSha?: string;
-            /**
-             * Optional `number` value serialized in the `createdAt` wire field.
-             */
             createdAt?: number;
-            /**
-             * Optional API value serialized in the `customEnvId` wire field.
-             */
             customEnvId?: unknown | null;
-            /**
-             * Optional `string` value serialized in the `customHost` wire field.
-             */
             customHost?: string;
-            /**
-             * Optional enumerated value serialized in the `eventful` wire field.
-             */
             eventful?: boolean;
-            /**
-             * Optional object value serialized in the `gitComments` wire field.
-             */
             gitComments?: {
-              /**
-               * Required enumerated value serialized in the `onCommit` wire field.
-               */
               onCommit: boolean;
-              /**
-               * Required enumerated value serialized in the `onPullRequest` wire field.
-               */
               onPullRequest: boolean;
               [key: string]: any;
             };
@@ -4226,106 +2207,34 @@ export type UserEventPayload =
              * Information about the head commit/branch for a GitHub repository
              */
             headInfo: {
-              /**
-               * Required `string` value serialized in the `org` wire field.
-               */
               org: string;
-              /**
-               * Required `string` value serialized in the `ref` wire field.
-               */
               ref: string;
-              /**
-               * Required `string` value serialized in the `repo` wire field.
-               */
               repo: string;
-              /**
-               * Required `number` value serialized in the `repoId` wire field.
-               */
               repoId: number;
-              /**
-               * Required `string` value serialized in the `sha` wire field.
-               */
               sha: string;
               [key: string]: any;
             };
-            /**
-             * Required `number` value serialized in the `installationId` wire field.
-             */
             installationId: number;
-            /**
-             * Required enumerated value serialized in the `isPrivate` wire field.
-             */
             isPrivate: boolean;
-            /**
-             * Optional `string` value serialized in the `linkedProjectId` wire field.
-             */
             linkedProjectId?: string;
-            /**
-             * Required `string` value serialized in the `org` wire field.
-             */
             org: string;
-            /**
-             * Required `number` value serialized in the `prId` wire field.
-             */
             prId: number;
-            /**
-             * Required API value serialized in the `projectId` wire field.
-             */
             projectId: unknown | null;
-            /**
-             * Required enumerated value serialized in the `provider` wire field.
-             */
             provider: "github" | "github-custom-host" | "github-limited" | (string & {});
-            /**
-             * Required `string` value serialized in the `repo` wire field.
-             */
             repo: string;
-            /**
-             * Required `number` value serialized in the `repoId` wire field.
-             */
             repoId: number;
-            /**
-             * Required enumerated value serialized in the `type` wire field.
-             */
             type: "now-comment";
             [key: string]: any;
           }
         | {
-            /**
-             * Optional enumerated value serialized in the `authorized` wire field.
-             */
             authorized?: boolean;
-            /**
-             * Optional `string` value serialized in the `authorizedBy` wire field.
-             */
             authorizedBy?: string;
-            /**
-             * Optional object value serialized in the `commit` wire field.
-             */
             commit?: {
-              /**
-               * Optional `string` value serialized in the `authorAvatar` wire field.
-               */
               authorAvatar?: string | null;
-              /**
-               * Optional `string` value serialized in the `authorEmail` wire field.
-               */
               authorEmail?: string | null;
-              /**
-               * Optional `number` value serialized in the `authorId` wire field.
-               */
               authorId?: number | null;
-              /**
-               * Optional `string` value serialized in the `authorLogin` wire field.
-               */
               authorLogin?: string | null;
-              /**
-               * Optional `string` value serialized in the `authorName` wire field.
-               */
               authorName?: string | null;
-              /**
-               * Required `string` value serialized in the `id` wire field.
-               */
               id: string;
               [key: string]: any;
             };
@@ -4339,59 +2248,23 @@ export type UserEventPayload =
              * Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the road in the main flow.
              */
             connectedProjectCount?: number;
-            /**
-             * Optional `number` value serialized in the `createdAt` wire field.
-             */
             createdAt?: number;
-            /**
-             * Optional `string` value serialized in the `customEnvId` wire field.
-             */
             customEnvId?: string | null;
-            /**
-             * Optional object value serialized in the `deployHook` wire field.
-             */
             deployHook?: {
-              /**
-               * Required `number` value serialized in the `createdAt` wire field.
-               */
               createdAt: number;
-              /**
-               * Required `string` value serialized in the `id` wire field.
-               */
               id: string;
-              /**
-               * Required `string` value serialized in the `name` wire field.
-               */
               name: string;
-              /**
-               * Required `string` value serialized in the `ref` wire field.
-               */
               ref: string;
               [key: string]: any;
             };
-            /**
-             * Optional `string` value serialized in the `deploymentId` wire field.
-             */
             deploymentId?: string;
-            /**
-             * Optional enumerated value serialized in the `eventful` wire field.
-             */
             eventful?: boolean;
-            /**
-             * Optional enumerated value serialized in the `forceNew` wire field.
-             */
             forceNew?: boolean;
             /**
              * Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json.
              */
             gitComments?: {
-              /**
-               * Required enumerated value serialized in the `onCommit` wire field.
-               */
               onCommit: boolean;
-              /**
-               * Required enumerated value serialized in the `onPullRequest` wire field.
-               */
               onPullRequest: boolean;
               [key: string]: any;
             };
@@ -4424,43 +2297,16 @@ export type UserEventPayload =
              * GitLab
              */
             headInfo: {
-              /**
-               * Required object value serialized in the `project` wire field.
-               */
               project: {
-                /**
-                 * Optional `string` value serialized in the `defaultBranch` wire field.
-                 */
                 defaultBranch?: string | null;
-                /**
-                 * Required `string` value serialized in the `id` wire field.
-                 */
                 id: string;
-                /**
-                 * Optional `string` value serialized in the `name` wire field.
-                 */
                 name?: string | null;
-                /**
-                 * Optional `string` value serialized in the `namespace` wire field.
-                 */
                 namespace?: string | null;
-                /**
-                 * Optional `string` value serialized in the `path` wire field.
-                 */
                 path?: string | null;
-                /**
-                 * Optional `string` value serialized in the `url` wire field.
-                 */
                 url?: string | null;
                 [key: string]: any;
               };
-              /**
-               * Required `string` value serialized in the `ref` wire field.
-               */
               ref: string;
-              /**
-               * Required `string` value serialized in the `sha` wire field.
-               */
               sha: string;
               [key: string]: any;
             };
@@ -4476,27 +2322,15 @@ export type UserEventPayload =
              * Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project.
              */
             jobProjectIds?: string[];
-            /**
-             * Optional `string` value serialized in the `linkedProjectId` wire field.
-             */
             linkedProjectId?: string;
             /**
              * Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy.
              */
             nsnbSideEffect?: {
-              /**
-               * Required enumerated value serialized in the `action` wire field.
-               */
               action: "auto-approved-member" | "auto-approved-pending-invite" | (string & {});
-              /**
-               * Required `string` value serialized in the `gitUserLogin` wire field.
-               */
               gitUserLogin: string;
               [key: string]: any;
             };
-            /**
-             * Optional `number` value serialized in the `prId` wire field.
-             */
             prId?: number;
             /**
              * Since April 2023 If set then it is a cached result of asking the remote for the PR ID the
@@ -4504,106 +2338,37 @@ export type UserEventPayload =
              * trips by the git updater.
              */
             prIdOrZero?: number;
-            /**
-             * Required object value serialized in the `project` wire field.
-             */
             project: {
-              /**
-               * Optional `string` value serialized in the `defaultBranch` wire field.
-               */
               defaultBranch?: string | null;
-              /**
-               * Required `string` value serialized in the `id` wire field.
-               */
               id: string;
-              /**
-               * Optional `string` value serialized in the `name` wire field.
-               */
               name?: string | null;
-              /**
-               * Optional `string` value serialized in the `namespace` wire field.
-               */
               namespace?: string | null;
-              /**
-               * Optional `string` value serialized in the `path` wire field.
-               */
               path?: string | null;
-              /**
-               * Optional `string` value serialized in the `url` wire field.
-               */
               url?: string | null;
               [key: string]: any;
             };
-            /**
-             * Optional `string` value serialized in the `projectId` wire field.
-             */
             projectId?: string;
-            /**
-             * Required enumerated value serialized in the `provider` wire field.
-             */
             provider: "gitlab" | (string & {});
-            /**
-             * Required `string` value serialized in the `ref` wire field.
-             */
             ref: string;
-            /**
-             * Optional `number` value serialized in the `repoPushedAt` wire field.
-             */
             repoPushedAt?: number | null;
-            /**
-             * Required `string` value serialized in the `sha` wire field.
-             */
             sha: string;
-            /**
-             * Optional enumerated value serialized in the `silent` wire field.
-             */
             silent?: boolean;
             /**
              * Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state.
              */
             skippedJobPairs?: string[][];
-            /**
-             * Optional `string` value serialized in the `target` wire field.
-             */
             target?: string | null;
-            /**
-             * Required enumerated value serialized in the `type` wire field.
-             */
             type: "gitlab-push";
-            /**
-             * Optional `string` value serialized in the `url` wire field.
-             */
             url?: string;
-            /**
-             * Optional enumerated value serialized in the `withCache` wire field.
-             */
             withCache?: boolean;
             [key: string]: any;
           }
         | {
-            /**
-             * Optional `number` value serialized in the `createdAt` wire field.
-             */
             createdAt?: number;
-            /**
-             * Optional `string` value serialized in the `customEnvId` wire field.
-             */
             customEnvId?: string | null;
-            /**
-             * Optional enumerated value serialized in the `eventful` wire field.
-             */
             eventful?: boolean;
-            /**
-             * Optional object value serialized in the `gitComments` wire field.
-             */
             gitComments?: {
-              /**
-               * Required enumerated value serialized in the `onCommit` wire field.
-               */
               onCommit: boolean;
-              /**
-               * Required enumerated value serialized in the `onPullRequest` wire field.
-               */
               onPullRequest: boolean;
               [key: string]: any;
             };
@@ -4611,114 +2376,39 @@ export type UserEventPayload =
              * GitLab
              */
             headInfo: {
-              /**
-               * Required object value serialized in the `project` wire field.
-               */
               project: {
-                /**
-                 * Optional `string` value serialized in the `defaultBranch` wire field.
-                 */
                 defaultBranch?: string | null;
-                /**
-                 * Required `string` value serialized in the `id` wire field.
-                 */
                 id: string;
-                /**
-                 * Optional `string` value serialized in the `name` wire field.
-                 */
                 name?: string | null;
-                /**
-                 * Optional `string` value serialized in the `namespace` wire field.
-                 */
                 namespace?: string | null;
-                /**
-                 * Optional `string` value serialized in the `path` wire field.
-                 */
                 path?: string | null;
-                /**
-                 * Optional `string` value serialized in the `url` wire field.
-                 */
                 url?: string | null;
                 [key: string]: any;
               };
-              /**
-               * Required `string` value serialized in the `ref` wire field.
-               */
               ref: string;
-              /**
-               * Required `string` value serialized in the `sha` wire field.
-               */
               sha: string;
               [key: string]: any;
             };
-            /**
-             * Optional `string` value serialized in the `linkedProjectId` wire field.
-             */
             linkedProjectId?: string;
-            /**
-             * Required `number` value serialized in the `prId` wire field.
-             */
             prId: number;
-            /**
-             * Required object value serialized in the `project` wire field.
-             */
             project: {
-              /**
-               * Optional `string` value serialized in the `defaultBranch` wire field.
-               */
               defaultBranch?: string | null;
-              /**
-               * Required `string` value serialized in the `id` wire field.
-               */
               id: string;
-              /**
-               * Optional `string` value serialized in the `name` wire field.
-               */
               name?: string | null;
-              /**
-               * Optional `string` value serialized in the `namespace` wire field.
-               */
               namespace?: string | null;
-              /**
-               * Optional `string` value serialized in the `path` wire field.
-               */
               path?: string | null;
-              /**
-               * Optional `string` value serialized in the `url` wire field.
-               */
               url?: string | null;
               [key: string]: any;
             };
-            /**
-             * Optional `string` value serialized in the `projectId` wire field.
-             */
             projectId?: string;
-            /**
-             * Required enumerated value serialized in the `provider` wire field.
-             */
             provider: "gitlab" | (string & {});
-            /**
-             * Required `string` value serialized in the `ref` wire field.
-             */
             ref: string;
-            /**
-             * Required `string` value serialized in the `sha` wire field.
-             */
             sha: string;
-            /**
-             * Required enumerated value serialized in the `type` wire field.
-             */
             type: "gitlab-now-comment";
             [key: string]: any;
           }
         | {
-            /**
-             * Optional enumerated value serialized in the `authorized` wire field.
-             */
             authorized?: boolean;
-            /**
-             * Optional `string` value serialized in the `authorizedBy` wire field.
-             */
             authorizedBy?: string;
             /**
              * Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is
@@ -4730,47 +2420,20 @@ export type UserEventPayload =
              * Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the road in the main flow.
              */
             connectedProjectCount?: number;
-            /**
-             * Optional `string` value serialized in the `customEnvId` wire field.
-             */
             customEnvId?: string | null;
-            /**
-             * Optional object value serialized in the `deployHook` wire field.
-             */
             deployHook?: {
-              /**
-               * Required `number` value serialized in the `createdAt` wire field.
-               */
               createdAt: number;
-              /**
-               * Required `string` value serialized in the `id` wire field.
-               */
               id: string;
-              /**
-               * Required `string` value serialized in the `name` wire field.
-               */
               name: string;
-              /**
-               * Required `string` value serialized in the `ref` wire field.
-               */
               ref: string;
               [key: string]: any;
             };
-            /**
-             * Optional `string` value serialized in the `deploymentId` wire field.
-             */
             deploymentId?: string;
             /**
              * Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json.
              */
             gitComments?: {
-              /**
-               * Required enumerated value serialized in the `onCommit` wire field.
-               */
               onCommit: boolean;
-              /**
-               * Required enumerated value serialized in the `onPullRequest` wire field.
-               */
               onPullRequest: boolean;
               [key: string]: any;
             };
@@ -4803,67 +2466,25 @@ export type UserEventPayload =
              * Vercel
              */
             headInfo: {
-              /**
-               * Optional object value serialized in the `commitMetadata` wire field.
-               */
               commitMetadata?: {
-                /**
-                 * Required object value serialized in the `author` wire field.
-                 */
                 author: {
-                  /**
-                   * Required `string` value serialized in the `date` wire field.
-                   */
                   date: string;
-                  /**
-                   * Required `string` value serialized in the `email` wire field.
-                   */
                   email: string;
-                  /**
-                   * Required `string` value serialized in the `name` wire field.
-                   */
                   name: string;
                   [key: string]: any;
                 };
-                /**
-                 * Required object value serialized in the `committer` wire field.
-                 */
                 committer: {
-                  /**
-                   * Required `string` value serialized in the `date` wire field.
-                   */
                   date: string;
-                  /**
-                   * Required `string` value serialized in the `email` wire field.
-                   */
                   email: string;
-                  /**
-                   * Required `string` value serialized in the `name` wire field.
-                   */
                   name: string;
                   [key: string]: any;
                 };
-                /**
-                 * Required `string` value serialized in the `message` wire field.
-                 */
                 message: string;
                 [key: string]: any;
               };
-              /**
-               * Required `string` value serialized in the `org` wire field.
-               */
               org: string;
-              /**
-               * Required `string` value serialized in the `ref` wire field.
-               */
               ref: string;
-              /**
-               * Required `string` value serialized in the `repo` wire field.
-               */
               repo: string;
-              /**
-               * Required `string` value serialized in the `sha` wire field.
-               */
               sha: string;
               [key: string]: any;
             };
@@ -4879,31 +2500,16 @@ export type UserEventPayload =
              * Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project.
              */
             jobProjectIds?: string[];
-            /**
-             * Optional `string` value serialized in the `linkedProjectId` wire field.
-             */
             linkedProjectId?: string;
             /**
              * Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy.
              */
             nsnbSideEffect?: {
-              /**
-               * Required enumerated value serialized in the `action` wire field.
-               */
               action: "auto-approved-member" | "auto-approved-pending-invite" | (string & {});
-              /**
-               * Required `string` value serialized in the `gitUserLogin` wire field.
-               */
               gitUserLogin: string;
               [key: string]: any;
             };
-            /**
-             * Required `string` value serialized in the `org` wire field.
-             */
             org: string;
-            /**
-             * Optional `number` value serialized in the `prId` wire field.
-             */
             prId?: number | null;
             /**
              * Since April 2023 If set then it is a cached result of asking the remote for the PR ID the
@@ -4911,64 +2517,25 @@ export type UserEventPayload =
              * trips by the git updater.
              */
             prIdOrZero?: number;
-            /**
-             * Optional `string` value serialized in the `projectId` wire field.
-             */
             projectId?: string;
-            /**
-             * Required enumerated value serialized in the `provider` wire field.
-             */
             provider: "vercel" | (string & {});
-            /**
-             * Required `string` value serialized in the `ref` wire field.
-             */
             ref: string;
-            /**
-             * Required `string` value serialized in the `repo` wire field.
-             */
             repo: string;
-            /**
-             * Required `string` value serialized in the `repoId` wire field.
-             */
             repoId: string;
-            /**
-             * Optional `number` value serialized in the `repoPushedAt` wire field.
-             */
             repoPushedAt?: number | null;
-            /**
-             * Required `string` value serialized in the `sha` wire field.
-             */
             sha: string;
             /**
              * Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state.
              */
             skippedJobPairs?: string[][];
-            /**
-             * Optional `string` value serialized in the `target` wire field.
-             */
             target?: string | null;
-            /**
-             * Required enumerated value serialized in the `type` wire field.
-             */
             type: "vercel-push";
-            /**
-             * Optional `string` value serialized in the `url` wire field.
-             */
             url?: string;
             [key: string]: any;
           }
         | {
-            /**
-             * Optional enumerated value serialized in the `authorized` wire field.
-             */
             authorized?: boolean;
-            /**
-             * Optional `string` value serialized in the `authorizedBy` wire field.
-             */
             authorizedBy?: string;
-            /**
-             * Optional `string` value serialized in the `beforeSha` wire field.
-             */
             beforeSha?: string;
             /**
              * Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is
@@ -4980,67 +2547,25 @@ export type UserEventPayload =
              * Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the road in the main flow.
              */
             connectedProjectCount?: number;
-            /**
-             * Optional `number` value serialized in the `createdAt` wire field.
-             */
             createdAt?: number;
-            /**
-             * Optional `string` value serialized in the `customEnvId` wire field.
-             */
             customEnvId?: string | null;
-            /**
-             * Optional `string` value serialized in the `defaultBranch` wire field.
-             */
             defaultBranch?: string;
-            /**
-             * Optional object value serialized in the `deployHook` wire field.
-             */
             deployHook?: {
-              /**
-               * Required `number` value serialized in the `createdAt` wire field.
-               */
               createdAt: number;
-              /**
-               * Required `string` value serialized in the `id` wire field.
-               */
               id: string;
-              /**
-               * Required `string` value serialized in the `name` wire field.
-               */
               name: string;
-              /**
-               * Required `string` value serialized in the `ref` wire field.
-               */
               ref: string;
               [key: string]: any;
             };
-            /**
-             * Optional `string` value serialized in the `deploymentId` wire field.
-             */
             deploymentId?: string;
-            /**
-             * Optional enumerated value serialized in the `eventful` wire field.
-             */
             eventful?: boolean;
-            /**
-             * Optional enumerated value serialized in the `forced` wire field.
-             */
             forced?: boolean;
-            /**
-             * Optional enumerated value serialized in the `forceNew` wire field.
-             */
             forceNew?: boolean;
             /**
              * Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json.
              */
             gitComments?: {
-              /**
-               * Required enumerated value serialized in the `onCommit` wire field.
-               */
               onCommit: boolean;
-              /**
-               * Required enumerated value serialized in the `onPullRequest` wire field.
-               */
               onPullRequest: boolean;
               [key: string]: any;
             };
@@ -5081,9 +2606,6 @@ export type UserEventPayload =
                * Origin namespace id (`ns_…`).
                */
               ownerId: string;
-              /**
-               * Required `string` value serialized in the `ref` wire field.
-               */
               ref: string;
               /**
                * Repository name, e.g. `api`.
@@ -5093,9 +2615,6 @@ export type UserEventPayload =
                * Origin repository id.
                */
               repoId: string;
-              /**
-               * Required `string` value serialized in the `sha` wire field.
-               */
               sha: string;
               [key: string]: any;
             };
@@ -5115,31 +2634,16 @@ export type UserEventPayload =
              * Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project.
              */
             jobProjectIds?: string[];
-            /**
-             * Optional `string` value serialized in the `linkedProjectId` wire field.
-             */
             linkedProjectId?: string;
             /**
              * Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy.
              */
             nsnbSideEffect?: {
-              /**
-               * Required enumerated value serialized in the `action` wire field.
-               */
               action: "auto-approved-member" | "auto-approved-pending-invite" | (string & {});
-              /**
-               * Required `string` value serialized in the `gitUserLogin` wire field.
-               */
               gitUserLogin: string;
               [key: string]: any;
             };
-            /**
-             * Required `string` value serialized in the `owner` wire field.
-             */
             owner: string;
-            /**
-             * Optional `number` value serialized in the `prId` wire field.
-             */
             prId?: number | null;
             /**
              * Since April 2023 If set then it is a cached result of asking the remote for the PR ID the
@@ -5147,76 +2651,28 @@ export type UserEventPayload =
              * trips by the git updater.
              */
             prIdOrZero?: number;
-            /**
-             * Optional `string` value serialized in the `projectId` wire field.
-             */
             projectId?: string;
-            /**
-             * Required enumerated value serialized in the `provider` wire field.
-             */
             provider: "cursor-origin" | (string & {});
-            /**
-             * Required `string` value serialized in the `ref` wire field.
-             */
             ref: string;
-            /**
-             * Required `string` value serialized in the `repo` wire field.
-             */
             repo: string;
-            /**
-             * Required `string` value serialized in the `repoId` wire field.
-             */
             repoId: string;
-            /**
-             * Optional `number` value serialized in the `repoPushedAt` wire field.
-             */
             repoPushedAt?: number | null;
-            /**
-             * Required `string` value serialized in the `sha` wire field.
-             */
             sha: string;
             /**
              * Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state.
              */
             skippedJobPairs?: string[][];
-            /**
-             * Optional `string` value serialized in the `target` wire field.
-             */
             target?: string | null;
-            /**
-             * Required enumerated value serialized in the `type` wire field.
-             */
             type: "cursor-origin-push";
-            /**
-             * Optional `string` value serialized in the `url` wire field.
-             */
             url?: string;
             [key: string]: any;
           }
         | {
-            /**
-             * Optional `number` value serialized in the `createdAt` wire field.
-             */
             createdAt?: number;
-            /**
-             * Optional API value serialized in the `customEnvId` wire field.
-             */
             customEnvId?: unknown | null;
-            /**
-             * Optional enumerated value serialized in the `eventful` wire field.
-             */
             eventful?: boolean;
-            /**
-             * Optional object value serialized in the `gitComments` wire field.
-             */
             gitComments?: {
-              /**
-               * Required enumerated value serialized in the `onCommit` wire field.
-               */
               onCommit: boolean;
-              /**
-               * Required enumerated value serialized in the `onPullRequest` wire field.
-               */
               onPullRequest: boolean;
               [key: string]: any;
             };
@@ -5232,9 +2688,6 @@ export type UserEventPayload =
                * Origin namespace id (`ns_…`).
                */
               ownerId: string;
-              /**
-               * Required `string` value serialized in the `ref` wire field.
-               */
               ref: string;
               /**
                * Repository name, e.g. `api`.
@@ -5244,9 +2697,6 @@ export type UserEventPayload =
                * Origin repository id.
                */
               repoId: string;
-              /**
-               * Required `string` value serialized in the `sha` wire field.
-               */
               sha: string;
               [key: string]: any;
             };
@@ -5254,134 +2704,50 @@ export type UserEventPayload =
              * Origin installation id (`i_…`) used to resolve the credential.
              */
             installationId: string;
-            /**
-             * Optional `string` value serialized in the `linkedProjectId` wire field.
-             */
             linkedProjectId?: string;
-            /**
-             * Required `string` value serialized in the `owner` wire field.
-             */
             owner: string;
-            /**
-             * Required `number` value serialized in the `prId` wire field.
-             */
             prId: number;
-            /**
-             * Required API value serialized in the `projectId` wire field.
-             */
             projectId: unknown | null;
-            /**
-             * Required enumerated value serialized in the `provider` wire field.
-             */
             provider: "cursor-origin" | (string & {});
-            /**
-             * Required `string` value serialized in the `repo` wire field.
-             */
             repo: string;
-            /**
-             * Required `string` value serialized in the `repoId` wire field.
-             */
             repoId: string;
-            /**
-             * Required enumerated value serialized in the `type` wire field.
-             */
             type: "cursor-origin-now-comment";
             [key: string]: any;
           };
       [key: string]: any;
     }
   | {
-      /**
-       * Optional object value serialized in the `newTeam` wire field.
-       */
       newTeam?: {
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
-      /**
-       * Optional object value serialized in the `oldTeam` wire field.
-       */
       oldTeam?: {
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
-      /**
-       * Required `string` value serialized in the `url` wire field.
-       */
       url: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `gitCommitterName` wire field.
-       */
       gitCommitterName: string;
-      /**
-       * Required `string` value serialized in the `gitUserPlatform` wire field.
-       */
       gitUserPlatform: string;
-      /**
-       * Optional `string` value serialized in the `projectId` wire field.
-       */
       projectId?: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Optional enumerated value serialized in the `reason` wire field.
-       */
       reason?: "ip_allow_list" | (string & {});
-      /**
-       * Required `string` value serialized in the `sha` wire field.
-       */
       sha: string;
-      /**
-       * Required `string` value serialized in the `source` wire field.
-       */
       source: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `deployment` wire field.
-       */
       deployment: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required object value serialized in the `meta` wire field.
-         */
         meta: { [key: string]: string };
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
-        /**
-         * Required `string` value serialized in the `url` wire field.
-         */
         url: string;
         [key: string]: any;
       };
-      /**
-       * Required `string` value serialized in the `deploymentId` wire field.
-       */
       deploymentId: string;
-      /**
-       * Optional `string` value serialized in the `projectId` wire field.
-       */
       projectId?: string;
-      /**
-       * Required `string` value serialized in the `url` wire field.
-       */
       url: string;
       [key: string]: any;
     }
@@ -5392,13 +2758,7 @@ export type UserEventPayload =
        * still render.
        */
       deploymentId?: string;
-      /**
-       * Optional `string` value serialized in the `projectId` wire field.
-       */
       projectId?: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       /**
        * Which rule blocked the deploy.
@@ -5415,678 +2775,264 @@ export type UserEventPayload =
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `mode` wire field.
-       */
       mode: "none" | null | (string & {});
-      /**
-       * Required enumerated value serialized in the `previousMode` wire field.
-       */
       previousMode: "none" | null | (string & {});
-      /**
-       * Required enumerated value serialized in the `scope` wire field.
-       */
       scope: "organization" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `mode` wire field.
-       */
       mode: "all" | "email-domain" | "none" | (string & {});
-      /**
-       * Required enumerated value serialized in the `previousMode` wire field.
-       */
       previousMode: "all" | "email-domain" | "none" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `deploymentId` wire field.
-       */
       deploymentId: string;
-      /**
-       * Required `string` value serialized in the `deploymentName` wire field.
-       */
       deploymentName: string | null;
-      /**
-       * Required `string` value serialized in the `deploymentUrl` wire field.
-       */
       deploymentUrl: string | null;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `configurationId` wire field.
-       */
       configurationId: string;
-      /**
-       * Required `string` value serialized in the `integrationId` wire field.
-       */
       integrationId: string;
-      /**
-       * Required `string` value serialized in the `integrationName` wire field.
-       */
       integrationName: string;
-      /**
-       * Required `string` value serialized in the `integrationSlug` wire field.
-       */
       integrationSlug: string;
-      /**
-       * Required `string` value serialized in the `ownerId` wire field.
-       */
       ownerId: string;
-      /**
-       * Optional array value serialized in the `projectIds` wire field.
-       */
       projectIds?: string[];
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `domain` wire field.
-       */
       domain: string;
-      /**
-       * Required `string` value serialized in the `id` wire field.
-       */
       id: string;
-      /**
-       * Optional `number` value serialized in the `mxPriority` wire field.
-       */
       mxPriority?: number;
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
-      /**
-       * Required `string` value serialized in the `type` wire field.
-       */
       type: string;
-      /**
-       * Required `string` value serialized in the `value` wire field.
-       */
       value: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `action` wire field.
-       */
       action: "add" | "delete" | "update" | (string & {});
-      /**
-       * Required `string` value serialized in the `domain` wire field.
-       */
       domain: string;
-      /**
-       * Required `string` value serialized in the `id` wire field.
-       */
       id: string;
-      /**
-       * Required enumerated value serialized in the `initiator` wire field.
-       */
       initiator: "system" | "user" | (string & {});
-      /**
-       * Optional `number` value serialized in the `mxPriority` wire field.
-       */
       mxPriority?: number;
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
-      /**
-       * Optional `string` value serialized in the `previousValue` wire field.
-       */
       previousValue?: string;
-      /**
-       * Optional `string` value serialized in the `source` wire field.
-       */
       source?: string;
-      /**
-       * Required `string` value serialized in the `type` wire field.
-       */
       type: string;
-      /**
-       * Required `string` value serialized in the `value` wire field.
-       */
       value: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `domain` wire field.
-       */
       domain: string;
-      /**
-       * Required `string` value serialized in the `id` wire field.
-       */
       id: string;
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
-      /**
-       * Required `string` value serialized in the `type` wire field.
-       */
       type: string;
-      /**
-       * Required `string` value serialized in the `value` wire field.
-       */
       value: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
-      /**
-       * Optional enumerated value serialized in the `zone` wire field.
-       */
       zone?: boolean;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `currency` wire field.
-       */
       currency?: string;
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
-      /**
-       * Required `number` value serialized in the `price` wire field.
-       */
       price: number;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `cdnEnabled` wire field.
-       */
       cdnEnabled: boolean;
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
-      /**
-       * Optional object value serialized in the `newTeam` wire field.
-       */
       newTeam?: {
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
-      /**
-       * Optional object value serialized in the `oldTeam` wire field.
-       */
       oldTeam?: {
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
-      /**
-       * Required `string` value serialized in the `ownerName` wire field.
-       */
       ownerName: string;
-      /**
-       * Required `string` value serialized in the `teamId` wire field.
-       */
       teamId: string;
-      /**
-       * Required `string` value serialized in the `userId` wire field.
-       */
       userId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `domainId` wire field.
-       */
       domainId: string;
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `id` wire field.
-       */
       id: string;
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
-      /**
-       * Required array value serialized in the `nameservers` wire field.
-       */
       nameservers: string[];
-      /**
-       * Required `string` value serialized in the `previousServiceType` wire field.
-       */
       previousServiceType: string;
-      /**
-       * Required `string` value serialized in the `serviceType` wire field.
-       */
       serviceType: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required array value serialized in the `customNameservers` wire field.
-       */
       customNameservers: string[] | null;
-      /**
-       * Required `string` value serialized in the `domain` wire field.
-       */
       domain: string;
-      /**
-       * Required array value serialized in the `prevCustomNameservers` wire field.
-       */
       prevCustomNameservers: string[] | null;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `domain` wire field.
-       */
       domain: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `domain` wire field.
-       */
       domain: string;
-      /**
-       * Required enumerated value serialized in the `echMode` wire field.
-       */
       echMode: "auto" | "disabled" | "enabled" | (string & {});
-      /**
-       * Required enumerated value serialized in the `previousEchMode` wire field.
-       */
       previousEchMode: "auto" | "disabled" | "enabled" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `domain` wire field.
-       */
       domain: string;
-      /**
-       * Required enumerated value serialized in the `zone` wire field.
-       */
       zone: boolean;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `domain` wire field.
-       */
       domain: string;
-      /**
-       * Required enumerated value serialized in the `initiator` wire field.
-       */
       initiator: "system" | "user" | (string & {});
-      /**
-       * Optional enumerated value serialized in the `previousZone` wire field.
-       */
       previousZone?: boolean;
-      /**
-       * Optional `string` value serialized in the `source` wire field.
-       */
       source?: string;
-      /**
-       * Required enumerated value serialized in the `zone` wire field.
-       */
       zone: boolean;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `fromId` wire field.
-       */
       fromId: string | null;
-      /**
-       * Required `string` value serialized in the `fromName` wire field.
-       */
       fromName: string | null;
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `destinationId` wire field.
-       */
       destinationId: string | null;
-      /**
-       * Required `string` value serialized in the `destinationName` wire field.
-       */
       destinationName: string | null;
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `destinationId` wire field.
-       */
       destinationId: string;
-      /**
-       * Required `string` value serialized in the `destinationName` wire field.
-       */
       destinationName: string;
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `domain` wire field.
-       */
       domain: string;
-      /**
-       * Optional enumerated value serialized in the `renew` wire field.
-       */
       renew?: boolean;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `currency` wire field.
-       */
       currency?: string;
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
-      /**
-       * Optional `number` value serialized in the `price` wire field.
-       */
       price?: number;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `drainName` wire field.
-       */
       drainName: string | null;
-      /**
-       * Required `string` value serialized in the `drainUrl` wire field.
-       */
       drainUrl: string | null;
-      /**
-       * Optional `string` value serialized in the `integrationName` wire field.
-       */
       integrationName?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `drainUrl` wire field.
-       */
       drainUrl: string | null;
-      /**
-       * Optional `string` value serialized in the `integrationName` wire field.
-       */
       integrationName?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Required array value serialized in the `srcImages` wire field.
-       */
       srcImages: string[];
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Required array value serialized in the `tags` wire field.
-       */
       tags: string[];
-      /**
-       * Optional `string` value serialized in the `target` wire field.
-       */
       target?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `path` wire field.
-       */
       path: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `edgeConfigDigest` wire field.
-       */
       edgeConfigDigest: string;
-      /**
-       * Required `string` value serialized in the `edgeConfigId` wire field.
-       */
       edgeConfigId: string;
-      /**
-       * Required `string` value serialized in the `edgeConfigSlug` wire field.
-       */
       edgeConfigSlug: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `edgeConfigDigest` wire field.
-       */
       edgeConfigDigest: string;
-      /**
-       * Required `string` value serialized in the `edgeConfigId` wire field.
-       */
       edgeConfigId: string;
-      /**
-       * Required `string` value serialized in the `edgeConfigSlug` wire field.
-       */
       edgeConfigSlug: string;
-      /**
-       * Required `string` value serialized in the `edgeConfigBackupVersionId` wire field.
-       */
       edgeConfigBackupVersionId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `edgeConfigId` wire field.
-       */
       edgeConfigId: string;
-      /**
-       * Optional object value serialized in the `edgeConfigSchema` wire field.
-       */
       edgeConfigSchema?: { [key: string]: unknown };
-      /**
-       * Required `string` value serialized in the `edgeConfigSlug` wire field.
-       */
       edgeConfigSlug: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `edgeConfigDigest` wire field.
-       */
       edgeConfigDigest?: string;
-      /**
-       * Required `string` value serialized in the `edgeConfigId` wire field.
-       */
       edgeConfigId: string;
-      /**
-       * Required `string` value serialized in the `edgeConfigSlug` wire field.
-       */
       edgeConfigSlug: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `edgeConfig` wire field.
-       */
       edgeConfig: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `slug` wire field.
-         */
         slug: string;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `fromAccount` wire field.
-       */
       fromAccount: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `string` value serialized in the `slug` wire field.
-         */
         slug?: string;
-        /**
-         * Required enumerated value serialized in the `type` wire field.
-         */
         type: "team" | "user" | (string & {});
-        /**
-         * Optional `string` value serialized in the `username` wire field.
-         */
         username?: string;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `toAccount` wire field.
-       */
       toAccount: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `string` value serialized in the `slug` wire field.
-         */
         slug?: string;
-        /**
-         * Required enumerated value serialized in the `type` wire field.
-         */
         type: "team" | "user" | (string & {});
-        /**
-         * Optional `string` value serialized in the `username` wire field.
-         */
         username?: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `edgeConfigId` wire field.
-       */
       edgeConfigId: string;
-      /**
-       * Required `string` value serialized in the `edgeConfigSlug` wire field.
-       */
       edgeConfigSlug: string;
-      /**
-       * Required `string` value serialized in the `edgeConfigTokenId` wire field.
-       */
       edgeConfigTokenId: string;
-      /**
-       * Required `string` value serialized in the `label` wire field.
-       */
       label: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `edgeConfigId` wire field.
-       */
       edgeConfigId: string;
-      /**
-       * Required `string` value serialized in the `edgeConfigSlug` wire field.
-       */
       edgeConfigSlug: string;
       /**
        * ids of deleted tokens
@@ -6095,328 +3041,115 @@ export type UserEventPayload =
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `email` wire field.
-       */
       email: string;
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `previousRule` wire field.
-       */
       previousRule: {
-        /**
-         * Required `string` value serialized in the `email` wire field.
-         */
         email: string;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `team` wire field.
-       */
       team: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `string` value serialized in the `name` wire field.
-         */
         name?: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Optional object value serialized in the `nextRule` wire field.
-       */
       nextRule?: {
-        /**
-         * Required `string` value serialized in the `email` wire field.
-         */
         email: string;
         [key: string]: any;
       };
-      /**
-       * Optional object value serialized in the `previousRule` wire field.
-       */
       previousRule?: {
-        /**
-         * Required `string` value serialized in the `email` wire field.
-         */
         email: string;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `team` wire field.
-       */
       team: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `string` value serialized in the `name` wire field.
-         */
         name?: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `deletedUid` wire field.
-       */
       deletedUid?: string;
-      /**
-       * Optional object value serialized in the `deletedUser` wire field.
-       */
       deletedUser?: {
-        /**
-         * Required `string` value serialized in the `email` wire field.
-         */
         email: string;
-        /**
-         * Required `string` value serialized in the `username` wire field.
-         */
         username: string;
         [key: string]: any;
       };
-      /**
-       * Optional `string` value serialized in the `emailDomain` wire field.
-       */
       emailDomain?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional array value serialized in the `customEnvironmentSlugs` wire field.
-       */
       customEnvironmentSlugs?: string[];
-      /**
-       * Optional `string` value serialized in the `edgeConfigId` wire field.
-       */
       edgeConfigId?: string | null;
-      /**
-       * Optional `string` value serialized in the `edgeConfigTokenId` wire field.
-       */
       edgeConfigTokenId?: string | null;
-      /**
-       * Optional `string` value serialized in the `gitBranch` wire field.
-       */
       gitBranch?: string;
-      /**
-       * Optional `string` value serialized in the `id` wire field.
-       */
       id?: string;
-      /**
-       * Optional `string` value serialized in the `ipAddress` wire field.
-       */
       ipAddress?: string;
-      /**
-       * Optional `string` value serialized in the `key` wire field.
-       */
       key?: string;
-      /**
-       * Optional `string` value serialized in the `projectId` wire field.
-       */
       projectId?: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
-      /**
-       * Optional `string` value serialized in the `source` wire field.
-       */
       source?: string;
-      /**
-       * Optional API value serialized in the `target` wire field.
-       */
       target?: string | string[];
       [key: string]: any;
     }
   | {
-      /**
-       * Optional array value serialized in the `customEnvironmentSlugs` wire field.
-       */
       customEnvironmentSlugs?: string[];
-      /**
-       * Optional `string` value serialized in the `edgeConfigId` wire field.
-       */
       edgeConfigId?: string | null;
-      /**
-       * Optional `string` value serialized in the `edgeConfigTokenId` wire field.
-       */
       edgeConfigTokenId?: string | null;
-      /**
-       * Optional `string` value serialized in the `gitBranch` wire field.
-       */
       gitBranch?: string;
-      /**
-       * Optional `string` value serialized in the `id` wire field.
-       */
       id?: string;
-      /**
-       * Optional `string` value serialized in the `ipAddress` wire field.
-       */
       ipAddress?: string;
-      /**
-       * Optional `string` value serialized in the `key` wire field.
-       */
       key?: string;
-      /**
-       * Optional `string` value serialized in the `projectId` wire field.
-       */
       projectId?: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
-      /**
-       * Optional `string` value serialized in the `source` wire field.
-       */
       source?: string;
-      /**
-       * Optional API value serialized in the `target` wire field.
-       */
       target?: string | string[];
-      /**
-       * Optional object value serialized in the `updateDiff` wire field.
-       */
       updateDiff?: {
-        /**
-         * Optional enumerated value serialized in the `changedComment` wire field.
-         */
         changedComment?: boolean;
-        /**
-         * Optional enumerated value serialized in the `changedGitBranch` wire field.
-         */
         changedGitBranch?: boolean;
         /**
          * Indicates a value was submitted, not whether its plaintext changed.
          */
         changedValue: boolean;
-        /**
-         * Optional `string` value serialized in the `key` wire field.
-         */
         key?: string;
-        /**
-         * Optional array value serialized in the `newCustomEnvironmentIds` wire field.
-         */
         newCustomEnvironmentIds?: string[];
-        /**
-         * Optional `string` value serialized in the `newKey` wire field.
-         */
         newKey?: string;
-        /**
-         * Optional array value serialized in the `newTarget` wire field.
-         */
         newTarget?: ("development" | "preview" | "production" | (string & {}))[];
-        /**
-         * Optional `string` value serialized in the `newType` wire field.
-         */
         newType?: string;
-        /**
-         * Optional array value serialized in the `oldCustomEnvironmentIds` wire field.
-         */
         oldCustomEnvironmentIds?: string[];
-        /**
-         * Optional array value serialized in the `oldTarget` wire field.
-         */
         oldTarget?: ("development" | "preview" | "production" | (string & {}))[];
-        /**
-         * Optional `string` value serialized in the `oldType` wire field.
-         */
         oldType?: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Optional array value serialized in the `customEnvironmentSlugs` wire field.
-       */
       customEnvironmentSlugs?: string[];
-      /**
-       * Optional `string` value serialized in the `edgeConfigId` wire field.
-       */
       edgeConfigId?: string | null;
-      /**
-       * Optional `string` value serialized in the `edgeConfigTokenId` wire field.
-       */
       edgeConfigTokenId?: string | null;
-      /**
-       * Optional `string` value serialized in the `gitBranch` wire field.
-       */
       gitBranch?: string;
-      /**
-       * Optional `string` value serialized in the `id` wire field.
-       */
       id?: string;
-      /**
-       * Optional `string` value serialized in the `ipAddress` wire field.
-       */
       ipAddress?: string;
-      /**
-       * Optional `string` value serialized in the `key` wire field.
-       */
       key?: string;
-      /**
-       * Optional `string` value serialized in the `projectId` wire field.
-       */
       projectId?: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
-      /**
-       * Optional `string` value serialized in the `source` wire field.
-       */
       source?: string;
-      /**
-       * Optional API value serialized in the `target` wire field.
-       */
       target?: string | string[];
-      /**
-       * Required `string` value serialized in the `deploymentId` wire field.
-       */
       deploymentId: string;
-      /**
-       * Required `string` value serialized in the `deploymentUrl` wire field.
-       */
       deploymentUrl: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional array value serialized in the `changedFields` wire field.
-       */
       changedFields?: string[];
-      /**
-       * Required `string` value serialized in the `key` wire field.
-       */
       key: string;
-      /**
-       * Required `string` value serialized in the `organizationId` wire field.
-       */
       organizationId: string;
-      /**
-       * Required `string` value serialized in the `provider` wire field.
-       */
       provider: string;
-      /**
-       * Required `string` value serialized in the `repository` wire field.
-       */
       repository: string;
-      /**
-       * Required enumerated value serialized in the `visibility` wire field.
-       */
       visibility: "config" | "secret" | (string & {});
       [key: string]: any;
     }
@@ -6483,49 +3216,19 @@ export type UserEventPayload =
        * The last editor full name or username.
        */
       lastEditedByDisplayName?: string;
-      /**
-       * Optional API value serialized in the `lastEditedByPrincipal` wire field.
-       */
       lastEditedByPrincipal?:
         | {
-            /**
-             * Optional `string` value serialized in the `avatar` wire field.
-             */
             avatar?: string;
-            /**
-             * Required `string` value serialized in the `id` wire field.
-             */
             id: string;
-            /**
-             * Optional `string` value serialized in the `name` wire field.
-             */
             name?: string | null;
-            /**
-             * Required enumerated value serialized in the `type` wire field.
-             */
             type: "user";
-            /**
-             * Required `string` value serialized in the `username` wire field.
-             */
             username: string;
             [key: string]: any;
           }
         | {
-            /**
-             * Optional `string` value serialized in the `avatar` wire field.
-             */
             avatar?: string;
-            /**
-             * Required `string` value serialized in the `id` wire field.
-             */
             id: string;
-            /**
-             * Required `string` value serialized in the `name` wire field.
-             */
             name: string;
-            /**
-             * Required enumerated value serialized in the `type` wire field.
-             */
             type: "app";
             [key: string]: any;
           };
@@ -6569,47 +3272,20 @@ export type UserEventPayload =
        * The value of the Shared Env Var.
        */
       value?: string;
-      /**
-       * Optional `string` value serialized in the `ipAddress` wire field.
-       */
       ipAddress?: string;
-      /**
-       * Optional array value serialized in the `projectNames` wire field.
-       */
       projectNames?: string[];
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `envId` wire field.
-       */
       envId: string;
-      /**
-       * Required `string` value serialized in the `envKey` wire field.
-       */
       envKey: string;
-      /**
-       * Required `string` value serialized in the `organizationId` wire field.
-       */
       organizationId: string;
-      /**
-       * Required `string` value serialized in the `provider` wire field.
-       */
       provider: string;
-      /**
-       * Required `string` value serialized in the `repository` wire field.
-       */
       repository: string;
-      /**
-       * Required array value serialized in the `target` wire field.
-       */
       target: ("development" | "preview" | "production" | (string & {}))[];
       [key: string]: any;
     }
   | {
-      /**
-       * Optional object value serialized in the `newEnvVar` wire field.
-       */
       newEnvVar?: {
         /**
          * whether or not this env varible applies to custom environments
@@ -6673,49 +3349,19 @@ export type UserEventPayload =
          * The last editor full name or username.
          */
         lastEditedByDisplayName?: string;
-        /**
-         * Optional API value serialized in the `lastEditedByPrincipal` wire field.
-         */
         lastEditedByPrincipal?:
           | {
-              /**
-               * Optional `string` value serialized in the `avatar` wire field.
-               */
               avatar?: string;
-              /**
-               * Required `string` value serialized in the `id` wire field.
-               */
               id: string;
-              /**
-               * Optional `string` value serialized in the `name` wire field.
-               */
               name?: string | null;
-              /**
-               * Required enumerated value serialized in the `type` wire field.
-               */
               type: "user";
-              /**
-               * Required `string` value serialized in the `username` wire field.
-               */
               username: string;
               [key: string]: any;
             }
           | {
-              /**
-               * Optional `string` value serialized in the `avatar` wire field.
-               */
               avatar?: string;
-              /**
-               * Required `string` value serialized in the `id` wire field.
-               */
               id: string;
-              /**
-               * Required `string` value serialized in the `name` wire field.
-               */
               name: string;
-              /**
-               * Required enumerated value serialized in the `type` wire field.
-               */
               type: "app";
               [key: string]: any;
             };
@@ -6761,9 +3407,6 @@ export type UserEventPayload =
         value?: string;
         [key: string]: any;
       };
-      /**
-       * Optional object value serialized in the `oldEnvVar` wire field.
-       */
       oldEnvVar?: {
         /**
          * whether or not this env varible applies to custom environments
@@ -6827,49 +3470,19 @@ export type UserEventPayload =
          * The last editor full name or username.
          */
         lastEditedByDisplayName?: string;
-        /**
-         * Optional API value serialized in the `lastEditedByPrincipal` wire field.
-         */
         lastEditedByPrincipal?:
           | {
-              /**
-               * Optional `string` value serialized in the `avatar` wire field.
-               */
               avatar?: string;
-              /**
-               * Required `string` value serialized in the `id` wire field.
-               */
               id: string;
-              /**
-               * Optional `string` value serialized in the `name` wire field.
-               */
               name?: string | null;
-              /**
-               * Required enumerated value serialized in the `type` wire field.
-               */
               type: "user";
-              /**
-               * Required `string` value serialized in the `username` wire field.
-               */
               username: string;
               [key: string]: any;
             }
           | {
-              /**
-               * Optional `string` value serialized in the `avatar` wire field.
-               */
               avatar?: string;
-              /**
-               * Required `string` value serialized in the `id` wire field.
-               */
               id: string;
-              /**
-               * Required `string` value serialized in the `name` wire field.
-               */
               name: string;
-              /**
-               * Required enumerated value serialized in the `type` wire field.
-               */
               type: "app";
               [key: string]: any;
             };
@@ -6915,83 +3528,29 @@ export type UserEventPayload =
         value?: string;
         [key: string]: any;
       };
-      /**
-       * Optional object value serialized in the `updateDiff` wire field.
-       */
       updateDiff?: {
-        /**
-         * Optional enumerated value serialized in the `changedComment` wire field.
-         */
         changedComment?: boolean;
-        /**
-         * Optional enumerated value serialized in the `changedGitBranch` wire field.
-         */
         changedGitBranch?: boolean;
         /**
          * Indicates a value was submitted, not whether its plaintext changed.
          */
         changedValue: boolean;
-        /**
-         * Optional `string` value serialized in the `key` wire field.
-         */
         key?: string;
-        /**
-         * Optional array value serialized in the `newCustomEnvironmentIds` wire field.
-         */
         newCustomEnvironmentIds?: string[];
-        /**
-         * Optional `string` value serialized in the `newKey` wire field.
-         */
         newKey?: string;
-        /**
-         * Optional array value serialized in the `newTarget` wire field.
-         */
         newTarget?: ("development" | "preview" | "production" | (string & {}))[];
-        /**
-         * Optional `string` value serialized in the `newType` wire field.
-         */
         newType?: string;
-        /**
-         * Optional array value serialized in the `oldCustomEnvironmentIds` wire field.
-         */
         oldCustomEnvironmentIds?: string[];
-        /**
-         * Optional array value serialized in the `oldTarget` wire field.
-         */
         oldTarget?: ("development" | "preview" | "production" | (string & {}))[];
-        /**
-         * Optional `string` value serialized in the `oldType` wire field.
-         */
         oldType?: string;
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional array value serialized in the `newProjects` wire field.
-         */
         newProjects?: {
-          /**
-           * Required `string` value serialized in the `projectId` wire field.
-           */
           projectId: string;
-          /**
-           * Optional `string` value serialized in the `projectName` wire field.
-           */
           projectName?: string;
           [key: string]: any;
         }[];
-        /**
-         * Optional array value serialized in the `oldProjects` wire field.
-         */
         oldProjects?: {
-          /**
-           * Required `string` value serialized in the `projectId` wire field.
-           */
           projectId: string;
-          /**
-           * Optional `string` value serialized in the `projectName` wire field.
-           */
           projectName?: string;
           [key: string]: any;
         }[];
@@ -7000,111 +3559,45 @@ export type UserEventPayload =
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `number` value serialized in the `expiresAt` wire field.
-       */
       expiresAt?: number | null;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `scope` wire field.
-       */
       scope: string;
-      /**
-       * Required `string` value serialized in the `source` wire field.
-       */
       source: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `scope` wire field.
-       */
       scope: string;
-      /**
-       * Required `string` value serialized in the `source` wire field.
-       */
       source: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required API value serialized in the `configVersion` wire field.
-       */
       configVersion: string | number;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required API value serialized in the `configVersion` wire field.
-       */
       configVersion: string | number;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `number` value serialized in the `configChangeCount` wire field.
-       */
       configChangeCount?: number;
-      /**
-       * Optional array value serialized in the `configChanges` wire field.
-       */
       configChanges?: { [key: string]: unknown }[];
-      /**
-       * Required API value serialized in the `configVersion` wire field.
-       */
       configVersion: string | number;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `number` value serialized in the `configChangeCount` wire field.
-       */
       configChangeCount: number;
-      /**
-       * Required array value serialized in the `configChanges` wire field.
-       */
       configChanges: { [key: string]: unknown }[];
-      /**
-       * Required `number` value serialized in the `configVersion` wire field.
-       */
       configVersion: number;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
-      /**
-       * Required enumerated value serialized in the `restore` wire field.
-       */
       restore: boolean;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required object value serialized in the `ruleGroups` wire field.
-       */
       ruleGroups: {
         [key: string]: {
           action?: "challenge" | "deny" | "log" | (string & {});
@@ -7112,80 +3605,35 @@ export type UserEventPayload =
           [key: string]: any;
         };
       };
-      /**
-       * Required `string` value serialized in the `rulesetName` wire field.
-       */
       rulesetName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional enumerated value serialized in the `action` wire field.
-       */
       action?: "challenge" | "deny" | "log" | (string & {});
-      /**
-       * Required enumerated value serialized in the `active` wire field.
-       */
       active: boolean;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `rulesetName` wire field.
-       */
       rulesetName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `consumerProjectId` wire field.
-       */
       consumerProjectId: string;
-      /**
-       * Optional `string` value serialized in the `consumerProjectName` wire field.
-       */
       consumerProjectName?: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `newOwnerId` wire field.
-       */
       newOwnerId: string;
-      /**
-       * Required `string` value serialized in the `previousOwnerId` wire field.
-       */
       previousOwnerId: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `action` wire field.
-       */
       action: "disable" | "enable" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `source` wire field.
-       */
       source: "create" | "enable" | "upgrade" | (string & {});
       [key: string]: any;
     }
@@ -7224,684 +3672,240 @@ export type UserEventPayload =
        * Set only when an App installation token was minted (GitHub only).
        */
       installationId: string | null;
-      /**
-       * Required enumerated value serialized in the `outcome` wire field.
-       */
       outcome: "failure" | "success" | (string & {});
-      /**
-       * Required enumerated value serialized in the `provider` wire field.
-       */
       provider: "bitbucket" | "cursor-origin" | "github" | "gitlab" | (string & {});
-      /**
-       * Required `string` value serialized in the `resultCommitSha` wire field.
-       */
       resultCommitSha: string | null;
-      /**
-       * Required `string` value serialized in the `sourceCommitSha` wire field.
-       */
       sourceCommitSha: string | null;
       /**
        * Source repository, "owner/name". Null when the pushed content was generated in-request (push-files-to-repo) rather than copied from a repository.
        */
       sourceRepo: string | null;
-      /**
-       * Required enumerated value serialized in the `usedAppToken` wire field.
-       */
       usedAppToken: boolean;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `fromDeploymentId` wire field.
-       */
       fromDeploymentId: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Optional `string` value serialized in the `reason` wire field.
-       */
       reason?: string;
-      /**
-       * Required `string` value serialized in the `toDeploymentId` wire field.
-       */
       toDeploymentId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `configurationId` wire field.
-       */
       configurationId: string;
-      /**
-       * Required `string` value serialized in the `integrationId` wire field.
-       */
       integrationId: string;
-      /**
-       * Required `string` value serialized in the `integrationName` wire field.
-       */
       integrationName: string;
-      /**
-       * Required `string` value serialized in the `integrationSlug` wire field.
-       */
       integrationSlug: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `configurationId` wire field.
-       */
       configurationId: string;
-      /**
-       * Required `string` value serialized in the `integrationId` wire field.
-       */
       integrationId: string;
-      /**
-       * Optional `string` value serialized in the `integrationName` wire field.
-       */
       integrationName?: string;
-      /**
-       * Required `string` value serialized in the `integrationSlug` wire field.
-       */
       integrationSlug: string;
-      /**
-       * Required object value serialized in the `newOwner` wire field.
-       */
       newOwner: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `username` wire field.
-         */
         username: string;
         [key: string]: any;
       } | null;
-      /**
-       * Required `string` value serialized in the `userId` wire field.
-       */
       userId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `configurationId` wire field.
-       */
       configurationId: string;
-      /**
-       * Required array value serialized in the `confirmedScopes` wire field.
-       */
       confirmedScopes: string[];
-      /**
-       * Required `string` value serialized in the `integrationId` wire field.
-       */
       integrationId: string;
-      /**
-       * Required `string` value serialized in the `integrationName` wire field.
-       */
       integrationName: string;
-      /**
-       * Required `string` value serialized in the `integrationSlug` wire field.
-       */
       integrationSlug: string;
-      /**
-       * Required `string` value serialized in the `ownerId` wire field.
-       */
       ownerId: string;
-      /**
-       * Optional array value serialized in the `projectIds` wire field.
-       */
       projectIds?: string[];
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `integration` wire field.
-       */
       integration: {
-        /**
-         * Required `string` value serialized in the `configurationId` wire field.
-         */
         configurationId: string;
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
-        /**
-         * Required `string` value serialized in the `slug` wire field.
-         */
         slug: string;
         [key: string]: any;
       };
-      /**
-       * Required `string` value serialized in the `destinationTeamId` wire field.
-       */
       destinationTeamId: string;
-      /**
-       * Required `string` value serialized in the `destinationTeamName` wire field.
-       */
       destinationTeamName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `integration` wire field.
-       */
       integration: {
-        /**
-         * Required `string` value serialized in the `configurationId` wire field.
-         */
         configurationId: string;
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
-        /**
-         * Required `string` value serialized in the `slug` wire field.
-         */
         slug: string;
         [key: string]: any;
       };
-      /**
-       * Required `string` value serialized in the `originTeamId` wire field.
-       */
       originTeamId: string;
-      /**
-       * Required `string` value serialized in the `originTeamName` wire field.
-       */
       originTeamName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required array value serialized in the `configurations` wire field.
-       */
       configurations: {
-        /**
-         * Required `string` value serialized in the `configurationId` wire field.
-         */
         configurationId: string;
-        /**
-         * Required `string` value serialized in the `integrationId` wire field.
-         */
         integrationId: string;
-        /**
-         * Optional `string` value serialized in the `integrationName` wire field.
-         */
         integrationName?: string;
-        /**
-         * Required `string` value serialized in the `integrationSlug` wire field.
-         */
         integrationSlug: string;
         [key: string]: any;
       }[];
-      /**
-       * Required `string` value serialized in the `ownerId` wire field.
-       */
       ownerId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `billingPlanId` wire field.
-       */
       billingPlanId: string;
-      /**
-       * Optional `string` value serialized in the `billingPlanName` wire field.
-       */
       billingPlanName?: string;
-      /**
-       * Required `string` value serialized in the `configurationId` wire field.
-       */
       configurationId: string;
-      /**
-       * Required `string` value serialized in the `integrationId` wire field.
-       */
       integrationId: string;
-      /**
-       * Required `string` value serialized in the `integrationName` wire field.
-       */
       integrationName: string;
-      /**
-       * Required `string` value serialized in the `integrationSlug` wire field.
-       */
       integrationSlug: string;
-      /**
-       * Required `string` value serialized in the `ownerId` wire field.
-       */
       ownerId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `configurationId` wire field.
-       */
       configurationId: string;
-      /**
-       * Required `string` value serialized in the `integrationId` wire field.
-       */
       integrationId: string;
-      /**
-       * Required `string` value serialized in the `integrationName` wire field.
-       */
       integrationName: string;
-      /**
-       * Required `string` value serialized in the `integrationSlug` wire field.
-       */
       integrationSlug: string;
-      /**
-       * Required `string` value serialized in the `ownerId` wire field.
-       */
       ownerId: string;
-      /**
-       * Optional API value serialized in the `projectIds` wire field.
-       */
       projectIds?: string[] | "all" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `configurationId` wire field.
-       */
       configurationId: string;
-      /**
-       * Required `string` value serialized in the `databaseName` wire field.
-       */
       databaseName: string;
-      /**
-       * Required `string` value serialized in the `errorCode` wire field.
-       */
       errorCode: string | null;
-      /**
-       * Required `number` value serialized in the `failedQueryIndex` wire field.
-       */
       failedQueryIndex: number | null;
-      /**
-       * Required `string` value serialized in the `integrationId` wire field.
-       */
       integrationId: string;
-      /**
-       * Required `string` value serialized in the `integrationProductSlug` wire field.
-       */
       integrationProductSlug: string;
-      /**
-       * Required `string` value serialized in the `integrationSlug` wire field.
-       */
       integrationSlug: string;
-      /**
-       * Required array value serialized in the `queries` wire field.
-       */
       queries: {
-        /**
-         * Required `string` value serialized in the `command` wire field.
-         */
         command: string | null;
-        /**
-         * Optional array value serialized in the `primaryKey` wire field.
-         */
         primaryKey?: {
-          /**
-           * Required `string` value serialized in the `column` wire field.
-           */
           column: string;
-          /**
-           * Required `string` value serialized in the `value` wire field.
-           */
           value: string | null;
           [key: string]: any;
         }[];
-        /**
-         * Optional `number` value serialized in the `rowCount` wire field.
-         */
         rowCount?: number;
-        /**
-         * Optional array value serialized in the `tables` wire field.
-         */
         tables?: string[];
         [key: string]: any;
       }[];
-      /**
-       * Required `number` value serialized in the `queryCount` wire field.
-       */
       queryCount: number;
-      /**
-       * Required enumerated value serialized in the `queryType` wire field.
-       */
       queryType: "data-edit" | "data-view" | "schema" | "user" | (string & {});
-      /**
-       * Required enumerated value serialized in the `readonly` wire field.
-       */
       readonly: boolean;
-      /**
-       * Required `string` value serialized in the `resourceId` wire field.
-       */
       resourceId: string;
-      /**
-       * Required enumerated value serialized in the `rolledBack` wire field.
-       */
       rolledBack: boolean;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `configurationId` wire field.
-       */
       configurationId: string;
-      /**
-       * Optional `string` value serialized in the `errorCode` wire field.
-       */
       errorCode?: string;
-      /**
-       * Required `string` value serialized in the `integrationId` wire field.
-       */
       integrationId: string;
-      /**
-       * Required `string` value serialized in the `integrationProductSlug` wire field.
-       */
       integrationProductSlug: string;
-      /**
-       * Required `string` value serialized in the `integrationSlug` wire field.
-       */
       integrationSlug: string;
-      /**
-       * Required `string` value serialized in the `resourceId` wire field.
-       */
       resourceId: string;
-      /**
-       * Required array value serialized in the `commands` wire field.
-       */
       commands: {
-        /**
-         * Required `string` value serialized in the `command` wire field.
-         */
         command: string;
-        /**
-         * Optional `string` value serialized in the `errorCode` wire field.
-         */
         errorCode?: string;
         [key: string]: any;
       }[];
-      /**
-       * Optional `number` value serialized in the `errorIndex` wire field.
-       */
       errorIndex?: number;
-      /**
-       * Required enumerated value serialized in the `readonly` wire field.
-       */
       readonly: boolean;
-      /**
-       * Required enumerated value serialized in the `requestKind` wire field.
-       */
       requestKind: "raw_commands" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `configurationId` wire field.
-       */
       configurationId: string;
-      /**
-       * Optional `string` value serialized in the `errorCode` wire field.
-       */
       errorCode?: string;
-      /**
-       * Required `string` value serialized in the `integrationId` wire field.
-       */
       integrationId: string;
-      /**
-       * Required `string` value serialized in the `integrationProductSlug` wire field.
-       */
       integrationProductSlug: string;
-      /**
-       * Required `string` value serialized in the `integrationSlug` wire field.
-       */
       integrationSlug: string;
-      /**
-       * Required `string` value serialized in the `resourceId` wire field.
-       */
       resourceId: string;
-      /**
-       * Optional `string` value serialized in the `pattern` wire field.
-       */
       pattern?: string;
-      /**
-       * Required enumerated value serialized in the `requestKind` wire field.
-       */
       requestKind: "list_keys" | (string & {});
-      /**
-       * Optional `string` value serialized in the `type` wire field.
-       */
       type?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `configurationId` wire field.
-       */
       configurationId: string;
-      /**
-       * Optional `string` value serialized in the `errorCode` wire field.
-       */
       errorCode?: string;
-      /**
-       * Required `string` value serialized in the `integrationId` wire field.
-       */
       integrationId: string;
-      /**
-       * Required `string` value serialized in the `integrationProductSlug` wire field.
-       */
       integrationProductSlug: string;
-      /**
-       * Required `string` value serialized in the `integrationSlug` wire field.
-       */
       integrationSlug: string;
-      /**
-       * Required `string` value serialized in the `resourceId` wire field.
-       */
       resourceId: string;
-      /**
-       * Required array value serialized in the `keys` wire field.
-       */
       keys: string[];
-      /**
-       * Required enumerated value serialized in the `requestKind` wire field.
-       */
       requestKind: "get_keys_metadata" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `configurationId` wire field.
-       */
       configurationId: string;
-      /**
-       * Optional `string` value serialized in the `errorCode` wire field.
-       */
       errorCode?: string;
-      /**
-       * Required `string` value serialized in the `integrationId` wire field.
-       */
       integrationId: string;
-      /**
-       * Required `string` value serialized in the `integrationProductSlug` wire field.
-       */
       integrationProductSlug: string;
-      /**
-       * Required `string` value serialized in the `integrationSlug` wire field.
-       */
       integrationSlug: string;
-      /**
-       * Required `string` value serialized in the `resourceId` wire field.
-       */
       resourceId: string;
-      /**
-       * Required `string` value serialized in the `key` wire field.
-       */
       key: string;
-      /**
-       * Required enumerated value serialized in the `requestKind` wire field.
-       */
       requestKind: "get_key_data" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `integrationId` wire field.
-       */
       integrationId: string;
-      /**
-       * Required `string` value serialized in the `integrationName` wire field.
-       */
       integrationName: string;
-      /**
-       * Required `string` value serialized in the `integrationSlug` wire field.
-       */
       integrationSlug: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `algorithm` wire field.
-       */
       algorithm: string;
-      /**
-       * Required `string` value serialized in the `issuerId` wire field.
-       */
       issuerId: string;
-      /**
-       * Required `string` value serialized in the `issuerName` wire field.
-       */
       issuerName: string;
-      /**
-       * Optional `string` value serialized in the `managedBy` wire field.
-       */
       managedBy?: string;
-      /**
-       * Required `string` value serialized in the `origin` wire field.
-       */
       origin: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `issuerId` wire field.
-       */
       issuerId: string;
-      /**
-       * Required `string` value serialized in the `issuerName` wire field.
-       */
       issuerName: string;
-      /**
-       * Optional `string` value serialized in the `managedBy` wire field.
-       */
       managedBy?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `issuerId` wire field.
-       */
       issuerId: string;
-      /**
-       * Required `string` value serialized in the `issuerName` wire field.
-       */
       issuerName: string;
-      /**
-       * Optional `string` value serialized in the `keyId` wire field.
-       */
       keyId?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `clientId` wire field.
-       */
       clientId?: string;
-      /**
-       * Optional array value serialized in the `environments` wire field.
-       */
       environments?: string[];
-      /**
-       * Required `string` value serialized in the `issuerId` wire field.
-       */
       issuerId: string;
-      /**
-       * Required `string` value serialized in the `issuerName` wire field.
-       */
       issuerName: string;
-      /**
-       * Required `string` value serialized in the `kind` wire field.
-       */
       kind: string;
-      /**
-       * Optional `string` value serialized in the `projectId` wire field.
-       */
       projectId?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `issuerId` wire field.
-       */
       issuerId: string;
-      /**
-       * Required `string` value serialized in the `issuerName` wire field.
-       */
       issuerName: string;
-      /**
-       * Required `string` value serialized in the `kind` wire field.
-       */
       kind: string;
-      /**
-       * Required `string` value serialized in the `policyKey` wire field.
-       */
       policyKey: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `integrationName` wire field.
-       */
       integrationName?: string;
-      /**
-       * Required `string` value serialized in the `logDrainUrl` wire field.
-       */
       logDrainUrl: string | null;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `integrationName` wire field.
-       */
       integrationName?: string;
-      /**
-       * Required `string` value serialized in the `logDrainUrl` wire field.
-       */
       logDrainUrl: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `login` wire field.
-       */
       login: string;
-      /**
-       * Required enumerated value serialized in the `provider` wire field.
-       */
       provider:
         | "apple"
         | "bitbucket"
@@ -7916,9 +3920,6 @@ export type UserEventPayload =
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `provider` wire field.
-       */
       provider:
         | "apple"
         | "bitbucket"
@@ -7933,22 +3934,10 @@ export type UserEventPayload =
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `env` wire field.
-       */
       env?: string;
-      /**
-       * Optional API value serialized in the `factors` wire field.
-       */
       factors?:
         | {
-            /**
-             * Optional enumerated value serialized in the `legacy` wire field.
-             */
             legacy?: boolean;
-            /**
-             * Required enumerated value serialized in the `origin` wire field.
-             */
             origin:
               | "apple"
               | "bitbucket"
@@ -7965,29 +3954,14 @@ export type UserEventPayload =
               | "saml"
               | "webauthn"
               | (string & {});
-            /**
-             * Optional `string` value serialized in the `ssoType` wire field.
-             */
             ssoType?: string;
-            /**
-             * Optional `string` value serialized in the `teamId` wire field.
-             */
             teamId?: string;
-            /**
-             * Optional `string` value serialized in the `username` wire field.
-             */
             username?: string;
             [key: string]: any;
           }[]
         | (
             | {
-                /**
-                 * Optional enumerated value serialized in the `legacy` wire field.
-                 */
                 legacy?: boolean;
-                /**
-                 * Required enumerated value serialized in the `origin` wire field.
-                 */
                 origin:
                   | "apple"
                   | "bitbucket"
@@ -8004,83 +3978,38 @@ export type UserEventPayload =
                   | "saml"
                   | "webauthn"
                   | (string & {});
-                /**
-                 * Optional `string` value serialized in the `ssoType` wire field.
-                 */
                 ssoType?: string;
-                /**
-                 * Optional `string` value serialized in the `teamId` wire field.
-                 */
                 teamId?: string;
-                /**
-                 * Optional `string` value serialized in the `username` wire field.
-                 */
                 username?: string;
                 [key: string]: any;
               }
             | {
-                /**
-                 * Required enumerated value serialized in the `origin` wire field.
-                 */
                 origin: "recovery-code" | "totp" | "webauthn" | (string & {});
                 [key: string]: any;
               }
           )[];
-      /**
-       * Optional object value serialized in the `geolocation` wire field.
-       */
       geolocation?: {
-        /**
-         * Optional object value serialized in the `city` wire field.
-         */
         city?: {
-          /**
-           * Required object value serialized in the `names` wire field.
-           */
           names: {
-            /**
-             * Required `string` value serialized in the `en` wire field.
-             */
             en: string;
             [key: string]: any;
           };
           [key: string]: any;
         };
-        /**
-         * Required object value serialized in the `country` wire field.
-         */
         country: {
-          /**
-           * Required object value serialized in the `names` wire field.
-           */
           names: {
-            /**
-             * Required `string` value serialized in the `en` wire field.
-             */
             en: string;
             [key: string]: any;
           };
           [key: string]: any;
         };
-        /**
-         * Optional object value serialized in the `most_specific_subdivision` wire field.
-         */
         mostSpecificSubdivision?: {
-          /**
-           * Required object value serialized in the `names` wire field.
-           */
           names: {
-            /**
-             * Required `string` value serialized in the `en` wire field.
-             */
             en: string;
             [key: string]: any;
           };
           [key: string]: any;
         };
-        /**
-         * Optional `string` value serialized in the `regionName` wire field.
-         */
         regionName?: string;
         [key: string]: any;
       } | null;
@@ -8088,247 +4017,91 @@ export type UserEventPayload =
        * Browser login correlation ID. This is not an authentication credential.
        */
       loginSessionId?: string;
-      /**
-       * Optional `string` value serialized in the `os` wire field.
-       */
       os?: string;
-      /**
-       * Optional `string` value serialized in the `ssoType` wire field.
-       */
       ssoType?: string;
-      /**
-       * Optional `string` value serialized in the `userAgent` wire field.
-       */
       userAgent?: string;
-      /**
-       * Optional `string` value serialized in the `username` wire field.
-       */
       username?: string;
-      /**
-       * Optional enumerated value serialized in the `viaApple` wire field.
-       */
       viaApple?: boolean;
-      /**
-       * Optional enumerated value serialized in the `viaBitbucket` wire field.
-       */
       viaBitbucket?: boolean;
-      /**
-       * Optional enumerated value serialized in the `viaGithub` wire field.
-       */
       viaGithub?: boolean;
-      /**
-       * Optional enumerated value serialized in the `viaGitlab` wire field.
-       */
       viaGitlab?: boolean;
-      /**
-       * Optional enumerated value serialized in the `viaGoogle` wire field.
-       */
       viaGoogle?: boolean;
-      /**
-       * Optional enumerated value serialized in the `viaOTP` wire field.
-       */
       viaOtp?: boolean;
-      /**
-       * Optional enumerated value serialized in the `viaPasskey` wire field.
-       */
       viaPasskey?: boolean;
-      /**
-       * Optional enumerated value serialized in the `viaSamlSso` wire field.
-       */
       viaSamlSso?: boolean;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Required `string` value serialized in the `toDeploymentId` wire field.
-       */
       toDeploymentId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `invoiceCollection` wire field.
-       */
       invoiceCollection: boolean;
       [key: string]: any;
     }
   | {
-      /**
-       * Required array value serialized in the `periods` wire field.
-       */
       periods: {
-        /**
-         * Required `string` value serialized in the `endDate` wire field.
-         */
         endDate: string;
-        /**
-         * Required `string` value serialized in the `percent` wire field.
-         */
         percent: string;
-        /**
-         * Required `number` value serialized in the `periodNumber` wire field.
-         */
         periodNumber: number;
-        /**
-         * Required `string` value serialized in the `startDate` wire field.
-         */
         startDate: string;
         [key: string]: any;
       }[];
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `number` value serialized in the `allowedIntegrationCount` wire field.
-       */
       allowedIntegrationCount?: number;
-      /**
-       * Optional array value serialized in the `allowedIntegrationIds` wire field.
-       */
       allowedIntegrationIds?: string[];
-      /**
-       * Required enumerated value serialized in the `enabled` wire field.
-       */
       enabled: boolean;
-      /**
-       * Optional `number` value serialized in the `resourceOnlyIntegrationCount` wire field.
-       */
       resourceOnlyIntegrationCount?: number;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `id` wire field.
-       */
       id: string;
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
-      /**
-       * Required `string` value serialized in the `slug` wire field.
-       */
       slug: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional enumerated value serialized in the `enablePolyrepoBranchRouting` wire field.
-       */
       enablePolyrepoBranchRouting?: boolean;
-      /**
-       * Optional `string` value serialized in the `fallbackEnvironment` wire field.
-       */
       fallbackEnvironment?: string;
-      /**
-       * Required `string` value serialized in the `id` wire field.
-       */
       id: string;
-      /**
-       * Optional `string` value serialized in the `name` wire field.
-       */
       name?: string;
-      /**
-       * Required object value serialized in the `prev` wire field.
-       */
       prev: {
-        /**
-         * Optional enumerated value serialized in the `enablePolyrepoBranchRouting` wire field.
-         */
         enablePolyrepoBranchRouting?: boolean;
-        /**
-         * Required `string` value serialized in the `fallbackEnvironment` wire field.
-         */
         fallbackEnvironment: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
-        /**
-         * Required `string` value serialized in the `slug` wire field.
-         */
         slug: string;
         [key: string]: any;
       };
-      /**
-       * Optional `string` value serialized in the `slug` wire field.
-       */
       slug?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `group` wire field.
-       */
       group: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
-        /**
-         * Required `string` value serialized in the `slug` wire field.
-         */
         slug: string;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `project` wire field.
-       */
       project: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `group` wire field.
-       */
       group: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
-        /**
-         * Required `string` value serialized in the `slug` wire field.
-         */
         slug: string;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `prev` wire field.
-       */
       prev: {
-        /**
-         * Required object value serialized in the `project` wire field.
-         */
         project: {
-          /**
-           * Optional API value serialized in the `microfrontends` wire field.
-           */
           microfrontends?:
             | {
                 /**
@@ -8355,9 +4128,6 @@ export type UserEventPayload =
                  * together.
                  */
                 groupIds: string[];
-                /**
-                 * Required enumerated value serialized in the `isDefaultApp` wire field.
-                 */
                 isDefaultApp: boolean;
                 /**
                  * Timestamp when the microfrontends settings were last updated.
@@ -8394,9 +4164,6 @@ export type UserEventPayload =
                  * together.
                  */
                 groupIds: string[];
-                /**
-                 * Optional enumerated value serialized in the `isDefaultApp` wire field.
-                 */
                 isDefaultApp?: boolean;
                 /**
                  * Whether observability data should be routed to this microfrontend project or a root project.
@@ -8409,21 +4176,9 @@ export type UserEventPayload =
                 [key: string]: any;
               }
             | {
-                /**
-                 * Required enumerated value serialized in the `enabled` wire field.
-                 */
                 enabled: boolean;
-                /**
-                 * Optional enumerated value serialized in the `freeProjectForLegacyLimits` wire field.
-                 */
                 freeProjectForLegacyLimits?: boolean;
-                /**
-                 * Required array value serialized in the `groupIds` wire field.
-                 */
                 groupIds: unknown[];
-                /**
-                 * Required `number` value serialized in the `updatedAt` wire field.
-                 */
                 updatedAt: number;
                 [key: string]: any;
               };
@@ -8431,17 +4186,8 @@ export type UserEventPayload =
         };
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `project` wire field.
-       */
       project: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional API value serialized in the `microfrontends` wire field.
-         */
         microfrontends?:
           | {
               /**
@@ -8467,9 +4213,6 @@ export type UserEventPayload =
                * together.
                */
               groupIds: string[];
-              /**
-               * Required enumerated value serialized in the `isDefaultApp` wire field.
-               */
               isDefaultApp: boolean;
               /**
                * Timestamp when the microfrontends settings were last updated.
@@ -8505,9 +4248,6 @@ export type UserEventPayload =
                * together.
                */
               groupIds: string[];
-              /**
-               * Optional enumerated value serialized in the `isDefaultApp` wire field.
-               */
               isDefaultApp?: boolean;
               /**
                * Whether observability data should be routed to this microfrontend project or a root project.
@@ -8520,119 +4260,50 @@ export type UserEventPayload =
               [key: string]: any;
             }
           | {
-              /**
-               * Required enumerated value serialized in the `enabled` wire field.
-               */
               enabled: boolean;
-              /**
-               * Optional enumerated value serialized in the `freeProjectForLegacyLimits` wire field.
-               */
               freeProjectForLegacyLimits?: boolean;
-              /**
-               * Required array value serialized in the `groupIds` wire field.
-               */
               groupIds: unknown[];
-              /**
-               * Required `number` value serialized in the `updatedAt` wire field.
-               */
               updatedAt: number;
               [key: string]: any;
             };
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `alertId` wire field.
-       */
       alertId: string;
-      /**
-       * Required `string` value serialized in the `alertName` wire field.
-       */
       alertName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `projectId` wire field.
-       */
       projectId?: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `avatar` wire field.
-       */
       avatar: string | null;
-      /**
-       * Required `string` value serialized in the `organizationId` wire field.
-       */
       organizationId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
-      /**
-       * Required `string` value serialized in the `organizationId` wire field.
-       */
       organizationId: string;
-      /**
-       * Required `string` value serialized in the `rootTeamId` wire field.
-       */
       rootTeamId: string;
-      /**
-       * Required `string` value serialized in the `slug` wire field.
-       */
       slug: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `directoryId` wire field.
-       */
       directoryId: string;
-      /**
-       * Required `string` value serialized in the `organizationId` wire field.
-       */
       organizationId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `directoryGroupId` wire field.
-       */
       directoryGroupId: string;
-      /**
-       * Required `string` value serialized in the `directoryId` wire field.
-       */
       directoryId: string;
-      /**
-       * Required `string` value serialized in the `groupName` wire field.
-       */
       groupName: string;
-      /**
-       * Required object value serialized in the `next` wire field.
-       */
       next: {
-        /**
-         * Required array value serialized in the `organizationPermissions` wire field.
-         */
         organizationPermissions: ("OrgAdmin" | (string & {}))[];
-        /**
-         * Required array value serialized in the `teamRoles` wire field.
-         */
         teamRoles: (
           | "BILLING"
           | "CONTRIBUTOR"
@@ -8644,9 +4315,6 @@ export type UserEventPayload =
           | "VIEWER_FOR_PLUS"
           | (string & {})
         )[];
-        /**
-         * Required object value serialized in the `teams` wire field.
-         */
         teams: {
           [key: string]: {
             teamRoles: (
@@ -8665,74 +4333,29 @@ export type UserEventPayload =
         };
         [key: string]: any;
       };
-      /**
-       * Required `string` value serialized in the `organizationId` wire field.
-       */
       organizationId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `directoryGroupId` wire field.
-       */
       directoryGroupId: string;
-      /**
-       * Required `string` value serialized in the `directoryId` wire field.
-       */
       directoryId: string;
-      /**
-       * Required `string` value serialized in the `organizationId` wire field.
-       */
       organizationId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required array value serialized in the `copiedDomains` wire field.
-       */
       copiedDomains: string[];
-      /**
-       * Required enumerated value serialized in the `enabledOrganizationEmu` wire field.
-       */
       enabledOrganizationEmu: boolean;
-      /**
-       * Required array value serialized in the `enabledTeamIds` wire field.
-       */
       enabledTeamIds: string[];
-      /**
-       * Required `string` value serialized in the `organizationId` wire field.
-       */
       organizationId: string;
-      /**
-       * Required `string` value serialized in the `teamId` wire field.
-       */
       teamId: string;
-      /**
-       * Required `string` value serialized in the `teamSlug` wire field.
-       */
       teamSlug: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `enabled` wire field.
-       */
       enabled: boolean;
-      /**
-       * Required array value serialized in the `enforcedTeamIds` wire field.
-       */
       enforcedTeamIds: string[];
-      /**
-       * Required `string` value serialized in the `organizationId` wire field.
-       */
       organizationId: string;
-      /**
-       * Required enumerated value serialized in the `previousEnabled` wire field.
-       */
       previousEnabled: boolean;
-      /**
-       * Required enumerated value serialized in the `trigger` wire field.
-       */
       trigger:
         | "directory_sync_updated"
         | "domain_deleted"
@@ -8744,569 +4367,200 @@ export type UserEventPayload =
         | "team_removed"
         | "toggle"
         | (string & {});
-      /**
-       * Required array value serialized in the `unenforcedTeamIds` wire field.
-       */
       unenforcedTeamIds: string[];
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `enabled` wire field.
-       */
       enabled: boolean;
-      /**
-       * Required `string` value serialized in the `organizationId` wire field.
-       */
       organizationId: string;
-      /**
-       * Required `string` value serialized in the `teamId` wire field.
-       */
       teamId: string;
-      /**
-       * Required `string` value serialized in the `teamSlug` wire field.
-       */
       teamSlug: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `organizationId` wire field.
-       */
       organizationId: string;
-      /**
-       * Required `string` value serialized in the `slug` wire field.
-       */
       slug: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `billingPlan` wire field.
-       */
       billingPlan: "enterprise" | "platform" | (string & {});
-      /**
-       * Required `string` value serialized in the `organizationId` wire field.
-       */
       organizationId: string;
-      /**
-       * Required `string` value serialized in the `teamId` wire field.
-       */
       teamId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `enforced` wire field.
-       */
       enforced: boolean;
-      /**
-       * Required `string` value serialized in the `organizationId` wire field.
-       */
       organizationId: string;
-      /**
-       * Required `string` value serialized in the `organizationSlug` wire field.
-       */
       organizationSlug: string;
-      /**
-       * Required enumerated value serialized in the `previousEnforced` wire field.
-       */
       previousEnforced: boolean;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `mode` wire field.
-       */
       mode: "organization" | "team" | (string & {});
-      /**
-       * Required `string` value serialized in the `organizationId` wire field.
-       */
       organizationId: string;
-      /**
-       * Required enumerated value serialized in the `previousMode` wire field.
-       */
       previousMode: "organization" | "team" | (string & {});
-      /**
-       * Required `string` value serialized in the `teamId` wire field.
-       */
       teamId: string;
-      /**
-       * Required `string` value serialized in the `teamName` wire field.
-       */
       teamName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `blockReason` wire field.
-       */
       blockReason?: string;
-      /**
-       * Required `string` value serialized in the `cause` wire field.
-       */
       cause: string;
-      /**
-       * Required `string` value serialized in the `ownerId` wire field.
-       */
       ownerId: string;
-      /**
-       * Optional object value serialized in the `siftRoute` wire field.
-       */
       siftRoute?: {
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
-      /**
-       * Required `string` value serialized in the `source` wire field.
-       */
       source: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `cause` wire field.
-       */
       cause: string;
-      /**
-       * Required `string` value serialized in the `ownerId` wire field.
-       */
       ownerId: string;
-      /**
-       * Optional `string` value serialized in the `reason` wire field.
-       */
       reason?: string | null;
-      /**
-       * Required `string` value serialized in the `source` wire field.
-       */
       source: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `blockReason` wire field.
-       */
       blockReason?: string;
-      /**
-       * Required `string` value serialized in the `cause` wire field.
-       */
       cause: string;
-      /**
-       * Required `string` value serialized in the `ownerId` wire field.
-       */
       ownerId: string;
-      /**
-       * Required `string` value serialized in the `source` wire field.
-       */
       source: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `cause` wire field.
-       */
       cause: string;
-      /**
-       * Required `string` value serialized in the `ownerId` wire field.
-       */
       ownerId: string;
-      /**
-       * Required `string` value serialized in the `source` wire field.
-       */
       source: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `next` wire field.
-       */
       next: {
-        /**
-         * Required enumerated value serialized in the `allowUnsafeScriptSrcKeywords` wire field.
-         */
         allowUnsafeScriptSrcKeywords: boolean;
-        /**
-         * Optional `string` value serialized in the `computedConnectSrc` wire field.
-         */
         computedConnectSrc?: string;
-        /**
-         * Optional `string` value serialized in the `computedConnectSrcPreview` wire field.
-         */
         computedConnectSrcPreview?: string;
-        /**
-         * Optional `string` value serialized in the `computedScriptSrc` wire field.
-         */
         computedScriptSrc?: string;
-        /**
-         * Optional `string` value serialized in the `computedScriptSrcPreview` wire field.
-         */
         computedScriptSrcPreview?: string;
-        /**
-         * Optional enumerated value serialized in the `connectSrcNotificationsEnabled` wire field.
-         */
         connectSrcNotificationsEnabled?: boolean;
-        /**
-         * Required enumerated value serialized in the `enabled` wire field.
-         */
         enabled: boolean;
-        /**
-         * Optional enumerated value serialized in the `enforcementScope` wire field.
-         */
         enforcementScope?: "all" | "preview" | (string & {});
-        /**
-         * Required `number` value serialized in the `enforcePercentage` wire field.
-         */
         enforcePercentage: number;
-        /**
-         * Required `string` value serialized in the `mode` wire field.
-         */
         mode: string;
-        /**
-         * Required enumerated value serialized in the `newResourceBlockingPolicy` wire field.
-         */
         newResourceBlockingPolicy: "allow" | "block" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `omitScriptNonce` wire field.
-         */
         omitScriptNonce?: boolean;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `previous` wire field.
-       */
       previous: {
-        /**
-         * Required enumerated value serialized in the `allowUnsafeScriptSrcKeywords` wire field.
-         */
         allowUnsafeScriptSrcKeywords: boolean;
-        /**
-         * Optional `string` value serialized in the `computedConnectSrc` wire field.
-         */
         computedConnectSrc?: string;
-        /**
-         * Optional `string` value serialized in the `computedConnectSrcPreview` wire field.
-         */
         computedConnectSrcPreview?: string;
-        /**
-         * Optional `string` value serialized in the `computedScriptSrc` wire field.
-         */
         computedScriptSrc?: string;
-        /**
-         * Optional `string` value serialized in the `computedScriptSrcPreview` wire field.
-         */
         computedScriptSrcPreview?: string;
-        /**
-         * Optional enumerated value serialized in the `connectSrcNotificationsEnabled` wire field.
-         */
         connectSrcNotificationsEnabled?: boolean;
-        /**
-         * Required enumerated value serialized in the `enabled` wire field.
-         */
         enabled: boolean;
-        /**
-         * Optional enumerated value serialized in the `enforcementScope` wire field.
-         */
         enforcementScope?: "all" | "preview" | (string & {});
-        /**
-         * Required `number` value serialized in the `enforcePercentage` wire field.
-         */
         enforcePercentage: number;
-        /**
-         * Required `string` value serialized in the `mode` wire field.
-         */
         mode: string;
-        /**
-         * Required enumerated value serialized in the `newResourceBlockingPolicy` wire field.
-         */
         newResourceBlockingPolicy: "allow" | "block" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `omitScriptNonce` wire field.
-         */
         omitScriptNonce?: boolean;
         [key: string]: any;
       } | null;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `headerName` wire field.
-       */
       headerName: string;
-      /**
-       * Required `string` value serialized in the `justification` wire field.
-       */
       justification: string;
-      /**
-       * Required `string` value serialized in the `previousStatus` wire field.
-       */
       previousStatus: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `headerName` wire field.
-       */
       headerName: string;
-      /**
-       * Required `string` value serialized in the `justification` wire field.
-       */
       justification: string | null;
-      /**
-       * Required `string` value serialized in the `previousStatus` wire field.
-       */
       previousStatus: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `number` value serialized in the `connectSrcCount` wire field.
-       */
       connectSrcCount: number;
-      /**
-       * Optional enumerated value serialized in the `connectSrcNormalizationRulesCleared` wire field.
-       */
       connectSrcNormalizationRulesCleared?: boolean;
-      /**
-       * Required `number` value serialized in the `connectSrcOriginCount` wire field.
-       */
       connectSrcOriginCount: number;
-      /**
-       * Optional `number` value serialized in the `connectSrcUserNormalizationRuleCount` wire field.
-       */
       connectSrcUserNormalizationRuleCount?: number;
-      /**
-       * Required `number` value serialized in the `deletedCount` wire field.
-       */
       deletedCount: number;
-      /**
-       * Required `number` value serialized in the `headerCount` wire field.
-       */
       headerCount: number;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Required `number` value serialized in the `scriptCount` wire field.
-       */
       scriptCount: number;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional enumerated value serialized in the `approvalScope` wire field.
-       */
       approvalScope?: "all" | "preview" | (string & {});
-      /**
-       * Required `string` value serialized in the `justification` wire field.
-       */
       justification: string;
-      /**
-       * Optional enumerated value serialized in the `kind` wire field.
-       */
       kind?: "connectSrc" | "script" | (string & {});
-      /**
-       * Required `string` value serialized in the `previousStatus` wire field.
-       */
       previousStatus: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `url` wire field.
-       */
       url: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `resourceUrl` wire field.
-       */
       resourceUrl: string;
-      /**
-       * Required enumerated value serialized in the `type` wire field.
-       */
       type: "script" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `headerName` wire field.
-       */
       headerName: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required enumerated value serialized in the `type` wire field.
-       */
       type: "header" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `resourceUrl` wire field.
-       */
       resourceUrl: string;
-      /**
-       * Required enumerated value serialized in the `type` wire field.
-       */
       type: "connectSrc" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `headerName` wire field.
-       */
       headerName?: string;
-      /**
-       * Required `string` value serialized in the `justification` wire field.
-       */
       justification: string | null;
-      /**
-       * Optional enumerated value serialized in the `kind` wire field.
-       */
       kind?: "connectSrc" | "script" | (string & {});
-      /**
-       * Required `string` value serialized in the `previousStatus` wire field.
-       */
       previousStatus: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Optional `string` value serialized in the `url` wire field.
-       */
       url?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `justification` wire field.
-       */
       justification: string;
-      /**
-       * Required `string` value serialized in the `pattern` wire field.
-       */
       pattern: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `newName` wire field.
-       */
       newName: string;
-      /**
-       * Required `string` value serialized in the `oldName` wire field.
-       */
       oldName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `connectorId` wire field.
-       */
       connectorId: string;
-      /**
-       * Required `string` value serialized in the `connectorService` wire field.
-       */
       connectorService: string;
-      /**
-       * Required `string` value serialized in the `connectorType` wire field.
-       */
       connectorType: string;
-      /**
-       * Optional enumerated value serialized in the `emailVerified` wire field.
-       */
       emailVerified?: boolean;
-      /**
-       * Required `string` value serialized in the `environment` wire field.
-       */
       environment: string;
-      /**
-       * Required `string` value serialized in the `externalIssuer` wire field.
-       */
       externalIssuer: string;
-      /**
-       * Required `string` value serialized in the `externalSubject` wire field.
-       */
       externalSubject: string;
-      /**
-       * Required `string` value serialized in the `host` wire field.
-       */
       host: string;
-      /**
-       * Optional `string` value serialized in the `installationId` wire field.
-       */
       installationId?: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `sessionId` wire field.
-       */
       sessionId: string;
-      /**
-       * Optional `string` value serialized in the `tenantId` wire field.
-       */
       tenantId?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `next` wire field.
-       */
       next: {
-        /**
-         * Optional object value serialized in the `passport` wire field.
-         */
         passport?: {
-          /**
-           * Required `string` value serialized in the `connectorId` wire field.
-           */
           connectorId: string;
-          /**
-           * Required enumerated value serialized in the `deploymentType` wire field.
-           */
           deploymentType:
             | "all"
             | "all_except_custom_domains"
@@ -9317,21 +4571,9 @@ export type UserEventPayload =
         } | null;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `previous` wire field.
-       */
       previous: {
-        /**
-         * Optional object value serialized in the `passport` wire field.
-         */
         passport?: {
-          /**
-           * Required `string` value serialized in the `connectorId` wire field.
-           */
           connectorId: string;
-          /**
-           * Required enumerated value serialized in the `deploymentType` wire field.
-           */
           deploymentType:
             | "all"
             | "all_except_custom_domains"
@@ -9342,32 +4584,14 @@ export type UserEventPayload =
         } | null;
         [key: string]: any;
       };
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `next` wire field.
-       */
       next: {
-        /**
-         * Optional object value serialized in the `passport` wire field.
-         */
         passport?: {
-          /**
-           * Required `string` value serialized in the `connectorId` wire field.
-           */
           connectorId: string;
-          /**
-           * Required enumerated value serialized in the `deploymentType` wire field.
-           */
           deploymentType:
             | "all"
             | "all_except_custom_domains"
@@ -9378,21 +4602,9 @@ export type UserEventPayload =
         } | null;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `previous` wire field.
-       */
       previous: {
-        /**
-         * Optional object value serialized in the `passport` wire field.
-         */
         passport?: {
-          /**
-           * Required `string` value serialized in the `connectorId` wire field.
-           */
           connectorId: string;
-          /**
-           * Required enumerated value serialized in the `deploymentType` wire field.
-           */
           deploymentType:
             | "all"
             | "all_except_custom_domains"
@@ -9410,41 +4622,17 @@ export type UserEventPayload =
        * Whether the plan change was system-initiated rather than human-initiated.
        */
       automated?: boolean;
-      /**
-       * Optional enumerated value serialized in the `isDowngrade` wire field.
-       */
       isDowngrade?: boolean;
-      /**
-       * Optional enumerated value serialized in the `isReactivate` wire field.
-       */
       isReactivate?: boolean;
-      /**
-       * Optional enumerated value serialized in the `isTrialUpgrade` wire field.
-       */
       isTrialUpgrade?: boolean;
-      /**
-       * Required `string` value serialized in the `plan` wire field.
-       */
       plan: string;
-      /**
-       * Optional `string` value serialized in the `prevPlan` wire field.
-       */
       prevPlan?: string;
-      /**
-       * Optional `string` value serialized in the `priorPlan` wire field.
-       */
       priorPlan?: string;
       /**
        * Why the plan changed. For downgrades, this is a {@link DowngradeReason} from `@api/pubsub-types` (e.g. `user_downgrade`, `trial_expired`).
        */
       reason?: string;
-      /**
-       * Optional `number` value serialized in the `removedMemberCount` wire field.
-       */
       removedMemberCount?: number;
-      /**
-       * Optional object value serialized in the `removedUsers` wire field.
-       */
       removedUsers?: {
         [key: string]: {
           confirmed: boolean;
@@ -9496,13 +4684,7 @@ export type UserEventPayload =
           [key: string]: any;
         };
       };
-      /**
-       * Optional `number` value serialized in the `timestamp` wire field.
-       */
       timestamp?: number;
-      /**
-       * Optional `string` value serialized in the `userAgent` wire field.
-       */
       userAgent?: string;
       [key: string]: any;
     }
@@ -9511,41 +4693,17 @@ export type UserEventPayload =
        * Whether the plan change was system-initiated rather than human-initiated.
        */
       automated?: boolean;
-      /**
-       * Optional enumerated value serialized in the `isDowngrade` wire field.
-       */
       isDowngrade?: boolean;
-      /**
-       * Optional enumerated value serialized in the `isReactivate` wire field.
-       */
       isReactivate?: boolean;
-      /**
-       * Optional enumerated value serialized in the `isTrialUpgrade` wire field.
-       */
       isTrialUpgrade?: boolean;
-      /**
-       * Required `string` value serialized in the `plan` wire field.
-       */
       plan: string;
-      /**
-       * Optional `string` value serialized in the `prevPlan` wire field.
-       */
       prevPlan?: string;
-      /**
-       * Optional `string` value serialized in the `priorPlan` wire field.
-       */
       priorPlan?: string;
       /**
        * Why the plan changed. For downgrades, this is a {@link DowngradeReason} from `@api/pubsub-types` (e.g. `user_downgrade`, `trial_expired`).
        */
       reason?: string;
-      /**
-       * Optional `number` value serialized in the `removedMemberCount` wire field.
-       */
       removedMemberCount?: number;
-      /**
-       * Optional object value serialized in the `removedUsers` wire field.
-       */
       removedUsers?: {
         [key: string]: {
           confirmed: boolean;
@@ -9597,646 +4755,235 @@ export type UserEventPayload =
           [key: string]: any;
         };
       };
-      /**
-       * Optional `number` value serialized in the `timestamp` wire field.
-       */
       timestamp?: number;
-      /**
-       * Optional `string` value serialized in the `userAgent` wire field.
-       */
       userAgent?: string;
       /**
        * Okta user id.
        */
       actorId: string;
-      /**
-       * Optional `string` value serialized in the `actorName` wire field.
-       */
       actorName?: string;
-      /**
-       * Required enumerated value serialized in the `actorType` wire field.
-       */
       actorType: "admin" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `currency` wire field.
-       */
       currency?: string;
-      /**
-       * Optional enumerated value serialized in the `enabled` wire field.
-       */
       enabled?: boolean;
-      /**
-       * Optional `number` value serialized in the `price` wire field.
-       */
       price?: number;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `previewDeploymentSuffix` wire field.
-       */
       previewDeploymentSuffix?: string | null;
-      /**
-       * Optional `string` value serialized in the `previousPreviewDeploymentSuffix` wire field.
-       */
       previousPreviewDeploymentSuffix?: string | null;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `previousTeamSuffix` wire field.
-       */
       previousTeamSuffix: string | null;
-      /**
-       * Required `number` value serialized in the `projectCount` wire field.
-       */
       projectCount: number;
-      /**
-       * Required `string` value serialized in the `reason` wire field.
-       */
       reason: string;
       /**
        * Okta user id.
        */
       actorId: string;
-      /**
-       * Optional `string` value serialized in the `actorName` wire field.
-       */
       actorName?: string;
-      /**
-       * Required enumerated value serialized in the `actorType` wire field.
-       */
       actorType: "admin" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `endpoint` wire field.
-       */
       endpoint: {
-        /**
-         * Required `string` value serialized in the `awsServiceName` wire field.
-         */
         awsServiceName: string;
-        /**
-         * Required `string` value serialized in the `configurationId` wire field.
-         */
         configurationId: string;
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
-        /**
-         * Optional array value serialized in the `privateDnsNames` wire field.
-         */
         privateDnsNames?: string[];
-        /**
-         * Required `string` value serialized in the `vercelRegion` wire field.
-         */
         vercelRegion: string;
         [key: string]: any;
       };
-      /**
-       * Optional `string` value serialized in the `networkName` wire field.
-       */
       networkName?: string;
-      /**
-       * Required enumerated value serialized in the `scope` wire field.
-       */
       scope: "network" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `endpoint` wire field.
-       */
       endpoint: {
-        /**
-         * Required `string` value serialized in the `awsServiceName` wire field.
-         */
         awsServiceName: string;
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
-        /**
-         * Optional array value serialized in the `privateDnsNames` wire field.
-         */
         privateDnsNames?: string[];
-        /**
-         * Required `string` value serialized in the `projectId` wire field.
-         */
         projectId: string;
-        /**
-         * Required `string` value serialized in the `vercelRegion` wire field.
-         */
         vercelRegion: string;
         [key: string]: any;
       };
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
-      /**
-       * Optional enumerated value serialized in the `scope` wire field.
-       */
       scope?: "project" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `privateLinkEndpoint` wire field.
-       */
       privateLinkEndpoint: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
-      /**
-       * Optional enumerated value serialized in the `scope` wire field.
-       */
       scope?: "project" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `current` wire field.
-       */
       current: {
-        /**
-         * Required `string` value serialized in the `awsServiceName` wire field.
-         */
         awsServiceName: string;
-        /**
-         * Required `string` value serialized in the `configurationId` wire field.
-         */
         configurationId: string;
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
-        /**
-         * Optional array value serialized in the `privateDnsNames` wire field.
-         */
         privateDnsNames?: string[];
-        /**
-         * Required `string` value serialized in the `vercelRegion` wire field.
-         */
         vercelRegion: string;
         [key: string]: any;
       };
-      /**
-       * Optional `string` value serialized in the `networkName` wire field.
-       */
       networkName?: string;
-      /**
-       * Required object value serialized in the `prev` wire field.
-       */
       prev: {
-        /**
-         * Required `string` value serialized in the `awsServiceName` wire field.
-         */
         awsServiceName: string;
-        /**
-         * Required `string` value serialized in the `configurationId` wire field.
-         */
         configurationId: string;
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
-        /**
-         * Optional array value serialized in the `privateDnsNames` wire field.
-         */
         privateDnsNames?: string[];
-        /**
-         * Required `string` value serialized in the `vercelRegion` wire field.
-         */
         vercelRegion: string;
         [key: string]: any;
       };
-      /**
-       * Required enumerated value serialized in the `scope` wire field.
-       */
       scope: "network" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `current` wire field.
-       */
       current: {
-        /**
-         * Required `string` value serialized in the `awsServiceName` wire field.
-         */
         awsServiceName: string;
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
-        /**
-         * Optional array value serialized in the `privateDnsNames` wire field.
-         */
         privateDnsNames?: string[];
-        /**
-         * Required `string` value serialized in the `projectId` wire field.
-         */
         projectId: string;
-        /**
-         * Required `string` value serialized in the `vercelRegion` wire field.
-         */
         vercelRegion: string;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `prev` wire field.
-       */
       prev: {
-        /**
-         * Required `string` value serialized in the `awsServiceName` wire field.
-         */
         awsServiceName: string;
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
-        /**
-         * Optional array value serialized in the `privateDnsNames` wire field.
-         */
         privateDnsNames?: string[];
-        /**
-         * Required `string` value serialized in the `projectId` wire field.
-         */
         projectId: string;
-        /**
-         * Required `string` value serialized in the `vercelRegion` wire field.
-         */
         vercelRegion: string;
         [key: string]: any;
       };
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
-      /**
-       * Optional enumerated value serialized in the `scope` wire field.
-       */
       scope?: "project" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `previousEndpoint` wire field.
-       */
       previousEndpoint: {
-        /**
-         * Optional array value serialized in the `environmentIds` wire field.
-         */
         environmentIds?: string[];
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
-        /**
-         * Optional array value serialized in the `privateDnsNames` wire field.
-         */
         privateDnsNames?: string[];
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `privateLinkEndpoint` wire field.
-       */
       privateLinkEndpoint: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional array value serialized in the `environmentIds` wire field.
-         */
         environmentIds?: string[];
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
-        /**
-         * Optional array value serialized in the `privateDnsNames` wire field.
-         */
         privateDnsNames?: string[];
         [key: string]: any;
       };
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
-      /**
-       * Optional enumerated value serialized in the `scope` wire field.
-       */
       scope?: "project" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `branch` wire field.
-       */
       branch: string;
-      /**
-       * Optional `string` value serialized in the `projectId` wire field.
-       */
       projectId?: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `directoryListing` wire field.
-       */
       directoryListing: boolean;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `prevProjectAnalytics` wire field.
-       */
       prevProjectAnalytics: {
-        /**
-         * Optional `number` value serialized in the `canceledAt` wire field.
-         */
         canceledAt?: number | null;
-        /**
-         * Required `number` value serialized in the `disabledAt` wire field.
-         */
         disabledAt: number;
-        /**
-         * Required `number` value serialized in the `enabledAt` wire field.
-         */
         enabledAt: number;
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `number` value serialized in the `paidAt` wire field.
-         */
         paidAt?: number;
-        /**
-         * Optional `number` value serialized in the `sampleRatePercent` wire field.
-         */
         sampleRatePercent?: number | null;
-        /**
-         * Optional `number` value serialized in the `spendLimitInDollars` wire field.
-         */
         spendLimitInDollars?: number | null;
         [key: string]: any;
       } | null;
-      /**
-       * Required object value serialized in the `projectAnalytics` wire field.
-       */
       projectAnalytics: {
-        /**
-         * Optional `number` value serialized in the `canceledAt` wire field.
-         */
         canceledAt?: number | null;
-        /**
-         * Required `number` value serialized in the `disabledAt` wire field.
-         */
         disabledAt: number;
-        /**
-         * Required `number` value serialized in the `enabledAt` wire field.
-         */
         enabledAt: number;
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `number` value serialized in the `paidAt` wire field.
-         */
         paidAt?: number;
-        /**
-         * Optional `number` value serialized in the `sampleRatePercent` wire field.
-         */
         sampleRatePercent?: number | null;
-        /**
-         * Optional `number` value serialized in the `spendLimitInDollars` wire field.
-         */
         spendLimitInDollars?: number | null;
         [key: string]: any;
       } | null;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional object value serialized in the `prevProjectAnalytics` wire field.
-       */
       prevProjectAnalytics?: { [key: string]: unknown } | null;
-      /**
-       * Optional object value serialized in the `projectAnalytics` wire field.
-       */
       projectAnalytics?: { [key: string]: unknown };
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `action` wire field.
-       */
       action: "disabled" | "enabled" | "regenerated" | "updated" | (string & {});
-      /**
-       * Optional enumerated value serialized in the `isEnvVar` wire field.
-       */
       isEnvVar?: boolean;
-      /**
-       * Optional `string` value serialized in the `note` wire field.
-       */
       note?: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `avatar` wire field.
-       */
       avatar?: string | null;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `avatarDarkMode` wire field.
-       */
       avatarDarkMode?: string | null;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `enableAffectedProjectsDeployments` wire field.
-       */
       enableAffectedProjectsDeployments: boolean;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `enableExternalRewriteCaching` wire field.
-       */
       enableExternalRewriteCaching: boolean;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `next` wire field.
-       */
       next: { [key: string]: unknown };
-      /**
-       * Required object value serialized in the `previous` wire field.
-       */
       previous: { [key: string]: unknown };
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `productionDeploymentsFastLane` wire field.
-       */
       productionDeploymentsFastLane: boolean;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Required enumerated value serialized in the `sourceFilesOutsideRootDirectory` wire field.
-       */
       sourceFilesOutsideRootDirectory: boolean;
       [key: string]: any;
     }
@@ -10245,33 +4992,12 @@ export type UserEventPayload =
        * Deployment whose outcome caused a system-initiated elastic resize.
        */
       deploymentId?: string;
-      /**
-       * Optional enumerated value serialized in the `isSystemInitiated` wire field.
-       */
       isSystemInitiated?: boolean;
-      /**
-       * Required `string` value serialized in the `nextBuildMachineSelection` wire field.
-       */
       nextBuildMachineSelection: string;
-      /**
-       * Required `string` value serialized in the `nextBuildMachineType` wire field.
-       */
       nextBuildMachineType: string;
-      /**
-       * Required `string` value serialized in the `previousBuildMachineSelection` wire field.
-       */
       previousBuildMachineSelection: string;
-      /**
-       * Optional `string` value serialized in the `previousBuildMachineType` wire field.
-       */
       previousBuildMachineType?: string;
-      /**
-       * Optional `string` value serialized in the `projectId` wire field.
-       */
       projectId?: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       /**
        * For system-initiated (elastic) changes, why the build machine was upgraded/downgraded. Stored
@@ -10282,17 +5008,8 @@ export type UserEventPayload =
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Required enumerated value serialized in the `widget` wire field.
-       */
       widget:
         | "alert"
         | "analytics-online"
@@ -10315,287 +5032,110 @@ export type UserEventPayload =
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `certId` wire field.
-       */
       certId?: string;
-      /**
-       * Optional `string` value serialized in the `origin` wire field.
-       */
       origin?: string;
-      /**
-       * Optional `string` value serialized in the `projectId` wire field.
-       */
       projectId?: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `projectId` wire field.
-       */
       projectId?: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
-      /**
-       * Optional array value serialized in the `target` wire field.
-       */
       target?: string[];
-      /**
-       * Optional enumerated value serialized in the `updated` wire field.
-       */
       updated?: boolean;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `project` wire field.
-       */
       project: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `string` value serialized in the `name` wire field.
-         */
         name?: string;
-        /**
-         * Required array value serialized in the `newConnectConfigurations` wire field.
-         */
         newConnectConfigurations:
           | {
-              /**
-               * Optional object value serialized in the `aws` wire field.
-               */
               aws?: {
-                /**
-                 * Optional `string` value serialized in the `securityGroupId` wire field.
-                 */
                 securityGroupId?: string;
-                /**
-                 * Required array value serialized in the `subnetIds` wire field.
-                 */
                 subnetIds: string[];
                 [key: string]: any;
               };
-              /**
-               * Required enumerated value serialized in the `buildsEnabled` wire field.
-               */
               buildsEnabled: boolean;
-              /**
-               * Required `string` value serialized in the `connectConfigurationId` wire field.
-               */
               connectConfigurationId: string;
-              /**
-               * Required `number` value serialized in the `createdAt` wire field.
-               */
               createdAt: number;
-              /**
-               * Optional `string` value serialized in the `dc` wire field.
-               */
               dc?: string;
-              /**
-               * Required API value serialized in the `envId` wire field.
-               */
               envId: string | "preview" | "production" | (string & {});
-              /**
-               * Required enumerated value serialized in the `passive` wire field.
-               */
               passive: boolean;
-              /**
-               * Required `number` value serialized in the `updatedAt` wire field.
-               */
               updatedAt: number;
               [key: string]: any;
             }[]
           | null;
-        /**
-         * Required array value serialized in the `oldConnectConfigurations` wire field.
-         */
         oldConnectConfigurations:
           | {
-              /**
-               * Optional object value serialized in the `aws` wire field.
-               */
               aws?: {
-                /**
-                 * Optional `string` value serialized in the `securityGroupId` wire field.
-                 */
                 securityGroupId?: string;
-                /**
-                 * Required array value serialized in the `subnetIds` wire field.
-                 */
                 subnetIds: string[];
                 [key: string]: any;
               };
-              /**
-               * Required enumerated value serialized in the `buildsEnabled` wire field.
-               */
               buildsEnabled: boolean;
-              /**
-               * Required `string` value serialized in the `connectConfigurationId` wire field.
-               */
               connectConfigurationId: string;
-              /**
-               * Required `number` value serialized in the `createdAt` wire field.
-               */
               createdAt: number;
-              /**
-               * Optional `string` value serialized in the `dc` wire field.
-               */
               dc?: string;
-              /**
-               * Required API value serialized in the `envId` wire field.
-               */
               envId: string | "preview" | "production" | (string & {});
-              /**
-               * Required enumerated value serialized in the `passive` wire field.
-               */
               passive: boolean;
-              /**
-               * Required `number` value serialized in the `updatedAt` wire field.
-               */
               updatedAt: number;
               [key: string]: any;
             }[]
           | null;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `team` wire field.
-       */
       team: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `action` wire field.
-       */
       action: "disabled" | "enabled" | (string & {});
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
-      /**
-       * Required `string` value serialized in the `ownerId` wire field.
-       */
       ownerId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional enumerated value serialized in the `buildQueueConfiguration` wire field.
-       */
       buildQueueConfiguration?: "SKIP_NAMESPACE_QUEUE" | "WAIT_FOR_NAMESPACE_QUEUE" | (string & {});
-      /**
-       * Required enumerated value serialized in the `elasticConcurrencyEnabled` wire field.
-       */
       elasticConcurrencyEnabled: boolean;
-      /**
-       * Optional enumerated value serialized in the `oldBuildQueueConfiguration` wire field.
-       */
       oldBuildQueueConfiguration?:
         | "SKIP_NAMESPACE_QUEUE"
         | "WAIT_FOR_NAMESPACE_QUEUE"
         | (string & {});
-      /**
-       * Required enumerated value serialized in the `oldElasticConcurrencyEnabled` wire field.
-       */
       oldElasticConcurrencyEnabled: boolean;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `autoAssignCustomDomains` wire field.
-       */
       autoAssignCustomDomains: boolean;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `previewDeploymentsEnabled` wire field.
-       */
       previewDeploymentsEnabled: boolean;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `customEnvironmentId` wire field.
-       */
       customEnvironmentId: string;
-      /**
-       * Required `string` value serialized in the `customEnvironmentSlug` wire field.
-       */
       customEnvironmentSlug: string;
-      /**
-       * Required object value serialized in the `next` wire field.
-       */
       next: {
-        /**
-         * Optional object value serialized in the `branchMatcher` wire field.
-         */
         branchMatcher?: {
           /**
            * The pattern to match against branch names
@@ -10609,13 +5149,7 @@ export type UserEventPayload =
         };
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `previous` wire field.
-       */
       previous: {
-        /**
-         * Optional object value serialized in the `branchMatcher` wire field.
-         */
         branchMatcher?: {
           /**
            * The pattern to match against branch names
@@ -10629,258 +5163,105 @@ export type UserEventPayload =
         };
         [key: string]: any;
       };
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `customEnvironmentId` wire field.
-       */
       customEnvironmentId: string;
-      /**
-       * Required `string` value serialized in the `customEnvironmentSlug` wire field.
-       */
       customEnvironmentSlug: string;
-      /**
-       * Required enumerated value serialized in the `enableSchedulesByDefault` wire field.
-       */
       enableSchedulesByDefault: boolean;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `customEnvironmentId` wire field.
-       */
       customEnvironmentId: string;
-      /**
-       * Required `string` value serialized in the `customEnvironmentSlug` wire field.
-       */
       customEnvironmentSlug: string;
-      /**
-       * Optional enumerated value serialized in the `enableSchedulesByDefault` wire field.
-       */
       enableSchedulesByDefault?: boolean;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `customEnvironmentId` wire field.
-       */
       customEnvironmentId: string;
-      /**
-       * Required `string` value serialized in the `customEnvironmentSlug` wire field.
-       */
       customEnvironmentSlug: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `enableFunctionsBeta` wire field.
-       */
       enableFunctionsBeta: boolean;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `next` wire field.
-       */
       next: {
-        /**
-         * Required `number` value serialized in the `functionDefaultTimeout` wire field.
-         */
         functionDefaultTimeout: number;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `previous` wire field.
-       */
       previous: {
-        /**
-         * Required `number` value serialized in the `functionDefaultTimeout` wire field.
-         */
         functionDefaultTimeout: number | null;
         [key: string]: any;
       };
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `next` wire field.
-       */
       next: {
-        /**
-         * Required `string` value serialized in the `functionDefaultMemoryType` wire field.
-         */
         functionDefaultMemoryType: string;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `previous` wire field.
-       */
       previous: {
-        /**
-         * Required `string` value serialized in the `functionDefaultMemoryType` wire field.
-         */
         functionDefaultMemoryType: string | null;
         [key: string]: any;
       };
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `next` wire field.
-       */
       next: {
-        /**
-         * Required array value serialized in the `functionDefaultRegions` wire field.
-         */
         functionDefaultRegions: string[];
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `previous` wire field.
-       */
       previous: {
-        /**
-         * Required array value serialized in the `functionDefaultRegions` wire field.
-         */
         functionDefaultRegions: string[] | null;
         [key: string]: any;
       };
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `next` wire field.
-       */
       next: {
-        /**
-         * Required enumerated value serialized in the `functionZeroConfigFailover` wire field.
-         */
         functionZeroConfigFailover: boolean;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `previous` wire field.
-       */
       previous: {
-        /**
-         * Required enumerated value serialized in the `functionZeroConfigFailover` wire field.
-         */
         functionZeroConfigFailover: boolean | null;
         [key: string]: any;
       };
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `previewDeploymentSuffix` wire field.
-       */
       previewDeploymentSuffix: string | null;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `newProjectName` wire field.
-       */
       newProjectName: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `next` wire field.
-       */
       next: {
-        /**
-         * Required enumerated value serialized in the `gitProvider` wire field.
-         */
         gitProvider:
           | "bitbucket"
           | "cursor-origin"
@@ -10891,23 +5272,11 @@ export type UserEventPayload =
           | "v0"
           | "vercel"
           | (string & {});
-        /**
-         * Required `string` value serialized in the `gitRepoId` wire field.
-         */
         gitRepoId: string;
-        /**
-         * Required `string` value serialized in the `gitRepositoryName` wire field.
-         */
         gitRepositoryName: string;
         [key: string]: any;
       };
-      /**
-       * Optional object value serialized in the `previous` wire field.
-       */
       previous?: {
-        /**
-         * Required enumerated value serialized in the `gitProvider` wire field.
-         */
         gitProvider:
           | "bitbucket"
           | "cursor-origin"
@@ -10918,30 +5287,15 @@ export type UserEventPayload =
           | "v0"
           | "vercel"
           | (string & {});
-        /**
-         * Required `string` value serialized in the `gitRepoId` wire field.
-         */
         gitRepoId: string;
-        /**
-         * Required `string` value serialized in the `gitRepositoryName` wire field.
-         */
         gitRepositoryName: string;
         [key: string]: any;
       };
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `gitProvider` wire field.
-       */
       gitProvider:
         | "bitbucket"
         | "cursor-origin"
@@ -10952,695 +5306,269 @@ export type UserEventPayload =
         | "v0"
         | "vercel"
         | (string & {});
-      /**
-       * Required `string` value serialized in the `gitRepoId` wire field.
-       */
       gitRepoId: string;
-      /**
-       * Required `string` value serialized in the `gitRepositoryName` wire field.
-       */
       gitRepositoryName: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `onPullRequest` wire field.
-       */
       onPullRequest: boolean;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `onCommit` wire field.
-       */
       onCommit: boolean;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `disableRepositoryDispatchEvents` wire field.
-       */
       disableRepositoryDispatchEvents: boolean;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `createDeployments` wire field.
-       */
       createDeployments: "disabled" | "enabled" | (string & {});
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Required enumerated value serialized in the `requireVerifiedCommits` wire field.
-       */
       requireVerifiedCommits: boolean | null;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `requireVerifiedCommits` wire field.
-       */
       requireVerifiedCommits: boolean;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `disableRepositoryDispatchEvents` wire field.
-       */
       disableRepositoryDispatchEvents: boolean;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `gitCommitStatus` wire field.
-       */
       gitCommitStatus: boolean;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `gitLFS` wire field.
-       */
       gitLfs: boolean;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `consolidatedGitCommitStatus` wire field.
-       */
       consolidatedGitCommitStatus: {
-        /**
-         * Required enumerated value serialized in the `enabled` wire field.
-         */
         enabled: boolean;
-        /**
-         * Required enumerated value serialized in the `propagateFailures` wire field.
-         */
         propagateFailures: boolean;
         [key: string]: any;
       } | null;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `next` wire field.
-       */
       next: {
-        /**
-         * Optional `string` value serialized in the `commandForIgnoringBuildStep` wire field.
-         */
         commandForIgnoringBuildStep?: string;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `previous` wire field.
-       */
       previous: {
-        /**
-         * Optional `string` value serialized in the `commandForIgnoringBuildStep` wire field.
-         */
         commandForIgnoringBuildStep?: string;
         [key: string]: any;
       };
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `configuredBy` wire field.
-       */
       configuredBy?: string;
-      /**
-       * Required `string` value serialized in the `domain` wire field.
-       */
       domain: string;
-      /**
-       * Required `string` value serialized in the `gitBranch` wire field.
-       */
       gitBranch: string | null;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Required `string` value serialized in the `redirect` wire field.
-       */
       redirect: string | null;
-      /**
-       * Required `number` value serialized in the `redirectStatusCode` wire field.
-       */
       redirectStatusCode: number | null;
-      /**
-       * Required `string` value serialized in the `target` wire field.
-       */
       target: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `domain` wire field.
-       */
       domain: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Optional `string` value serialized in the `redirect` wire field.
-       */
       redirect?: string | null;
-      /**
-       * Optional `number` value serialized in the `redirectStatusCode` wire field.
-       */
       redirectStatusCode?: number | null;
-      /**
-       * Required `string` value serialized in the `target` wire field.
-       */
       target: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `domain` wire field.
-       */
       domain: string;
-      /**
-       * Required `string` value serialized in the `newProjectId` wire field.
-       */
       newProjectId: string;
-      /**
-       * Required `string` value serialized in the `newProjectName` wire field.
-       */
       newProjectName: string;
-      /**
-       * Required `string` value serialized in the `oldProjectId` wire field.
-       */
       oldProjectId: string;
-      /**
-       * Required `string` value serialized in the `oldProjectName` wire field.
-       */
       oldProjectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `domain` wire field.
-       */
       domain: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Optional `string` value serialized in the `redirect` wire field.
-       */
       redirect?: string | null;
-      /**
-       * Optional `number` value serialized in the `redirectStatusCode` wire field.
-       */
       redirectStatusCode?: number | null;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `directoryType` wire field.
-       */
       directoryType?: string;
-      /**
-       * Required array value serialized in the `projects` wire field.
-       */
       projects: {
-        /**
-         * Required `number` value serialized in the `membershipCreatedAt` wire field.
-         */
         membershipCreatedAt: number;
-        /**
-         * Required `string` value serialized in the `projectId` wire field.
-         */
         projectId: string;
-        /**
-         * Required enumerated value serialized in the `role` wire field.
-         */
         role: "ADMIN" | "PROJECT_DEVELOPER" | "PROJECT_GUEST" | "PROJECT_VIEWER" | (string & {});
         [key: string]: any;
       }[];
-      /**
-       * Optional object value serialized in the `teamMembership` wire field.
-       */
       teamMembership?: {
-        /**
-         * Required `string` value serialized in the `uid` wire field.
-         */
         uid: string;
-        /**
-         * Optional `string` value serialized in the `username` wire field.
-         */
         username?: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `configuredBy` wire field.
-       */
       configuredBy?: string | null;
-      /**
-       * Required `string` value serialized in the `domain` wire field.
-       */
       domain: string;
-      /**
-       * Optional `string` value serialized in the `prevConfiguredBy` wire field.
-       */
       prevConfiguredBy?: string | null;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Required `string` value serialized in the `target` wire field.
-       */
       target: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `project` wire field.
-       */
       project: {
-        /**
-         * Optional `string` value serialized in the `id` wire field.
-         */
         id?: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `projectMembership` wire field.
-       */
       projectMembership: {
-        /**
-         * Required `number` value serialized in the `createdAt` wire field.
-         */
         createdAt: number;
-        /**
-         * Required enumerated value serialized in the `role` wire field.
-         */
         role: "ADMIN" | "PROJECT_DEVELOPER" | "PROJECT_GUEST" | "PROJECT_VIEWER" | (string & {});
-        /**
-         * Required `string` value serialized in the `uid` wire field.
-         */
         uid: string;
-        /**
-         * Optional `string` value serialized in the `username` wire field.
-         */
         username?: string;
         [key: string]: any;
       } | null;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `project` wire field.
-       */
       project: {
-        /**
-         * Optional `string` value serialized in the `id` wire field.
-         */
         id?: string;
-        /**
-         * Optional `string` value serialized in the `invitedUserId` wire field.
-         */
         invitedUserId?: string;
-        /**
-         * Required `string` value serialized in the `invitedUserName` wire field.
-         */
         invitedUserName: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
-        /**
-         * Required enumerated value serialized in the `role` wire field.
-         */
         role: "ADMIN" | "PROJECT_DEVELOPER" | "PROJECT_GUEST" | "PROJECT_VIEWER" | (string & {});
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `project` wire field.
-       */
       project: {
-        /**
-         * Optional `string` value serialized in the `id` wire field.
-         */
         id?: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `removedMembership` wire field.
-       */
       removedMembership: {
-        /**
-         * Required `number` value serialized in the `createdAt` wire field.
-         */
         createdAt: number;
-        /**
-         * Required enumerated value serialized in the `role` wire field.
-         */
         role: "ADMIN" | "PROJECT_DEVELOPER" | "PROJECT_GUEST" | "PROJECT_VIEWER" | (string & {});
-        /**
-         * Required `string` value serialized in the `uid` wire field.
-         */
         uid: string;
-        /**
-         * Optional `string` value serialized in the `username` wire field.
-         */
         username?: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `project` wire field.
-       */
       project: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `projectMembership` wire field.
-       */
       projectMembership: {
-        /**
-         * Optional `number` value serialized in the `createdAt` wire field.
-         */
         createdAt?: number;
-        /**
-         * Optional enumerated value serialized in the `role` wire field.
-         */
         role?: "ADMIN" | "PROJECT_DEVELOPER" | "PROJECT_GUEST" | "PROJECT_VIEWER" | (string & {});
-        /**
-         * Optional `string` value serialized in the `uid` wire field.
-         */
         uid?: string;
-        /**
-         * Optional enumerated value serialized in the `previousRole` wire field.
-         */
         previousRole?:
           | "ADMIN"
           | "PROJECT_DEVELOPER"
           | "PROJECT_GUEST"
           | "PROJECT_VIEWER"
           | (string & {});
-        /**
-         * Optional `string` value serialized in the `username` wire field.
-         */
         username?: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `newProjectId` wire field.
-       */
       newProjectId?: string;
-      /**
-       * Required `string` value serialized in the `newProjectName` wire field.
-       */
       newProjectName: string;
-      /**
-       * Required `string` value serialized in the `originAccountName` wire field.
-       */
       originAccountName: string;
-      /**
-       * Optional `string` value serialized in the `previousProjectId` wire field.
-       */
       previousProjectId?: string;
-      /**
-       * Required `string` value serialized in the `previousProjectName` wire field.
-       */
       previousProjectName: string;
-      /**
-       * Optional `string` value serialized in the `transferId` wire field.
-       */
       transferId?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `destinationAccountName` wire field.
-       */
       destinationAccountName: string | null;
-      /**
-       * Optional `string` value serialized in the `previousProjectId` wire field.
-       */
       previousProjectId?: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Optional `string` value serialized in the `transferId` wire field.
-       */
       transferId?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `destinationAccountId` wire field.
-       */
       destinationAccountId: string;
-      /**
-       * Required `string` value serialized in the `destinationAccountName` wire field.
-       */
       destinationAccountName: string;
-      /**
-       * Required `string` value serialized in the `originAccountName` wire field.
-       */
       originAccountName: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Optional `string` value serialized in the `transferId` wire field.
-       */
       transferId?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `destinationAccountName` wire field.
-       */
       destinationAccountName: string;
-      /**
-       * Optional `string` value serialized in the `newProjectId` wire field.
-       */
       newProjectId?: string;
-      /**
-       * Required `string` value serialized in the `newProjectName` wire field.
-       */
       newProjectName: string;
-      /**
-       * Optional `string` value serialized in the `previousProjectId` wire field.
-       */
       previousProjectId?: string;
-      /**
-       * Required `string` value serialized in the `previousProjectName` wire field.
-       */
       previousProjectName: string;
-      /**
-       * Optional `string` value serialized in the `transferId` wire field.
-       */
       transferId?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Required `string` value serialized in the `source` wire field.
-       */
       source: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional object value serialized in the `oldOptionsAllowlist` wire field.
-       */
       oldOptionsAllowlist?: {
-        /**
-         * Required array value serialized in the `paths` wire field.
-         */
         paths: {
-          /**
-           * Required `string` value serialized in the `value` wire field.
-           */
           value: string;
           [key: string]: any;
         }[];
         [key: string]: any;
       } | null;
-      /**
-       * Optional object value serialized in the `optionsAllowlist` wire field.
-       */
       optionsAllowlist?: {
-        /**
-         * Required array value serialized in the `paths` wire field.
-         */
         paths: {
-          /**
-           * Required `string` value serialized in the `value` wire field.
-           */
           value: string;
           [key: string]: any;
         }[];
         [key: string]: any;
       } | null;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required API value serialized in the `oldPasswordProtection` wire field.
-       */
       oldPasswordProtection:
         | {
-            /**
-             * Required enumerated value serialized in the `deploymentType` wire field.
-             */
             deploymentType:
               | "all"
               | "all_except_custom_domains"
@@ -11655,18 +5583,9 @@ export type UserEventPayload =
         | "prod_deployment_urls_and_all_previews"
         | (string & {})
         | null;
-      /**
-       * Optional enumerated value serialized in the `passwordChanged` wire field.
-       */
       passwordChanged?: boolean;
-      /**
-       * Required API value serialized in the `passwordProtection` wire field.
-       */
       passwordProtection:
         | {
-            /**
-             * Required enumerated value serialized in the `deploymentType` wire field.
-             */
             deploymentType:
               | "all"
               | "all_except_custom_domains"
@@ -11681,80 +5600,38 @@ export type UserEventPayload =
         | "prod_deployment_urls_and_all_previews"
         | (string & {})
         | null;
-      /**
-       * Optional `string` value serialized in the `projectId` wire field.
-       */
       projectId?: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `number` value serialized in the `expiresAt` wire field.
-       */
       expiresAt: number;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
       /**
        * Display name for Activity links. Optional for events stored before it was published.
        */
       projectName?: string;
-      /**
-       * Optional enumerated value serialized in the `reasonCode` wire field.
-       */
       reasonCode?: "BACKOFFICE" | "BUDGET_REACHED" | "PUBLIC_API" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `consent` wire field.
-       */
       consent: "granted" | "refused" | (string & {});
-      /**
-       * Optional `string` value serialized in the `projectId` wire field.
-       */
       projectId?: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `deploymentId` wire field.
-       */
       deploymentId: string;
-      /**
-       * Required `string` value serialized in the `projectAccountId` wire field.
-       */
       projectAccountId: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       /**
        * Description of why a project was rolled back, and by whom. Note that lastAliasRequest contains the from/to details of the rollback.
@@ -11781,379 +5658,151 @@ export type UserEventPayload =
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Optional `string` value serialized in the `targetDeploymentId` wire field.
-       */
       targetDeploymentId?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Optional `string` value serialized in the `targetDeploymentId` wire field.
-       */
       targetDeploymentId?: string;
-      /**
-       * Optional `number` value serialized in the `newTargetPercentage` wire field.
-       */
       newTargetPercentage?: number;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Optional `string` value serialized in the `targetDeploymentId` wire field.
-       */
       targetDeploymentId?: string;
-      /**
-       * Optional `string` value serialized in the `action` wire field.
-       */
       action?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `next` wire field.
-       */
       next: {
-        /**
-         * Optional array value serialized in the `deploymentSources` wire field.
-         */
         deploymentSources?: unknown[] | null;
-        /**
-         * Optional array value serialized in the `gitSources` wire field.
-         */
         gitSources?: unknown[] | null;
         [key: string]: any;
       } | null;
-      /**
-       * Required object value serialized in the `previous` wire field.
-       */
       previous: {
-        /**
-         * Optional array value serialized in the `deploymentSources` wire field.
-         */
         deploymentSources?: unknown[] | null;
-        /**
-         * Optional array value serialized in the `gitSources` wire field.
-         */
         gitSources?: unknown[] | null;
         [key: string]: any;
       } | null;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional array value serialized in the `failoverRegions` wire field.
-       */
       failoverRegions?: string[];
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Optional `string` value serialized in the `region` wire field.
-       */
       region?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `next` wire field.
-       */
       next: {
-        /**
-         * Required enumerated value serialized in the `issuerMode` wire field.
-         */
         issuerMode: "global" | "team" | (string & {});
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `previous` wire field.
-       */
       previous: {
-        /**
-         * Optional enumerated value serialized in the `issuerMode` wire field.
-         */
         issuerMode?: "global" | "team" | (string & {});
         [key: string]: any;
       };
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `customerSupportCodeVisibility` wire field.
-       */
       customerSupportCodeVisibility: boolean;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `gitForkProtection` wire field.
-       */
       gitForkProtection: boolean;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Required enumerated value serialized in the `protectedSourcemaps` wire field.
-       */
       protectedSourcemaps: boolean;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `inheritDeploymentProtection` wire field.
-       */
       inheritDeploymentProtection: boolean;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Required enumerated value serialized in the `publicSource` wire field.
-       */
       publicSource: boolean;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `next` wire field.
-       */
       next: {
-        /**
-         * Optional `string` value serialized in the `expiration` wire field.
-         */
         expiration?: string;
-        /**
-         * Optional `string` value serialized in the `expirationCanceled` wire field.
-         */
         expirationCanceled?: string;
-        /**
-         * Optional `string` value serialized in the `expirationErrored` wire field.
-         */
         expirationErrored?: string;
-        /**
-         * Optional `string` value serialized in the `expirationProduction` wire field.
-         */
         expirationProduction?: string;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `previous` wire field.
-       */
       previous: {
-        /**
-         * Optional `string` value serialized in the `expiration` wire field.
-         */
         expiration?: string;
-        /**
-         * Optional `string` value serialized in the `expirationCanceled` wire field.
-         */
         expirationCanceled?: string;
-        /**
-         * Optional `string` value serialized in the `expirationErrored` wire field.
-         */
         expirationErrored?: string;
-        /**
-         * Optional `string` value serialized in the `expirationProduction` wire field.
-         */
         expirationProduction?: string;
         [key: string]: any;
       };
-      /**
-       * Optional `string` value serialized in the `projectId` wire field.
-       */
       projectId?: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `next` wire field.
-       */
       next: {
-        /**
-         * Required `number` value serialized in the `skewProtectionBoundaryAt` wire field.
-         */
         skewProtectionBoundaryAt: number;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `previous` wire field.
-       */
       previous: {
-        /**
-         * Optional `number` value serialized in the `skewProtectionBoundaryAt` wire field.
-         */
         skewProtectionBoundaryAt?: number;
         [key: string]: any;
       };
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `next` wire field.
-       */
       next: {
-        /**
-         * Required `number` value serialized in the `skewProtectionMaxAge` wire field.
-         */
         skewProtectionMaxAge: number;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `previous` wire field.
-       */
       previous: {
-        /**
-         * Optional `number` value serialized in the `skewProtectionMaxAge` wire field.
-         */
         skewProtectionMaxAge?: number;
         [key: string]: any;
       };
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `next` wire field.
-       */
       next: {
-        /**
-         * Required array value serialized in the `skewProtectionAllowedDomains` wire field.
-         */
         skewProtectionAllowedDomains: string[];
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `previous` wire field.
-       */
       previous: {
-        /**
-         * Optional array value serialized in the `skewProtectionAllowedDomains` wire field.
-         */
         skewProtectionAllowedDomains?: string[];
         [key: string]: any;
       };
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required API value serialized in the `oldSsoProtection` wire field.
-       */
       oldSsoProtection:
         | {
-            /**
-             * Optional enumerated value serialized in the `april2026SecurityIncidentMigrationAppliedFrom` wire field.
-             */
             april2026SecurityIncidentMigrationAppliedFrom?:
               | "all"
               | "all_except_custom_domains"
@@ -12161,9 +5810,6 @@ export type UserEventPayload =
               | "prod_deployment_urls_and_all_previews"
               | null
               | (string & {});
-            /**
-             * Optional enumerated value serialized in the `cve55182MigrationAppliedFrom` wire field.
-             */
             cve55182MigrationAppliedFrom?:
               | "all"
               | "all_except_custom_domains"
@@ -12171,9 +5817,6 @@ export type UserEventPayload =
               | "prod_deployment_urls_and_all_previews"
               | null
               | (string & {});
-            /**
-             * Required enumerated value serialized in the `deploymentType` wire field.
-             */
             deploymentType:
               | "all"
               | "all_except_custom_domains"
@@ -12187,22 +5830,10 @@ export type UserEventPayload =
         | "preview"
         | "prod_deployment_urls_and_all_previews"
         | (string & {});
-      /**
-       * Optional `string` value serialized in the `projectId` wire field.
-       */
       projectId?: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
-      /**
-       * Required API value serialized in the `ssoProtection` wire field.
-       */
       ssoProtection:
         | {
-            /**
-             * Optional enumerated value serialized in the `april2026SecurityIncidentMigrationAppliedFrom` wire field.
-             */
             april2026SecurityIncidentMigrationAppliedFrom?:
               | "all"
               | "all_except_custom_domains"
@@ -12210,9 +5841,6 @@ export type UserEventPayload =
               | "prod_deployment_urls_and_all_previews"
               | null
               | (string & {});
-            /**
-             * Optional enumerated value serialized in the `cve55182MigrationAppliedFrom` wire field.
-             */
             cve55182MigrationAppliedFrom?:
               | "all"
               | "all_except_custom_domains"
@@ -12220,9 +5848,6 @@ export type UserEventPayload =
               | "prod_deployment_urls_and_all_previews"
               | null
               | (string & {});
-            /**
-             * Required enumerated value serialized in the `deploymentType` wire field.
-             */
             deploymentType:
               | "all"
               | "all_except_custom_domains"
@@ -12239,37 +5864,13 @@ export type UserEventPayload =
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `next` wire field.
-       */
       next: {
-        /**
-         * Required object value serialized in the `project` wire field.
-         */
         project: {
-          /**
-           * Optional `string` value serialized in the `id` wire field.
-           */
           id?: string;
-          /**
-           * Required object value serialized in the `staticIps` wire field.
-           */
           staticIps: {
-            /**
-             * Optional `string` value serialized in the `buildRegion` wire field.
-             */
             buildRegion?: string;
-            /**
-             * Optional enumerated value serialized in the `builds` wire field.
-             */
             builds?: boolean;
-            /**
-             * Required enumerated value serialized in the `enabled` wire field.
-             */
             enabled: boolean;
-            /**
-             * Optional array value serialized in the `regions` wire field.
-             */
             regions?: string[];
             [key: string]: any;
           };
@@ -12277,37 +5878,13 @@ export type UserEventPayload =
         };
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `previous` wire field.
-       */
       previous: {
-        /**
-         * Required object value serialized in the `project` wire field.
-         */
         project: {
-          /**
-           * Optional `string` value serialized in the `id` wire field.
-           */
           id?: string;
-          /**
-           * Required object value serialized in the `staticIps` wire field.
-           */
           staticIps: {
-            /**
-             * Optional `string` value serialized in the `buildRegion` wire field.
-             */
             buildRegion?: string;
-            /**
-             * Optional enumerated value serialized in the `builds` wire field.
-             */
             builds?: boolean;
-            /**
-             * Required enumerated value serialized in the `enabled` wire field.
-             */
             enabled: boolean;
-            /**
-             * Optional array value serialized in the `regions` wire field.
-             */
             regions?: string[];
             [key: string]: any;
           };
@@ -12315,24 +5892,12 @@ export type UserEventPayload =
         };
         [key: string]: any;
       };
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional array value serialized in the `addedAddresses` wire field.
-       */
       addedAddresses?: string[] | null;
-      /**
-       * Optional enumerated value serialized in the `oldTrustedIps` wire field.
-       */
       oldTrustedIps?:
         | "all"
         | "all_except_custom_domains"
@@ -12341,21 +5906,9 @@ export type UserEventPayload =
         | "production"
         | null
         | (string & {});
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Optional array value serialized in the `removedAddresses` wire field.
-       */
       removedAddresses?: string[] | null;
-      /**
-       * Optional enumerated value serialized in the `trustedIps` wire field.
-       */
       trustedIps?:
         | "all"
         | "all_except_custom_domains"
@@ -12367,471 +5920,186 @@ export type UserEventPayload =
       [key: string]: any;
     }
   | {
-      /**
-       * Required array value serialized in the `addedProjects` wire field.
-       */
       addedProjects: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       }[];
-      /**
-       * Required array value serialized in the `addedProviders` wire field.
-       */
       addedProviders: string[];
-      /**
-       * Optional enumerated value serialized in the `enableVercelCiSameRepository` wire field.
-       */
       enableVercelCiSameRepository?: boolean;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Required array value serialized in the `removedProjects` wire field.
-       */
       removedProjects: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       }[];
-      /**
-       * Required array value serialized in the `removedProviders` wire field.
-       */
       removedProviders: string[];
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
       /**
        * Display name for Activity links. Optional for events stored before it was published.
        */
       projectName?: string;
-      /**
-       * Optional enumerated value serialized in the `reasonCode` wire field.
-       */
       reasonCode?: "BACKOFFICE" | "PUBLIC_API" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Optional object value serialized in the `prevProjectWebAnalytics` wire field.
-       */
       prevProjectWebAnalytics?: {
-        /**
-         * Optional `number` value serialized in the `canceledAt` wire field.
-         */
         canceledAt?: number;
-        /**
-         * Optional `number` value serialized in the `disabledAt` wire field.
-         */
         disabledAt?: number;
-        /**
-         * Optional `number` value serialized in the `enabledAt` wire field.
-         */
         enabledAt?: number;
-        /**
-         * Optional enumerated value serialized in the `hasData` wire field.
-         */
         hasData?: boolean;
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
         [key: string]: any;
       } | null;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Optional object value serialized in the `projectWebAnalytics` wire field.
-       */
       projectWebAnalytics?: {
-        /**
-         * Optional `number` value serialized in the `canceledAt` wire field.
-         */
         canceledAt?: number;
-        /**
-         * Optional `number` value serialized in the `disabledAt` wire field.
-         */
         disabledAt?: number;
-        /**
-         * Optional `number` value serialized in the `enabledAt` wire field.
-         */
         enabledAt?: number;
-        /**
-         * Optional enumerated value serialized in the `hasData` wire field.
-         */
         hasData?: boolean;
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `gitProvider` wire field.
-       */
       gitProvider: string;
-      /**
-       * Required `string` value serialized in the `gitProviderGroupDescriptor` wire field.
-       */
       gitProviderGroupDescriptor: string;
-      /**
-       * Required `string` value serialized in the `gitScope` wire field.
-       */
       gitScope: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `connectionId` wire field.
-       */
       connectionId: string;
-      /**
-       * Required `string` value serialized in the `connectionType` wire field.
-       */
       connectionType: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `connectionId` wire field.
-       */
       connectionId: string;
-      /**
-       * Optional `string` value serialized in the `actorName` wire field.
-       */
       actorName?: string;
-      /**
-       * Required enumerated value serialized in the `actorType` wire field.
-       */
       actorType: "admin" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `connectionId` wire field.
-       */
       connectionId: string;
-      /**
-       * Optional `string` value serialized in the `actorName` wire field.
-       */
       actorName?: string;
-      /**
-       * Required enumerated value serialized in the `actorType` wire field.
-       */
       actorType: "admin" | (string & {});
-      /**
-       * Required enumerated value serialized in the `created` wire field.
-       */
       created: boolean;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `connectionId` wire field.
-       */
       connectionId: string;
-      /**
-       * Optional `string` value serialized in the `actorName` wire field.
-       */
       actorName?: string;
-      /**
-       * Required enumerated value serialized in the `actorType` wire field.
-       */
       actorType: "admin" | (string & {});
-      /**
-       * Required `string` value serialized in the `keyId` wire field.
-       */
       keyId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `connectionId` wire field.
-       */
       connectionId: string;
-      /**
-       * Optional `string` value serialized in the `actorName` wire field.
-       */
       actorName?: string;
-      /**
-       * Required enumerated value serialized in the `actorType` wire field.
-       */
       actorType: "admin" | (string & {});
-      /**
-       * Required `string` value serialized in the `keyId` wire field.
-       */
       keyId: string;
-      /**
-       * Required enumerated value serialized in the `signingEnabled` wire field.
-       */
       signingEnabled: boolean;
-      /**
-       * Required `string` value serialized in the `signingKeyId` wire field.
-       */
       signingKeyId: string | null;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `alias` wire field.
-       */
       alias: string;
-      /**
-       * Optional `string` value serialized in the `projectId` wire field.
-       */
       projectId?: string;
-      /**
-       * Optional `string` value serialized in the `sandboxId` wire field.
-       */
       sandboxId?: string;
-      /**
-       * Required `string` value serialized in the `sandboxName` wire field.
-       */
       sandboxName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `driveName` wire field.
-       */
       driveName: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Required `string` value serialized in the `region` wire field.
-       */
       region: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `driveName` wire field.
-       */
       driveName: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Required `string` value serialized in the `region` wire field.
-       */
       region: string;
-      /**
-       * Required `string` value serialized in the `snapshotId` wire field.
-       */
       snapshotId: string;
-      /**
-       * Required `string` value serialized in the `snapshotName` wire field.
-       */
       snapshotName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Required `string` value serialized in the `snapshotId` wire field.
-       */
       snapshotId: string;
-      /**
-       * Required array value serialized in the `targetRegions` wire field.
-       */
       targetRegions: string[];
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `email` wire field.
-       */
       email: string;
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `sandboxId` wire field.
-       */
       sandboxId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `number` value serialized in the `instances` wire field.
-       */
       instances: number;
-      /**
-       * Required `string` value serialized in the `url` wire field.
-       */
       url: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `email` wire field.
-       */
       email: string;
-      /**
-       * Required enumerated value serialized in the `verified` wire field.
-       */
       verified: boolean;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `email` wire field.
-       */
       email: string;
-      /**
-       * Required enumerated value serialized in the `verified` wire field.
-       */
       verified: boolean;
       /**
        * Okta user id.
        */
       actorId: string;
-      /**
-       * Optional `string` value serialized in the `actorName` wire field.
-       */
       actorName?: string;
-      /**
-       * Required enumerated value serialized in the `actorType` wire field.
-       */
       actorType: "admin" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `email` wire field.
-       */
       email: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required API value serialized in the `name` wire field.
-       */
       name:
         | string
         | {
-            /**
-             * Required `string` value serialized in the `name` wire field.
-             */
             name: string;
             [key: string]: any;
           };
-      /**
-       * Required `string` value serialized in the `uid` wire field.
-       */
       uid: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `newName` wire field.
-       */
       newName: string;
-      /**
-       * Required `string` value serialized in the `oldName` wire field.
-       */
       oldName: string;
-      /**
-       * Optional `string` value serialized in the `uid` wire field.
-       */
       uid?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `enabled` wire field.
-       */
       enabled: boolean;
-      /**
-       * Optional `number` value serialized in the `firstEnabledAt` wire field.
-       */
       firstEnabledAt?: number;
-      /**
-       * Optional `string` value serialized in the `projectId` wire field.
-       */
       projectId?: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
-      /**
-       * Required `number` value serialized in the `updatedAt` wire field.
-       */
       updatedAt: number;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `bio` wire field.
-       */
       bio: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `number` value serialized in the `max` wire field.
-       */
       max: number;
-      /**
-       * Required `number` value serialized in the `min` wire field.
-       */
       min: number;
-      /**
-       * Required object value serialized in the `scalingRules` wire field.
-       */
       scalingRules: {
         [key: string]: {
           max: number;
@@ -12839,28 +6107,13 @@ export type UserEventPayload =
           [key: string]: any;
         };
       };
-      /**
-       * Required `string` value serialized in the `url` wire field.
-       */
       url: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `env` wire field.
-       */
       env?: string;
-      /**
-       * Optional array value serialized in the `factors` wire field.
-       */
       factors?: {
-        /**
-         * Optional enumerated value serialized in the `legacy` wire field.
-         */
         legacy?: boolean;
-        /**
-         * Required enumerated value serialized in the `origin` wire field.
-         */
         origin:
           | "apple"
           | "bitbucket"
@@ -12872,242 +6125,89 @@ export type UserEventPayload =
           | "otp"
           | "saml"
           | (string & {});
-        /**
-         * Optional `string` value serialized in the `ssoType` wire field.
-         */
         ssoType?: string;
-        /**
-         * Optional `string` value serialized in the `teamId` wire field.
-         */
         teamId?: string;
-        /**
-         * Optional `string` value serialized in the `username` wire field.
-         */
         username?: string;
         [key: string]: any;
       }[];
-      /**
-       * Optional object value serialized in the `geolocation` wire field.
-       */
       geolocation?: {
-        /**
-         * Optional object value serialized in the `city` wire field.
-         */
         city?: {
-          /**
-           * Required object value serialized in the `names` wire field.
-           */
           names: {
-            /**
-             * Required `string` value serialized in the `en` wire field.
-             */
             en: string;
             [key: string]: any;
           };
           [key: string]: any;
         };
-        /**
-         * Required object value serialized in the `country` wire field.
-         */
         country: {
-          /**
-           * Required object value serialized in the `names` wire field.
-           */
           names: {
-            /**
-             * Required `string` value serialized in the `en` wire field.
-             */
             en: string;
             [key: string]: any;
           };
           [key: string]: any;
         };
-        /**
-         * Optional object value serialized in the `most_specific_subdivision` wire field.
-         */
         mostSpecificSubdivision?: {
-          /**
-           * Required object value serialized in the `names` wire field.
-           */
           names: {
-            /**
-             * Required `string` value serialized in the `en` wire field.
-             */
             en: string;
             [key: string]: any;
           };
           [key: string]: any;
         };
-        /**
-         * Optional `string` value serialized in the `regionName` wire field.
-         */
         regionName?: string;
         [key: string]: any;
       } | null;
-      /**
-       * Optional `string` value serialized in the `os` wire field.
-       */
       os?: string;
-      /**
-       * Optional `string` value serialized in the `ssoType` wire field.
-       */
       ssoType?: string;
-      /**
-       * Optional `string` value serialized in the `userAgent` wire field.
-       */
       userAgent?: string;
-      /**
-       * Optional `string` value serialized in the `username` wire field.
-       */
       username?: string;
-      /**
-       * Optional enumerated value serialized in the `viaApple` wire field.
-       */
       viaApple?: boolean;
-      /**
-       * Optional enumerated value serialized in the `viaBitbucket` wire field.
-       */
       viaBitbucket?: boolean;
-      /**
-       * Optional enumerated value serialized in the `viaGithub` wire field.
-       */
       viaGithub?: boolean;
-      /**
-       * Optional enumerated value serialized in the `viaGitlab` wire field.
-       */
       viaGitlab?: boolean;
-      /**
-       * Optional enumerated value serialized in the `viaGoogle` wire field.
-       */
       viaGoogle?: boolean;
-      /**
-       * Optional enumerated value serialized in the `viaOTP` wire field.
-       */
       viaOtp?: boolean;
-      /**
-       * Optional enumerated value serialized in the `viaPasskey` wire field.
-       */
       viaPasskey?: boolean;
-      /**
-       * Optional enumerated value serialized in the `viaSamlSso` wire field.
-       */
       viaSamlSso?: boolean;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `bitbucketEmail` wire field.
-       */
       bitbucketEmail: string;
-      /**
-       * Required `string` value serialized in the `bitbucketLogin` wire field.
-       */
       bitbucketLogin: string;
-      /**
-       * Required `string` value serialized in the `bitbucketName` wire field.
-       */
       bitbucketName: string;
-      /**
-       * Required `string` value serialized in the `email` wire field.
-       */
       email: string;
-      /**
-       * Required `string` value serialized in the `zeitAccount` wire field.
-       */
       zeitAccount: string;
-      /**
-       * Required `string` value serialized in the `zeitAccountType` wire field.
-       */
       zeitAccountType: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `email` wire field.
-       */
       email: string;
-      /**
-       * Required `string` value serialized in the `githubLogin` wire field.
-       */
       githubLogin: string;
-      /**
-       * Required `string` value serialized in the `zeitAccount` wire field.
-       */
       zeitAccount: string;
-      /**
-       * Required `string` value serialized in the `zeitAccountType` wire field.
-       */
       zeitAccountType: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `email` wire field.
-       */
       email: string;
-      /**
-       * Required `string` value serialized in the `gitlabEmail` wire field.
-       */
       gitlabEmail: string;
-      /**
-       * Required `string` value serialized in the `gitlabLogin` wire field.
-       */
       gitlabLogin: string;
-      /**
-       * Required `string` value serialized in the `gitlabName` wire field.
-       */
       gitlabName: string;
-      /**
-       * Required `string` value serialized in the `zeitAccount` wire field.
-       */
       zeitAccount: string;
-      /**
-       * Required `string` value serialized in the `zeitAccountType` wire field.
-       */
       zeitAccountType: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `analyticsId` wire field.
-       */
       analyticsId?: string;
-      /**
-       * Required object value serialized in the `previous` wire field.
-       */
       previous: {
-        /**
-         * Required `number` value serialized in the `sampleRatePercent` wire field.
-         */
         sampleRatePercent: number | null;
-        /**
-         * Required `number` value serialized in the `spendLimitInDollars` wire field.
-         */
         spendLimitInDollars: number | null;
         [key: string]: any;
       };
-      /**
-       * Optional `string` value serialized in the `projectId` wire field.
-       */
       projectId?: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
-      /**
-       * Required `number` value serialized in the `sampleRatePercent` wire field.
-       */
       sampleRatePercent: number | null;
-      /**
-       * Required `number` value serialized in the `spendLimitInDollars` wire field.
-       */
       spendLimitInDollars: number | null;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `budget` wire field.
-       */
       budget: {
         /**
          * Represents a budget for tracking and notifying teams on their spending.
@@ -13181,9 +6281,6 @@ export type UserEventPayload =
        * Stored for project budgets. Same value as `budget.scopeId`.
        */
       projectId?: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
       [key: string]: any;
     }
@@ -13258,13 +6355,7 @@ export type UserEventPayload =
        * Stored for project budgets. Same value as `budget.scopeId`.
        */
       projectId?: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
-      /**
-       * Optional `string` value serialized in the `webhookUrl` wire field.
-       */
       webhookUrl?: string;
       [key: string]: any;
     }
@@ -13339,9 +6430,6 @@ export type UserEventPayload =
        * Stored for project budgets. Same value as `budget.scopeId`.
        */
       projectId?: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
       [key: string]: any;
     }
@@ -13478,9 +6566,6 @@ export type UserEventPayload =
         webhookNotified?: boolean;
         [key: string]: any;
       };
-      /**
-       * Optional `string` value serialized in the `prevWebhookUrl` wire field.
-       */
       prevWebhookUrl?: string;
       /**
        * Stored for project budgets. Same value as `budget.scopeId`.
@@ -13490,227 +6575,89 @@ export type UserEventPayload =
        * Injected at read time from `payload.projectId`.
        */
       projectName?: string;
-      /**
-       * Optional `string` value serialized in the `webhookUrl` wire field.
-       */
       webhookUrl?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `projectId` wire field.
-       */
       projectId?: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
-      /**
-       * Optional `string` value serialized in the `webhookUrl` wire field.
-       */
       webhookUrl?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `storeType` wire field.
-       */
       storeType: "postgres" | "redis" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `store` wire field.
-       */
       store: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `string` value serialized in the `name` wire field.
-         */
         name?: string;
-        /**
-         * Required enumerated value serialized in the `type` wire field.
-         */
         type: "blob" | "edge-config" | "integration" | "postgres" | "redis" | (string & {});
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `store` wire field.
-       */
       store: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `string` value serialized in the `name` wire field.
-         */
         name?: string;
-        /**
-         * Required enumerated value serialized in the `type` wire field.
-         */
         type: "blob" | "edge-config" | "integration" | "postgres" | "redis" | (string & {});
         [key: string]: any;
       };
-      /**
-       * Required `string` value serialized in the `destinationTeamId` wire field.
-       */
       destinationTeamId: string;
-      /**
-       * Required `string` value serialized in the `destinationTeamName` wire field.
-       */
       destinationTeamName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `store` wire field.
-       */
       store: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `string` value serialized in the `name` wire field.
-         */
         name?: string;
-        /**
-         * Required enumerated value serialized in the `type` wire field.
-         */
         type: "blob" | "edge-config" | "integration" | "postgres" | "redis" | (string & {});
         [key: string]: any;
       };
-      /**
-       * Required `string` value serialized in the `originTeamId` wire field.
-       */
       originTeamId: string;
-      /**
-       * Required `string` value serialized in the `originTeamName` wire field.
-       */
       originTeamName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional enumerated value serialized in the `access` wire field.
-       */
       access?: "private" | "public" | (string & {});
-      /**
-       * Optional `number` value serialized in the `computeUnitsMax` wire field.
-       */
       computeUnitsMax?: number;
-      /**
-       * Optional `number` value serialized in the `computeUnitsMin` wire field.
-       */
       computeUnitsMin?: number;
-      /**
-       * Required `string` value serialized in the `id` wire field.
-       */
       id: string;
-      /**
-       * Optional `string` value serialized in the `name` wire field.
-       */
       name?: string;
-      /**
-       * Optional `number` value serialized in the `suspendTimeoutSeconds` wire field.
-       */
       suspendTimeoutSeconds?: number;
-      /**
-       * Required enumerated value serialized in the `type` wire field.
-       */
       type: "blob" | "edge-config" | "integration" | "postgres" | "redis" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `ownerId` wire field.
-       */
       ownerId?: string;
-      /**
-       * Required object value serialized in the `store` wire field.
-       */
       store: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Optional enumerated value serialized in the `access` wire field.
-       */
       access?: "private" | "public" | (string & {});
-      /**
-       * Optional `number` value serialized in the `computeUnitsMax` wire field.
-       */
       computeUnitsMax?: number;
-      /**
-       * Optional `number` value serialized in the `computeUnitsMin` wire field.
-       */
       computeUnitsMin?: number;
-      /**
-       * Required `string` value serialized in the `id` wire field.
-       */
       id: string;
-      /**
-       * Optional `string` value serialized in the `name` wire field.
-       */
       name?: string;
-      /**
-       * Optional `number` value serialized in the `suspendTimeoutSeconds` wire field.
-       */
       suspendTimeoutSeconds?: number;
-      /**
-       * Required enumerated value serialized in the `type` wire field.
-       */
       type: "blob" | "edge-config" | "integration" | "postgres" | "redis" | (string & {});
-      /**
-       * Required enumerated value serialized in the `locked` wire field.
-       */
       locked: boolean;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `actorId` wire field.
-       */
       actorId?: string;
-      /**
-       * Optional enumerated value serialized in the `actorType` wire field.
-       */
       actorType?: "admin" | "user" | (string & {});
-      /**
-       * Optional `string` value serialized in the `caseNumber` wire field.
-       */
       caseNumber?: string;
-      /**
-       * Optional `string` value serialized in the `client` wire field.
-       */
       client?: string;
-      /**
-       * Optional `string` value serialized in the `reason` wire field.
-       */
       reason?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `slug` wire field.
-       */
       slug: string;
       [key: string]: any;
     }
@@ -13762,36 +6709,15 @@ export type UserEventPayload =
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `amount` wire field.
-       */
       amount: string;
-      /**
-       * Required `string` value serialized in the `currency` wire field.
-       */
       currency: string;
-      /**
-       * Required `string` value serialized in the `expiresAt` wire field.
-       */
       expiresAt: string;
-      /**
-       * Required `number` value serialized in the `trialCreditsIssuedAt` wire field.
-       */
       trialCreditsIssuedAt: number;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `eventId` wire field.
-       */
       eventId: string;
-      /**
-       * Required `number` value serialized in the `occurredAt` wire field.
-       */
       occurredAt: number;
-      /**
-       * Required `string` value serialized in the `sessionId` wire field.
-       */
       sessionId: string;
       /**
        * Currently emitted session kinds: chat, investigation.
@@ -13804,17 +6730,8 @@ export type UserEventPayload =
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `eventId` wire field.
-       */
       eventId: string;
-      /**
-       * Required `number` value serialized in the `occurredAt` wire field.
-       */
       occurredAt: number;
-      /**
-       * Required `string` value serialized in the `sessionId` wire field.
-       */
       sessionId: string;
       /**
        * Currently emitted session kinds: chat, investigation.
@@ -13824,37 +6741,22 @@ export type UserEventPayload =
        * Currently emitted surfaces: dashboard, internal, slack, automation, github.
        */
       surface: string;
-      /**
-       * Required `number` value serialized in the `elevatedScopeCount` wire field.
-       */
       elevatedScopeCount: number;
       /**
        * Requested Vercel scopes that are not included in the baseline token.
        */
       elevatedScopes: string[];
-      /**
-       * Required `number` value serialized in the `githubScopeCount` wire field.
-       */
       githubScopeCount: number;
       /**
        * External GitHub scopes requested by the plan; these are not Vercel token scopes.
        */
       githubScopes: string[];
-      /**
-       * Required `number` value serialized in the `mergedScopeCount` wire field.
-       */
       mergedScopeCount: number;
       /**
        * Baseline plus elevated Vercel scopes used when minting scoped tokens.
        */
       mergedScopes: string[];
-      /**
-       * Required `string` value serialized in the `planId` wire field.
-       */
       planId: string;
-      /**
-       * Required `number` value serialized in the `requestedScopeCount` wire field.
-       */
       requestedScopeCount: number;
       /**
        * Scopes requested by the model-authored plan.
@@ -13863,36 +6765,15 @@ export type UserEventPayload =
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `next` wire field.
-       */
       next: "auto-approval" | "block" | "manual-approval" | null | (string & {});
-      /**
-       * Required enumerated value serialized in the `previous` wire field.
-       */
       previous: "auto-approval" | "block" | "manual-approval" | null | (string & {});
-      /**
-       * Optional `string` value serialized in the `teamSlug` wire field.
-       */
       teamSlug?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional enumerated value serialized in the `isSystemInitiated` wire field.
-       */
       isSystemInitiated?: boolean;
-      /**
-       * Optional enumerated value serialized in the `next` wire field.
-       */
       next?: "basic" | "elastic" | "enhanced" | "standard" | "turbo" | (string & {});
-      /**
-       * Optional enumerated value serialized in the `previous` wire field.
-       */
       previous?: "basic" | "elastic" | "enhanced" | "standard" | "turbo" | (string & {});
-      /**
-       * Optional enumerated value serialized in the `reason` wire field.
-       */
       reason?:
         | "basic-floor"
         | "build-timeout-failure"
@@ -13910,35 +6791,14 @@ export type UserEventPayload =
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `by` wire field.
-       */
       by: string;
-      /**
-       * Optional `string` value serialized in the `byUid` wire field.
-       */
       byUid?: string;
-      /**
-       * Optional array value serialized in the `reasons` wire field.
-       */
       reasons?: {
-        /**
-         * Required `string` value serialized in the `description` wire field.
-         */
         description: string;
-        /**
-         * Required `string` value serialized in the `slug` wire field.
-         */
         slug: string;
         [key: string]: any;
       }[];
-      /**
-       * Optional `number` value serialized in the `removedMemberCount` wire field.
-       */
       removedMemberCount?: number;
-      /**
-       * Optional object value serialized in the `removedUsers` wire field.
-       */
       removedUsers?: {
         [key: string]: {
           confirmed: boolean;
@@ -13956,96 +6816,42 @@ export type UserEventPayload =
           [key: string]: any;
         };
       };
-      /**
-       * Required `string` value serialized in the `slug` wire field.
-       */
       slug: string;
-      /**
-       * Required `string` value serialized in the `teamId` wire field.
-       */
       teamId: string;
-      /**
-       * Optional `number` value serialized in the `timestamp` wire field.
-       */
       timestamp?: number;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `enabled` wire field.
-       */
       enabled: boolean;
-      /**
-       * Optional enumerated value serialized in the `scope` wire field.
-       */
       scope?: "organization" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `next` wire field.
-       */
       next: {
-        /**
-         * Optional array value serialized in the `deploymentSources` wire field.
-         */
         deploymentSources?: unknown[] | null;
-        /**
-         * Optional array value serialized in the `gitSources` wire field.
-         */
         gitSources?: unknown[] | null;
         [key: string]: any;
       } | null;
-      /**
-       * Required object value serialized in the `previous` wire field.
-       */
       previous: {
-        /**
-         * Optional array value serialized in the `deploymentSources` wire field.
-         */
         deploymentSources?: unknown[] | null;
-        /**
-         * Optional array value serialized in the `gitSources` wire field.
-         */
         gitSources?: unknown[] | null;
         [key: string]: any;
       } | null;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `domain` wire field.
-       */
       domain?: string;
-      /**
-       * Required enumerated value serialized in the `enabled` wire field.
-       */
       enabled: boolean;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `enabled` wire field.
-       */
       enabled: boolean | null;
-      /**
-       * Required enumerated value serialized in the `environment` wire field.
-       */
       environment: "preview" | "production" | (string & {});
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `enabled` wire field.
-       */
       enabled:
         | "default"
         | "default-force"
@@ -14054,138 +6860,51 @@ export type UserEventPayload =
         | "on"
         | "on-force"
         | (string & {});
-      /**
-       * Required enumerated value serialized in the `environment` wire field.
-       */
       environment: "preview" | "production" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `emailDomain` wire field.
-       */
       emailDomain?: string | null;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `number` value serialized in the `deletedCount` wire field.
-       */
       deletedCount: number;
-      /**
-       * Required array value serialized in the `inviteIds` wire field.
-       */
       inviteIds: string[];
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `directoryType` wire field.
-       */
       directoryType?: string;
-      /**
-       * Optional array value serialized in the `entitlements` wire field.
-       */
       entitlements?: string[];
-      /**
-       * Optional `string` value serialized in the `invitationRole` wire field.
-       */
       invitationRole?: string;
-      /**
-       * Optional `string` value serialized in the `invitedEmail` wire field.
-       */
       invitedEmail?: string;
-      /**
-       * Optional `string` value serialized in the `invitedUid` wire field.
-       */
       invitedUid?: string;
-      /**
-       * Optional object value serialized in the `invitedUser` wire field.
-       */
       invitedUser?: {
-        /**
-         * Required `string` value serialized in the `email` wire field.
-         */
         email: string;
-        /**
-         * Required `string` value serialized in the `username` wire field.
-         */
         username: string;
         [key: string]: any;
       };
-      /**
-       * Optional `string` value serialized in the `origin` wire field.
-       */
       origin?: string;
-      /**
-       * Optional `string` value serialized in the `ssoType` wire field.
-       */
       ssoType?: string;
-      /**
-       * Optional `string` value serialized in the `teamSlug` wire field.
-       */
       teamSlug?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `bitbucketUsername` wire field.
-       */
       bitbucketUsername?: string | null;
-      /**
-       * Optional `string` value serialized in the `githubUsername` wire field.
-       */
       githubUsername?: string | null;
-      /**
-       * Optional `string` value serialized in the `gitlabUsername` wire field.
-       */
       gitlabUsername?: string | null;
-      /**
-       * Optional `string` value serialized in the `gitUsername` wire field.
-       */
       gitUsername?: string;
-      /**
-       * Optional `string` value serialized in the `teamId` wire field.
-       */
       teamId?: string;
-      /**
-       * Required `string` value serialized in the `teamName` wire field.
-       */
       teamName: string;
-      /**
-       * Optional `string` value serialized in the `updatedUid` wire field.
-       */
       updatedUid?: string;
-      /**
-       * Optional `string` value serialized in the `username` wire field.
-       */
       username?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `bitbucketUsername` wire field.
-       */
       bitbucketUsername?: string | null;
-      /**
-       * Optional `string` value serialized in the `githubUsername` wire field.
-       */
       githubUsername?: string | null;
-      /**
-       * Optional `string` value serialized in the `gitlabUsername` wire field.
-       */
       gitlabUsername?: string | null;
-      /**
-       * Optional `string` value serialized in the `gitUsername` wire field.
-       */
       gitUsername?: string | null;
-      /**
-       * Required `string` value serialized in the `teamName` wire field.
-       */
       teamName: string;
-      /**
-       * Optional `string` value serialized in the `username` wire field.
-       */
       username?: string;
       [key: string]: any;
     }
@@ -14194,55 +6913,22 @@ export type UserEventPayload =
        * Whether the removal was system-initiated rather than human-initiated.
        */
       automated?: boolean;
-      /**
-       * Optional `string` value serialized in the `bitbucketUsername` wire field.
-       */
       bitbucketUsername?: string | null;
-      /**
-       * Optional `string` value serialized in the `deletedUid` wire field.
-       */
       deletedUid?: string;
-      /**
-       * Optional object value serialized in the `deletedUser` wire field.
-       */
       deletedUser?: {
-        /**
-         * Required `string` value serialized in the `email` wire field.
-         */
         email: string;
-        /**
-         * Required `string` value serialized in the `username` wire field.
-         */
         username: string;
         [key: string]: any;
       };
-      /**
-       * Optional `string` value serialized in the `directoryType` wire field.
-       */
       directoryType?: string;
-      /**
-       * Optional `string` value serialized in the `githubUsername` wire field.
-       */
       githubUsername?: string | null;
-      /**
-       * Optional `string` value serialized in the `gitlabUsername` wire field.
-       */
       gitlabUsername?: string | null;
-      /**
-       * Optional enumerated value serialized in the `newPlan` wire field.
-       */
       newPlan?: "enterprise" | "hobby" | "pro" | (string & {});
-      /**
-       * Optional enumerated value serialized in the `previousPlan` wire field.
-       */
       previousPlan?: "enterprise" | "hobby" | "pro" | (string & {});
       /**
        * Why the member was removed. When removed due to a plan downgrade, this is a {@link DowngradeReason} from `@api/pubsub-types` (e.g. `trial_expired`, `user_downgrade`).
        */
       reason?: string;
-      /**
-       * Optional enumerated value serialized in the `role` wire field.
-       */
       role?:
         | "BILLING"
         | "CONTRIBUTOR"
@@ -14256,150 +6942,54 @@ export type UserEventPayload =
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `entitlement` wire field.
-       */
       entitlement: string;
-      /**
-       * Required object value serialized in the `user` wire field.
-       */
       user: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `username` wire field.
-         */
         username: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `entitlement` wire field.
-       */
       entitlement: string;
-      /**
-       * Optional `string` value serialized in the `previousCanceledAt` wire field.
-       */
       previousCanceledAt?: string;
-      /**
-       * Required object value serialized in the `user` wire field.
-       */
       user: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `username` wire field.
-         */
         username: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Optional array value serialized in the `entitlements` wire field.
-       */
       entitlements?: string[];
-      /**
-       * Optional object value serialized in the `invitedBy` wire field.
-       */
       invitedBy?: {
-        /**
-         * Required `string` value serialized in the `email` wire field.
-         */
         email: string;
-        /**
-         * Optional `string` value serialized in the `name` wire field.
-         */
         name?: string;
-        /**
-         * Optional `string` value serialized in the `userId` wire field.
-         */
         userId?: string;
         [key: string]: any;
       };
-      /**
-       * Optional `string` value serialized in the `origin` wire field.
-       */
       origin?: string;
-      /**
-       * Optional `string` value serialized in the `role` wire field.
-       */
       role?: string;
-      /**
-       * Optional array value serialized in the `teamPermissions` wire field.
-       */
       teamPermissions?: string[];
-      /**
-       * Optional array value serialized in the `teamRoles` wire field.
-       */
       teamRoles?: string[];
-      /**
-       * Optional `string` value serialized in the `teamSlug` wire field.
-       */
       teamSlug?: string;
-      /**
-       * Optional `string` value serialized in the `uid` wire field.
-       */
       uid?: string;
-      /**
-       * Optional `string` value serialized in the `updatedUid` wire field.
-       */
       updatedUid?: string;
-      /**
-       * Optional object value serialized in the `updatedUser` wire field.
-       */
       updatedUser?: {
-        /**
-         * Required `string` value serialized in the `email` wire field.
-         */
         email: string;
-        /**
-         * Required `string` value serialized in the `username` wire field.
-         */
         username: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `bitbucketUsername` wire field.
-       */
       bitbucketUsername?: string;
-      /**
-       * Optional `string` value serialized in the `githubUsername` wire field.
-       */
       githubUsername?: string;
-      /**
-       * Optional `string` value serialized in the `gitlabUsername` wire field.
-       */
       gitlabUsername?: string;
-      /**
-       * Optional `string` value serialized in the `gitUsername` wire field.
-       */
       gitUsername?: string;
-      /**
-       * Required `string` value serialized in the `requestedTeamName` wire field.
-       */
       requestedTeamName: string;
-      /**
-       * Optional `string` value serialized in the `requestedTeamSlug` wire field.
-       */
       requestedTeamSlug?: string;
-      /**
-       * Optional `string` value serialized in the `requestedUserName` wire field.
-       */
       requestedUserName?: string;
-      /**
-       * Optional enumerated value serialized in the `source` wire field.
-       */
       source?:
         | "account-update"
         | "bitbucket"
@@ -14424,21 +7014,9 @@ export type UserEventPayload =
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `directoryType` wire field.
-       */
       directoryType?: string;
-      /**
-       * Optional `string` value serialized in the `origin` wire field.
-       */
       origin?: string;
-      /**
-       * Required `string` value serialized in the `previousRole` wire field.
-       */
       previousRole: string;
-      /**
-       * Optional array value serialized in the `previousTeamPermissions` wire field.
-       */
       previousTeamPermissions?: (
         | "AiGatewayBudgetManager"
         | "AiGatewayCredits"
@@ -14461,9 +7039,6 @@ export type UserEventPayload =
         | "WorkflowDecryptor"
         | (string & {})
       )[];
-      /**
-       * Optional array value serialized in the `previousTeamRoles` wire field.
-       */
       previousTeamRoles?: (
         | "BILLING"
         | "CONTRIBUTOR"
@@ -14475,17 +7050,8 @@ export type UserEventPayload =
         | "VIEWER_FOR_PLUS"
         | (string & {})
       )[];
-      /**
-       * Optional `string` value serialized in the `role` wire field.
-       */
       role?: string;
-      /**
-       * Optional `string` value serialized in the `ssoType` wire field.
-       */
       ssoType?: string;
-      /**
-       * Optional array value serialized in the `teamPermissions` wire field.
-       */
       teamPermissions?: (
         | "AiGatewayBudgetManager"
         | "AiGatewayCredits"
@@ -14508,9 +7074,6 @@ export type UserEventPayload =
         | "WorkflowDecryptor"
         | (string & {})
       )[];
-      /**
-       * Optional array value serialized in the `teamRoles` wire field.
-       */
       teamRoles?: (
         | "BILLING"
         | "CONTRIBUTOR"
@@ -14522,181 +7085,82 @@ export type UserEventPayload =
         | "VIEWER_FOR_PLUS"
         | (string & {})
       )[];
-      /**
-       * Optional `string` value serialized in the `teamSlug` wire field.
-       */
       teamSlug?: string;
-      /**
-       * Optional `string` value serialized in the `updatedUid` wire field.
-       */
       updatedUid?: string;
-      /**
-       * Optional object value serialized in the `updatedUser` wire field.
-       */
       updatedUser?: {
-        /**
-         * Required `string` value serialized in the `email` wire field.
-         */
         email: string;
-        /**
-         * Required `string` value serialized in the `username` wire field.
-         */
         username: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `authorized` wire field.
-       */
       authorized: boolean;
-      /**
-       * Optional `string` value serialized in the `email` wire field.
-       */
       email?: string;
-      /**
-       * Optional `string` value serialized in the `reason` wire field.
-       */
       reason?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `enforced` wire field.
-       */
       enforced: boolean;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `expiresAt` wire field.
-       */
       expiresAt: string;
-      /**
-       * Required `number` value serialized in the `maxUses` wire field.
-       */
       maxUses: number;
-      /**
-       * Optional `string` value serialized in the `name` wire field.
-       */
       name?: string;
-      /**
-       * Required `string` value serialized in the `publicId` wire field.
-       */
       publicId: string;
-      /**
-       * Required `string` value serialized in the `role` wire field.
-       */
       role: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `name` wire field.
-       */
       name?: string;
-      /**
-       * Required `string` value serialized in the `publicId` wire field.
-       */
       publicId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `number` value serialized in the `nextConcurrentBuilds` wire field.
-       */
       nextConcurrentBuilds: number;
-      /**
-       * Required `number` value serialized in the `previousConcurrentBuilds` wire field.
-       */
       previousConcurrentBuilds: number;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `plan` wire field.
-       */
       plan: "enterprise" | "hobby" | "pro" | (string & {});
-      /**
-       * Optional object value serialized in the `trial` wire field.
-       */
       trial?: {
-        /**
-         * Required `number` value serialized in the `end` wire field.
-         */
         end: number;
-        /**
-         * Required `number` value serialized in the `start` wire field.
-         */
         start: number;
         [key: string]: any;
       } | null;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `convertedFromTrial` wire field.
-       */
       convertedFromTrial: boolean;
-      /**
-       * Required `string` value serialized in the `invoiceId` wire field.
-       */
       invoiceId: string;
-      /**
-       * Required enumerated value serialized in the `plan` wire field.
-       */
       plan: "enterprise" | "hobby" | "pro" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `inviteCode` wire field.
-       */
       inviteCode?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `name` wire field.
-       */
       name?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `name` wire field.
-       */
       name?: string;
       /**
        * Okta user id.
        */
       actorId: string;
-      /**
-       * Optional `string` value serialized in the `actorName` wire field.
-       */
       actorName?: string;
-      /**
-       * Required enumerated value serialized in the `actorType` wire field.
-       */
       actorType: "admin" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `decision` wire field.
-       */
       decision: "keep_on" | "turn_off" | (string & {});
-      /**
-       * Required `string` value serialized in the `version` wire field.
-       */
       version: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `consent` wire field.
-       */
       consent: "granted" | "refused" | (string & {});
       [key: string]: any;
     }
@@ -14705,43 +7169,25 @@ export type UserEventPayload =
        * Represents configuration for remote caching
        */
       remoteCaching?: {
-        /**
-         * Optional enumerated value serialized in the `enabled` wire field.
-         */
         enabled?: boolean;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required `number` value serialized in the `deletedCount` wire field.
-       */
       deletedCount: number;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `enabled` wire field.
-       */
       enabled: "default" | "off" | "on" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `enabled` wire field.
-       */
       enabled: boolean;
-      /**
-       * Required enumerated value serialized in the `scope` wire field.
-       */
       scope: "dashboard" | "log-drains" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Optional object value serialized in the `next` wire field.
-       */
       next?: {
         [key: string]:
           | {
@@ -14794,9 +7240,6 @@ export type UserEventPayload =
           | "VIEWER_FOR_PLUS"
           | (string & {});
       };
-      /**
-       * Optional object value serialized in the `previous` wire field.
-       */
       previous?: {
         [key: string]:
           | {
@@ -14852,332 +7295,149 @@ export type UserEventPayload =
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `domain` wire field.
-       */
       domain: string;
-      /**
-       * Required array value serialized in the `ips` wire field.
-       */
       ips: string[];
       [key: string]: any;
     }
   | {
-      /**
-       * Required array value serialized in the `tokenTypes` wire field.
-       */
       tokenTypes: string[];
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `exportId` wire field.
-       */
       exportId: string;
-      /**
-       * Required `string` value serialized in the `format` wire field.
-       */
       format: string;
-      /**
-       * Required `number` value serialized in the `from` wire field.
-       */
       from: number;
-      /**
-       * Required `number` value serialized in the `to` wire field.
-       */
       to: number;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `fileId` wire field.
-       */
       fileId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `slug` wire field.
-       */
       slug?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `slug` wire field.
-       */
       slug?: string;
       /**
        * Okta user id.
        */
       actorId: string;
-      /**
-       * Optional `string` value serialized in the `actorName` wire field.
-       */
       actorName?: string;
-      /**
-       * Required enumerated value serialized in the `actorType` wire field.
-       */
       actorType: "admin" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Optional array value serialized in the `sampling` wire field.
-       */
       sampling?: {
-        /**
-         * Optional enumerated value serialized in the `env` wire field.
-         */
         env?: "preview" | "production" | (string & {});
-        /**
-         * Required `number` value serialized in the `rate` wire field.
-         */
         rate: number;
-        /**
-         * Optional `string` value serialized in the `requestPath` wire field.
-         */
         requestPath?: string;
-        /**
-         * Required enumerated value serialized in the `type` wire field.
-         */
         type: "head_sampling" | (string & {});
         [key: string]: any;
       }[];
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `reason` wire field.
-       */
       reason: "limits-exceeded" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `organizationId` wire field.
-       */
       organizationId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `organizationId` wire field.
-       */
       organizationId: string;
-      /**
-       * Required array value serialized in the `teamIds` wire field.
-       */
       teamIds: string[];
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `teamName` wire field.
-       */
       teamName?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `actorId` wire field.
-       */
       actorId?: string;
       /**
        * Human-readable admin who performed the removal.
        */
       actorName?: string;
-      /**
-       * Optional enumerated value serialized in the `actorType` wire field.
-       */
       actorType?: "admin" | "user" | (string & {});
-      /**
-       * Optional `string` value serialized in the `reason` wire field.
-       */
       reason?: string;
-      /**
-       * Required `number` value serialized in the `recoveryCodes` wire field.
-       */
       recoveryCodes: number;
-      /**
-       * Required enumerated value serialized in the `totp` wire field.
-       */
       totp: boolean;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `number` value serialized in the `deletedAt` wire field.
-       */
       deletedAt?: number | null;
-      /**
-       * Required `string` value serialized in the `username` wire field.
-       */
       username: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `number` value serialized in the `deletedAt` wire field.
-       */
       deletedAt?: number | null;
-      /**
-       * Required `string` value serialized in the `username` wire field.
-       */
       username: string;
       /**
        * Okta user id.
        */
       actorId: string;
-      /**
-       * Optional `string` value serialized in the `actorName` wire field.
-       */
       actorName?: string;
-      /**
-       * Required enumerated value serialized in the `actorType` wire field.
-       */
       actorType: "admin" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `username` wire field.
-       */
       username: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `teamName` wire field.
-       */
       teamName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `teamId` wire field.
-       */
       teamId: string;
-      /**
-       * Required `string` value serialized in the `teamName` wire field.
-       */
       teamName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `actorId` wire field.
-       */
       actorId: string;
-      /**
-       * Required enumerated value serialized in the `actorType` wire field.
-       */
       actorType: "admin" | (string & {});
-      /**
-       * Optional `string` value serialized in the `reason` wire field.
-       */
       reason?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `actorId` wire field.
-       */
       actorId: string;
-      /**
-       * Required enumerated value serialized in the `actorType` wire field.
-       */
       actorType: "admin" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `actorId` wire field.
-       */
       actorId: string;
-      /**
-       * Required enumerated value serialized in the `actorType` wire field.
-       */
       actorType: "admin" | (string & {});
-      /**
-       * Required enumerated value serialized in the `enabled` wire field.
-       */
       enabled: boolean;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `actorId` wire field.
-       */
       actorId: string;
-      /**
-       * Required enumerated value serialized in the `actorType` wire field.
-       */
       actorType: "admin" | (string & {});
-      /**
-       * Required enumerated value serialized in the `autoBlockPrevented` wire field.
-       */
       autoBlockPrevented: boolean;
-      /**
-       * Optional `number` value serialized in the `preventUntil` wire field.
-       */
       preventUntil?: number;
-      /**
-       * Optional `string` value serialized in the `reason` wire field.
-       */
       reason?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `flowId` wire field.
-       */
       flowId?: string;
-      /**
-       * Optional `string` value serialized in the `loginSessionId` wire field.
-       */
       loginSessionId?: string;
-      /**
-       * Required enumerated value serialized in the `method` wire field.
-       */
       method: "email-otp" | "recovery-code" | "totp" | "webauthn" | (string & {});
-      /**
-       * Required `string` value serialized in the `reason` wire field.
-       */
       reason: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required array value serialized in the `allowedMethods` wire field.
-       */
       allowedMethods: ("recovery-code" | "totp" | "webauthn" | (string & {}))[];
-      /**
-       * Required `string` value serialized in the `firstFactor` wire field.
-       */
       firstFactor: string;
-      /**
-       * Required `string` value serialized in the `flowId` wire field.
-       */
       flowId: string;
-      /**
-       * Optional `string` value serialized in the `loginSessionId` wire field.
-       */
       loginSessionId?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `action` wire field.
-       */
       action:
         | "add-passkey"
         | "add-totp"
@@ -15187,42 +7447,18 @@ export type UserEventPayload =
         | "regenerate-recovery-codes"
         | "remove-passkey"
         | (string & {});
-      /**
-       * Required `string` value serialized in the `reason` wire field.
-       */
       reason: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional enumerated value serialized in the `method` wire field.
-       */
       method?: "passkey" | "self_serve_recovery" | "totp" | "user_disabled" | (string & {});
-      /**
-       * Required object value serialized in the `next` wire field.
-       */
       next: {
-        /**
-         * Required enumerated value serialized in the `enabled` wire field.
-         */
         enabled: boolean;
-        /**
-         * Required enumerated value serialized in the `totpVerified` wire field.
-         */
         totpVerified: boolean;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `previous` wire field.
-       */
       previous: {
-        /**
-         * Required enumerated value serialized in the `enabled` wire field.
-         */
         enabled: boolean;
-        /**
-         * Required enumerated value serialized in the `totpVerified` wire field.
-         */
         totpVerified: boolean;
         [key: string]: any;
       };
@@ -15233,644 +7469,257 @@ export type UserEventPayload =
        * Absent on events predating the field; those were all logins.
        */
       context?: "login" | "sudo" | (string & {});
-      /**
-       * Required `number` value serialized in the `remaining` wire field.
-       */
       remaining: number;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `mfaEnabled` wire field.
-       */
       mfaEnabled: boolean;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `mfa` wire field.
-       */
       mfa: {
-        /**
-         * Required enumerated value serialized in the `enabled` wire field.
-         */
         enabled: boolean;
-        /**
-         * Required enumerated value serialized in the `totpVerified` wire field.
-         */
         totpVerified: boolean;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `enabled` wire field.
-       */
       enabled: boolean;
-      /**
-       * Required enumerated value serialized in the `totpVerified` wire field.
-       */
       totpVerified: boolean;
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `next` wire field.
-       */
       next: {
-        /**
-         * Required enumerated value serialized in the `enabled` wire field.
-         */
         enabled: boolean;
-        /**
-         * Required enumerated value serialized in the `totpVerified` wire field.
-         */
         totpVerified: boolean;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `previous` wire field.
-       */
       previous: {
-        /**
-         * Required enumerated value serialized in the `enabled` wire field.
-         */
         enabled: boolean;
-        /**
-         * Required enumerated value serialized in the `totpVerified` wire field.
-         */
         totpVerified: boolean;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `decision` wire field.
-       */
       decision: {
-        /**
-         * Required enumerated value serialized in the `authoritative` wire field.
-         */
         authoritative: boolean;
-        /**
-         * Required enumerated value serialized in the `basis` wire field.
-         */
         basis: "gmail" | "none" | "workspace-mx" | (string & {});
-        /**
-         * Required `string` value serialized in the `emailDomain` wire field.
-         */
         emailDomain: string;
-        /**
-         * Required enumerated value serialized in the `emailVerified` wire field.
-         */
         emailVerified: boolean;
-        /**
-         * Required enumerated value serialized in the `hostedDomainMatch` wire field.
-         */
         hostedDomainMatch: boolean;
-        /**
-         * Required enumerated value serialized in the `mxOutcome` wire field.
-         */
         mxOutcome: "google" | "lookup-error" | "non-google" | "not-checked" | (string & {});
         [key: string]: any;
       };
-      /**
-       * Required enumerated value serialized in the `outcome` wire field.
-       */
       outcome: "account-matched" | "linking-required" | (string & {});
-      /**
-       * Required enumerated value serialized in the `provider` wire field.
-       */
       provider: "google" | (string & {});
-      /**
-       * Required `string` value serialized in the `providerSubjectId` wire field.
-       */
       providerSubjectId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `email` wire field.
-       */
       email: string;
-      /**
-       * Required `string` value serialized in the `prevEmail` wire field.
-       */
       prevEmail: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `email` wire field.
-       */
       email: string;
-      /**
-       * Required `string` value serialized in the `prevEmail` wire field.
-       */
       prevEmail: string;
       /**
        * Okta user id.
        */
       actorId: string;
-      /**
-       * Optional `string` value serialized in the `actorName` wire field.
-       */
       actorName?: string;
-      /**
-       * Required enumerated value serialized in the `actorType` wire field.
-       */
       actorType: "admin" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `username` wire field.
-       */
       username: string;
       /**
        * Okta user id.
        */
       actorId: string;
-      /**
-       * Optional `string` value serialized in the `actorName` wire field.
-       */
       actorName?: string;
-      /**
-       * Required enumerated value serialized in the `actorType` wire field.
-       */
       actorType: "admin" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Required `string` value serialized in the `repositoryName` wire field.
-       */
       repositoryName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `digest` wire field.
-       */
       digest: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Required `string` value serialized in the `reference` wire field.
-       */
       reference: string;
-      /**
-       * Required `string` value serialized in the `repositoryName` wire field.
-       */
       repositoryName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Required `string` value serialized in the `reference` wire field.
-       */
       reference: string;
-      /**
-       * Required `string` value serialized in the `repositoryName` wire field.
-       */
       repositoryName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Required `string` value serialized in the `repositoryName` wire field.
-       */
       repositoryName: string;
-      /**
-       * Required `string` value serialized in the `sharedWithTeamId` wire field.
-       */
       sharedWithTeamId: string;
-      /**
-       * Required `string` value serialized in the `sharedWithTeamSlug` wire field.
-       */
       sharedWithTeamSlug: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Required `string` value serialized in the `repositoryName` wire field.
-       */
       repositoryName: string;
-      /**
-       * Required `string` value serialized in the `sharedWithTeamId` wire field.
-       */
       sharedWithTeamId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Required enumerated value serialized in the `public` wire field.
-       */
       public: boolean;
-      /**
-       * Required `string` value serialized in the `repositoryName` wire field.
-       */
       repositoryName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Required `string` value serialized in the `projectName` wire field.
-       */
       projectName: string;
-      /**
-       * Required array value serialized in the `removedTeamIds` wire field.
-       */
       removedTeamIds: string[];
-      /**
-       * Required `string` value serialized in the `repositoryName` wire field.
-       */
       repositoryName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `ruleName` wire field.
-       */
       ruleName: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `number` value serialized in the `nextProjectCount` wire field.
-       */
       nextProjectCount: number | null;
-      /**
-       * Required `number` value serialized in the `previousProjectCount` wire field.
-       */
       previousProjectCount: number | null;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `customAlertTitle` wire field.
-       */
       customAlertTitle: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `ciEnabled` wire field.
-       */
       ciEnabled: boolean;
-      /**
-       * Required `string` value serialized in the `organizationId` wire field.
-       */
       organizationId: string;
-      /**
-       * Required `string` value serialized in the `repository` wire field.
-       */
       repository: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `number` value serialized in the `protectedProjectCount` wire field.
-       */
       protectedProjectCount: number;
-      /**
-       * Required enumerated value serialized in the `protectionEnabled` wire field.
-       */
       protectionEnabled: boolean;
-      /**
-       * Required array value serialized in the `vulnerabilities` wire field.
-       */
       vulnerabilities: string[];
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `configuration` wire field.
-       */
       configuration: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `string` value serialized in the `name` wire field.
-         */
         name?: string;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `peering` wire field.
-       */
       peering: {
-        /**
-         * Required `string` value serialized in the `accountId` wire field.
-         */
         accountId: string;
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `region` wire field.
-         */
         region: string;
-        /**
-         * Required `string` value serialized in the `vpcId` wire field.
-         */
         vpcId: string;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `team` wire field.
-       */
       team: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `configuration` wire field.
-       */
       configuration: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `string` value serialized in the `name` wire field.
-         */
         name?: string;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `peering` wire field.
-       */
       peering: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `string` value serialized in the `name` wire field.
-         */
         name?: string;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `team` wire field.
-       */
       team: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required object value serialized in the `configuration` wire field.
-       */
       configuration: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `string` value serialized in the `name` wire field.
-         */
         name?: string;
         [key: string]: any;
       };
-      /**
-       * Optional `string` value serialized in the `newName` wire field.
-       */
       newName?: string;
-      /**
-       * Required object value serialized in the `peering` wire field.
-       */
       peering: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Optional `string` value serialized in the `name` wire field.
-         */
         name?: string;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `team` wire field.
-       */
       team: {
-        /**
-         * Required `string` value serialized in the `id` wire field.
-         */
         id: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `tier` wire field.
-       */
       tier: "plus" | "pro" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `id` wire field.
-       */
       id: string;
-      /**
-       * Required `string` value serialized in the `url` wire field.
-       */
       url: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `chatId` wire field.
-       */
       chatId: string;
-      /**
-       * Optional `string` value serialized in the `chatTitle` wire field.
-       */
       chatTitle?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `chatId` wire field.
-       */
       chatId: string;
-      /**
-       * Required array value serialized in the `events` wire field.
-       */
       events: {
-        /**
-         * Required `number` value serialized in the `cacheCreationInputTokens` wire field.
-         */
         cacheCreationInputTokens: number;
-        /**
-         * Required `number` value serialized in the `cacheReadInputTokens` wire field.
-         */
         cacheReadInputTokens: number;
-        /**
-         * Required `string` value serialized in the `eventId` wire field.
-         */
         eventId: string;
-        /**
-         * Required `number` value serialized in the `inputTokens` wire field.
-         */
         inputTokens: number;
-        /**
-         * Required `string` value serialized in the `modelId` wire field.
-         */
         modelId: string;
-        /**
-         * Required `number` value serialized in the `outputTokens` wire field.
-         */
         outputTokens: number;
-        /**
-         * Required `string` value serialized in the `timestamp` wire field.
-         */
         timestamp: string;
-        /**
-         * Required `number` value serialized in the `totalTokens` wire field.
-         */
         totalTokens: number;
         [key: string]: any;
       }[];
-      /**
-       * Required `number` value serialized in the `inputTokens` wire field.
-       */
       inputTokens: number;
-      /**
-       * Required `string` value serialized in the `messageId` wire field.
-       */
       messageId: string;
-      /**
-       * Required `string` value serialized in the `model` wire field.
-       */
       model: string;
-      /**
-       * Required `number` value serialized in the `outputTokens` wire field.
-       */
       outputTokens: number;
-      /**
-       * Required `number` value serialized in the `timestamp` wire field.
-       */
       timestamp: number;
-      /**
-       * Required `string` value serialized in the `useCase` wire field.
-       */
       useCase: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `chatId` wire field.
-       */
       chatId: string;
-      /**
-       * Optional `string` value serialized in the `chatTitle` wire field.
-       */
       chatTitle?: string;
-      /**
-       * Required `string` value serialized in the `messageId` wire field.
-       */
       messageId: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `deploymentId` wire field.
-       */
       deploymentId: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
-      /**
-       * Optional `string` value serialized in the `projectName` wire field.
-       */
       projectName?: string;
-      /**
-       * Required `string` value serialized in the `runId` wire field.
-       */
       runId: string;
       [key: string]: any;
     }
@@ -15879,13 +7728,7 @@ export type UserEventPayload =
        * optional since entries prior to 2025-10-13 do not contain app information
        */
       app?: {
-        /**
-         * Required object value serialized in the `clientAuthenticationUsed` wire field.
-         */
         clientAuthenticationUsed: {
-          /**
-           * Required enumerated value serialized in the `method` wire field.
-           */
           method:
             | "client_secret_basic"
             | "client_secret_jwt"
@@ -15894,15 +7737,9 @@ export type UserEventPayload =
             | "oidc_token"
             | "private_key_jwt"
             | (string & {});
-          /**
-           * Optional `string` value serialized in the `secretId` wire field.
-           */
           secretId?: string;
           [key: string]: any;
         };
-        /**
-         * Required `string` value serialized in the `clientId` wire field.
-         */
         clientId: string;
         /**
          * the app's name at the time the event was published (it could have changed since then)
@@ -15918,9 +7755,6 @@ export type UserEventPayload =
        * access_token TTL
        */
       atTtl: number;
-      /**
-       * Required enumerated value serialized in the `authMethod` wire field.
-       */
       authMethod:
         | "app"
         | "apple"
@@ -15944,63 +7778,30 @@ export type UserEventPayload =
        * optional since entries prior to 2026-04-23 do not contain this field
        */
       geolocation?: {
-        /**
-         * Optional object value serialized in the `city` wire field.
-         */
         city?: {
-          /**
-           * Required object value serialized in the `names` wire field.
-           */
           names: {
-            /**
-             * Required `string` value serialized in the `en` wire field.
-             */
             en: string;
             [key: string]: any;
           };
           [key: string]: any;
         };
-        /**
-         * Required object value serialized in the `country` wire field.
-         */
         country: {
-          /**
-           * Required object value serialized in the `names` wire field.
-           */
           names: {
-            /**
-             * Required `string` value serialized in the `en` wire field.
-             */
             en: string;
             [key: string]: any;
           };
           [key: string]: any;
         };
-        /**
-         * Optional object value serialized in the `most_specific_subdivision` wire field.
-         */
         mostSpecificSubdivision?: {
-          /**
-           * Required object value serialized in the `names` wire field.
-           */
           names: {
-            /**
-             * Required `string` value serialized in the `en` wire field.
-             */
             en: string;
             [key: string]: any;
           };
           [key: string]: any;
         };
-        /**
-         * Optional `string` value serialized in the `regionName` wire field.
-         */
         regionName?: string;
         [key: string]: any;
       } | null;
-      /**
-       * Required enumerated value serialized in the `grantType` wire field.
-       */
       grantType:
         | "authorization_code"
         | "urn:ietf:params:oauth:grant-type:device_code"
@@ -16050,9 +7851,6 @@ export type UserEventPayload =
        * refresh_token TTL
        */
       rtTtl?: number;
-      /**
-       * Required `string` value serialized in the `scope` wire field.
-       */
       scope: string;
       /**
        * optional since entries prior to 2025-10-13 do not contain this field
@@ -16073,13 +7871,7 @@ export type UserEventPayload =
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `domain` wire field.
-       */
       domain: string;
-      /**
-       * Required `string` value serialized in the `projectId` wire field.
-       */
       projectId: string;
       [key: string]: any;
     }
@@ -16094,37 +7886,19 @@ export type UserEventPayload =
          * Claim matchers an OIDC token must satisfy to use the policy.
          */
         claims: {
-          /**
-           * Required `string` value serialized in the `name` wire field.
-           */
           name: string;
-          /**
-           * Required array value serialized in the `values` wire field.
-           */
           values: {
-            /**
-             * Required `string` value serialized in the `value` wire field.
-             */
             value: string;
-            /**
-             * Required enumerated value serialized in the `wildcards` wire field.
-             */
             wildcards: boolean;
             [key: string]: any;
           }[];
           [key: string]: any;
         }[];
-        /**
-         * Required `string` value serialized in the `clientId` wire field.
-         */
         clientId: string;
         /**
          * Creation time (epoch ms).
          */
         createdAt: number;
-        /**
-         * Required `string` value serialized in the `issuerUrl` wire field.
-         */
         issuerUrl: string;
         /**
          * Human-readable policy name, or `null` when unnamed.
@@ -16134,23 +7908,14 @@ export type UserEventPayload =
          * Permission boundary (`['*']` = the app's full declared permissions).
          */
         permissions: string[];
-        /**
-         * Required `string` value serialized in the `policyId` wire field.
-         */
         policyId: string;
         /**
          * Resource boundary, or `null` when the policy has none.
          */
         resources: {
-          /**
-           * Required array value serialized in the `projectIds` wire field.
-           */
           projectIds: string[];
           [key: string]: any;
         } | null;
-        /**
-         * Required `string` value serialized in the `teamId` wire field.
-         */
         teamId: string;
         /**
          * Last-update time (epoch ms).
@@ -16158,9 +7923,6 @@ export type UserEventPayload =
         updatedAt: number;
         [key: string]: any;
       };
-      /**
-       * Optional `string` value serialized in the `appName` wire field.
-       */
       appName?: string;
       [key: string]: any;
     }
@@ -16175,37 +7937,19 @@ export type UserEventPayload =
          * Claim matchers an OIDC token must satisfy to use the policy.
          */
         claims: {
-          /**
-           * Required `string` value serialized in the `name` wire field.
-           */
           name: string;
-          /**
-           * Required array value serialized in the `values` wire field.
-           */
           values: {
-            /**
-             * Required `string` value serialized in the `value` wire field.
-             */
             value: string;
-            /**
-             * Required enumerated value serialized in the `wildcards` wire field.
-             */
             wildcards: boolean;
             [key: string]: any;
           }[];
           [key: string]: any;
         }[];
-        /**
-         * Required `string` value serialized in the `clientId` wire field.
-         */
         clientId: string;
         /**
          * Creation time (epoch ms).
          */
         createdAt: number;
-        /**
-         * Required `string` value serialized in the `issuerUrl` wire field.
-         */
         issuerUrl: string;
         /**
          * Human-readable policy name, or `null` when unnamed.
@@ -16215,23 +7959,14 @@ export type UserEventPayload =
          * Permission boundary (`['*']` = the app's full declared permissions).
          */
         permissions: string[];
-        /**
-         * Required `string` value serialized in the `policyId` wire field.
-         */
         policyId: string;
         /**
          * Resource boundary, or `null` when the policy has none.
          */
         resources: {
-          /**
-           * Required array value serialized in the `projectIds` wire field.
-           */
           projectIds: string[];
           [key: string]: any;
         } | null;
-        /**
-         * Required `string` value serialized in the `teamId` wire field.
-         */
         teamId: string;
         /**
          * Last-update time (epoch ms).
@@ -16249,37 +7984,19 @@ export type UserEventPayload =
          * Claim matchers an OIDC token must satisfy to use the policy.
          */
         claims: {
-          /**
-           * Required `string` value serialized in the `name` wire field.
-           */
           name: string;
-          /**
-           * Required array value serialized in the `values` wire field.
-           */
           values: {
-            /**
-             * Required `string` value serialized in the `value` wire field.
-             */
             value: string;
-            /**
-             * Required enumerated value serialized in the `wildcards` wire field.
-             */
             wildcards: boolean;
             [key: string]: any;
           }[];
           [key: string]: any;
         }[];
-        /**
-         * Required `string` value serialized in the `clientId` wire field.
-         */
         clientId: string;
         /**
          * Creation time (epoch ms).
          */
         createdAt: number;
-        /**
-         * Required `string` value serialized in the `issuerUrl` wire field.
-         */
         issuerUrl: string;
         /**
          * Human-readable policy name, or `null` when unnamed.
@@ -16289,23 +8006,14 @@ export type UserEventPayload =
          * Permission boundary (`['*']` = the app's full declared permissions).
          */
         permissions: string[];
-        /**
-         * Required `string` value serialized in the `policyId` wire field.
-         */
         policyId: string;
         /**
          * Resource boundary, or `null` when the policy has none.
          */
         resources: {
-          /**
-           * Required array value serialized in the `projectIds` wire field.
-           */
           projectIds: string[];
           [key: string]: any;
         } | null;
-        /**
-         * Required `string` value serialized in the `teamId` wire field.
-         */
         teamId: string;
         /**
          * Last-update time (epoch ms).
@@ -16313,76 +8021,37 @@ export type UserEventPayload =
         updatedAt: number;
         [key: string]: any;
       };
-      /**
-       * Optional `string` value serialized in the `appName` wire field.
-       */
       appName?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `createdByParentTeamId` wire field.
-       */
       createdByParentTeamId?: string;
       /**
        * Unix epoch milliseconds. Absent when the token never expires.
        */
       expiresAt?: number;
-      /**
-       * Optional object value serialized in the `geolocation` wire field.
-       */
       geolocation?: {
-        /**
-         * Optional object value serialized in the `city` wire field.
-         */
         city?: {
-          /**
-           * Required object value serialized in the `names` wire field.
-           */
           names: {
-            /**
-             * Required `string` value serialized in the `en` wire field.
-             */
             en: string;
             [key: string]: any;
           };
           [key: string]: any;
         };
-        /**
-         * Required object value serialized in the `country` wire field.
-         */
         country: {
-          /**
-           * Required object value serialized in the `names` wire field.
-           */
           names: {
-            /**
-             * Required `string` value serialized in the `en` wire field.
-             */
             en: string;
             [key: string]: any;
           };
           [key: string]: any;
         };
-        /**
-         * Optional object value serialized in the `most_specific_subdivision` wire field.
-         */
         mostSpecificSubdivision?: {
-          /**
-           * Required object value serialized in the `names` wire field.
-           */
           names: {
-            /**
-             * Required `string` value serialized in the `en` wire field.
-             */
             en: string;
             [key: string]: any;
           };
           [key: string]: any;
         };
-        /**
-         * Optional `string` value serialized in the `regionName` wire field.
-         */
         regionName?: string;
         [key: string]: any;
       } | null;
@@ -16390,9 +8059,6 @@ export type UserEventPayload =
        * Whether the token was issued with RFC 9396 authorization details.
        */
       hasAuthorizationDetails?: boolean;
-      /**
-       * Optional `string` value serialized in the `ip` wire field.
-       */
       ip?: string | null;
       /**
        * How the token was issued. Always `'manual'` for explicit PAT creation.
@@ -16428,21 +8094,12 @@ export type UserEventPayload =
        * Present when `scope` is `'project'`.
        */
       projectScope?: "account" | "project-only" | (string & {});
-      /**
-       * Optional `string` value serialized in the `reqId` wire field.
-       */
       reqId?: string;
-      /**
-       * Optional `string` value serialized in the `reqUrl` wire field.
-       */
       reqUrl?: string;
       /**
        * Scope of the token: - `'user'`: full-account token (not tied to any team). - `'team'`: scoped to a single team. - `'project'`: scoped to a single project within a team.
        */
       scope: "project" | "team" | "user" | (string & {});
-      /**
-       * Optional enumerated value serialized in the `source` wire field.
-       */
       source?: "v0" | (string & {});
       /**
        * Present when `scope` is `'team'` or `'project'`.
@@ -16468,9 +8125,6 @@ export type UserEventPayload =
        * The token checksum suffix.
        */
       tokenSuffix?: string;
-      /**
-       * Optional `string` value serialized in the `userAgent` wire field.
-       */
       userAgent?: string;
       [key: string]: any;
     }
@@ -16479,87 +8133,36 @@ export type UserEventPayload =
        * The token's public ID.
        */
       actorTokenId: string;
-      /**
-       * Optional `string` value serialized in the `createdByParentTeamId` wire field.
-       */
       createdByParentTeamId?: string;
-      /**
-       * Optional enumerated value serialized in the `expired` wire field.
-       */
       expired?: boolean;
-      /**
-       * Optional object value serialized in the `geolocation` wire field.
-       */
       geolocation?: {
-        /**
-         * Optional object value serialized in the `city` wire field.
-         */
         city?: {
-          /**
-           * Required object value serialized in the `names` wire field.
-           */
           names: {
-            /**
-             * Required `string` value serialized in the `en` wire field.
-             */
             en: string;
             [key: string]: any;
           };
           [key: string]: any;
         };
-        /**
-         * Required object value serialized in the `country` wire field.
-         */
         country: {
-          /**
-           * Required object value serialized in the `names` wire field.
-           */
           names: {
-            /**
-             * Required `string` value serialized in the `en` wire field.
-             */
             en: string;
             [key: string]: any;
           };
           [key: string]: any;
         };
-        /**
-         * Optional object value serialized in the `most_specific_subdivision` wire field.
-         */
         mostSpecificSubdivision?: {
-          /**
-           * Required object value serialized in the `names` wire field.
-           */
           names: {
-            /**
-             * Required `string` value serialized in the `en` wire field.
-             */
             en: string;
             [key: string]: any;
           };
           [key: string]: any;
         };
-        /**
-         * Optional `string` value serialized in the `regionName` wire field.
-         */
         regionName?: string;
         [key: string]: any;
       } | null;
-      /**
-       * Optional `string` value serialized in the `ip` wire field.
-       */
       ip?: string | null;
-      /**
-       * Optional enumerated value serialized in the `leaked` wire field.
-       */
       leaked?: boolean;
-      /**
-       * Optional enumerated value serialized in the `logoutSource` wire field.
-       */
       logoutSource?: "v0" | "vercel" | (string & {});
-      /**
-       * Optional enumerated value serialized in the `origin` wire field.
-       */
       origin?:
         | "app"
         | "apple"
@@ -16579,49 +8182,16 @@ export type UserEventPayload =
         | "sms"
         | "token-exchange-oidc"
         | (string & {});
-      /**
-       * Optional enumerated value serialized in the `reason` wire field.
-       */
       reason?: "logout" | (string & {});
-      /**
-       * Optional `string` value serialized in the `reqId` wire field.
-       */
       reqId?: string;
-      /**
-       * Optional `string` value serialized in the `reqUrl` wire field.
-       */
       reqUrl?: string;
-      /**
-       * Optional enumerated value serialized in the `revoked` wire field.
-       */
       revoked?: boolean;
-      /**
-       * Optional enumerated value serialized in the `scope` wire field.
-       */
       scope?: "project" | "team" | "user" | (string & {});
-      /**
-       * Optional enumerated value serialized in the `source` wire field.
-       */
       source?: "v0" | (string & {});
-      /**
-       * Optional `string` value serialized in the `teamId` wire field.
-       */
       teamId?: string;
-      /**
-       * Required `string` value serialized in the `tokenId` wire field.
-       */
       tokenId: string;
-      /**
-       * Required `string` value serialized in the `tokenName` wire field.
-       */
       tokenName: string;
-      /**
-       * Required `string` value serialized in the `tokenType` wire field.
-       */
       tokenType: string;
-      /**
-       * Optional `string` value serialized in the `userAgent` wire field.
-       */
       userAgent?: string;
       [key: string]: any;
     }
@@ -16630,83 +8200,35 @@ export type UserEventPayload =
        * The token's public ID.
        */
       actorTokenId: string;
-      /**
-       * Required `number` value serialized in the `deletedCount` wire field.
-       */
       deletedCount: number;
-      /**
-       * Optional object value serialized in the `geolocation` wire field.
-       */
       geolocation?: {
-        /**
-         * Optional object value serialized in the `city` wire field.
-         */
         city?: {
-          /**
-           * Required object value serialized in the `names` wire field.
-           */
           names: {
-            /**
-             * Required `string` value serialized in the `en` wire field.
-             */
             en: string;
             [key: string]: any;
           };
           [key: string]: any;
         };
-        /**
-         * Required object value serialized in the `country` wire field.
-         */
         country: {
-          /**
-           * Required object value serialized in the `names` wire field.
-           */
           names: {
-            /**
-             * Required `string` value serialized in the `en` wire field.
-             */
             en: string;
             [key: string]: any;
           };
           [key: string]: any;
         };
-        /**
-         * Optional object value serialized in the `most_specific_subdivision` wire field.
-         */
         mostSpecificSubdivision?: {
-          /**
-           * Required object value serialized in the `names` wire field.
-           */
           names: {
-            /**
-             * Required `string` value serialized in the `en` wire field.
-             */
             en: string;
             [key: string]: any;
           };
           [key: string]: any;
         };
-        /**
-         * Optional `string` value serialized in the `regionName` wire field.
-         */
         regionName?: string;
         [key: string]: any;
       } | null;
-      /**
-       * Optional `string` value serialized in the `ip` wire field.
-       */
       ip?: string | null;
-      /**
-       * Optional `string` value serialized in the `reqId` wire field.
-       */
       reqId?: string;
-      /**
-       * Optional `string` value serialized in the `reqUrl` wire field.
-       */
       reqUrl?: string;
-      /**
-       * Optional `string` value serialized in the `userAgent` wire field.
-       */
       userAgent?: string;
       [key: string]: any;
     };

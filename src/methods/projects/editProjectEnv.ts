@@ -64,9 +64,6 @@ export function editProjectEnv(
 ): SdkPromise<{
   comment?: string;
   configurationId?: string | null;
-  /**
-   * Typed representation of the `EditProjectEnvResponseContentHint` API schema.
-   */
   contentHint?: EditProjectEnvResponseContentHint | null;
   createdAt?: number;
   createdBy?: string | null;
@@ -114,20 +111,17 @@ export function editProjectEnv(
 } | null> {
   return sdkPromise(
     async () => {
-      if (gitBranch != null) {
+      if (gitBranch !== undefined && gitBranch !== null) {
         validateLength("gitBranch", gitBranch, { max: 250 });
       }
 
-      if (comment != null) {
+      if (comment !== undefined) {
         validateLength("comment", comment, { max: 500 });
       }
 
       return sdkRequest<{
         comment?: string;
         configurationId?: string | null;
-        /**
-         * Typed representation of the `EditProjectEnvResponseContentHint` API schema.
-         */
         contentHint?: EditProjectEnvResponseContentHint | null;
         createdAt?: number;
         createdBy?: string | null;
@@ -194,9 +188,9 @@ export function editProjectEnv(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["key", "type", "value"]);
           checkField(value, path, "contentHint", checkEditProjectEnvResponseContentHint);
           checkField(value, path, "internalContentHint", (value, path) => {
@@ -257,9 +251,9 @@ export function batchRemoveProjectEnv(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["deleted", "ids"]);
         }),
       ),

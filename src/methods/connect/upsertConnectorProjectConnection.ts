@@ -66,14 +66,7 @@ export function upsertConnectorProjectConnection(
         method: "POST",
         path: `/v1/connect/connectors/${encodePathSegment(connector, "connector")}/projects/${encodePathSegment(projectId, "projectId")}`,
         operationId: "upsertConnectorProjectConnection",
-        errors: {
-          "400": "ConnectError",
-          "401": "ConnectError",
-          "403": "ConnectError",
-          "404": "ConnectError",
-          "409": "ConnectError",
-          "410": "ConnectError",
-        },
+        errors: "ConnectError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -87,10 +80,10 @@ export function upsertConnectorProjectConnection(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkConnectProjectConnection)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkConnectProjectConnection)),
+        response.data,
       ),
   );
 }
@@ -135,14 +128,7 @@ export function deleteConnectorProjectConnection(
         method: "DELETE",
         path: `/v1/connect/connectors/${encodePathSegment(connector, "connector")}/projects/${encodePathSegment(projectId, "projectId")}`,
         operationId: "deleteConnectorProjectConnection",
-        errors: {
-          "400": "ConnectError",
-          "401": "ConnectError",
-          "403": "ConnectError",
-          "404": "ConnectError",
-          "409": "ConnectError",
-          "410": "ConnectError",
-        },
+        errors: "ConnectError",
         responseDecoder: "empty",
         ...requestOptions,
         query: {

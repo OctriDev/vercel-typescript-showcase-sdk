@@ -46,7 +46,8 @@ export function getEdgeConfigBackup(
         },
         config,
       }),
-    (_resp) => sdkDecode(_resp, () => checkResponse(_resp.data, checkGetEdgeConfigBackupResponse)),
+    (response) =>
+      sdkDecode(response, () => checkResponse(response.data, checkGetEdgeConfigBackupResponse)),
   );
 }
 
@@ -104,9 +105,9 @@ export function restoreEdgeConfigBackup(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["digest", "previousDigest", "restoredFrom", "status"]);
         }),
       ),
@@ -158,7 +159,7 @@ export function getEdgeConfigBackups(
 }> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 0, max: 50 });
       }
 
@@ -197,9 +198,9 @@ export function getEdgeConfigBackups(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["backups", "pagination"]);
           checkItems(value, path, "backups", (value, path) => {
             requireFields(value, path, ["id", "lastModified"]);

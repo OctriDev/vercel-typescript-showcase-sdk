@@ -83,12 +83,12 @@ export function createSandboxesSessionsBySessionIdSnapshotV3(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["session", "snapshot"]);
               checkField(value, path, "session", checkSession);
               checkField(value, path, "snapshot", checkSnapshot);

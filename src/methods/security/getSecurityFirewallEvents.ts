@@ -95,27 +95,27 @@ export function getSecurityFirewallEvents(
 }> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 5000 });
       }
 
-      if (hosts != null) {
+      if (hosts !== undefined) {
         validateLength("hosts", hosts, { max: 10000 });
       }
 
-      if (ip != null) {
+      if (ip !== undefined) {
         validateItems("ip", ip, { max: 100 });
       }
 
-      if (action != null) {
+      if (action !== undefined) {
         validateItems("action", action, { max: 5 });
       }
 
-      if (actionType != null) {
+      if (actionType !== undefined) {
         validateItems("actionType", actionType, { max: 2 });
       }
 
-      if (ruleId != null) {
+      if (ruleId !== undefined) {
         validateItems("ruleId", ruleId, { max: 100 });
       }
 
@@ -168,12 +168,12 @@ export function getSecurityFirewallEvents(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["actions", "pagination"]);
               checkItems(value, path, "actions", (value, path) => {
                 requireFields(value, path, [
@@ -277,23 +277,23 @@ export function getSecurityFirewallEventsSummary(
 }> {
   return sdkPromise(
     async () => {
-      if (hosts != null) {
+      if (hosts !== undefined) {
         validateLength("hosts", hosts, { max: 10000 });
       }
 
-      if (ip != null) {
+      if (ip !== undefined) {
         validateItems("ip", ip, { max: 100 });
       }
 
-      if (action != null) {
+      if (action !== undefined) {
         validateItems("action", action, { max: 5 });
       }
 
-      if (actionType != null) {
+      if (actionType !== undefined) {
         validateItems("actionType", actionType, { max: 2 });
       }
 
-      if (ruleId != null) {
+      if (ruleId !== undefined) {
         validateItems("ruleId", ruleId, { max: 100 });
       }
 
@@ -328,9 +328,9 @@ export function getSecurityFirewallEventsSummary(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, [
             "blockingIps",
             "byAction",
@@ -462,9 +462,9 @@ export function generateFirewallRule(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           checkField(value, path, "rule", (value, path) => {
             requireFields(value, path, ["action", "active", "conditionGroup", "name"]);
             checkField(value, path, "action", (value, path) => {

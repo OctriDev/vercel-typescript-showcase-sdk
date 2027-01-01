@@ -3,7 +3,6 @@
 
 export * from "./feature-flags-create-flag-segment";
 export * from "./feature-flags-shared";
-export * from "./feature-flags-segment";
 export * from "./feature-flags-create-sdk-key";
 export * from "./feature-flags-list-flags-v2";
 export * from "./feature-flags-list-team-flags-v2";

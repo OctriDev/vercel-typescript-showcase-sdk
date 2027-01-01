@@ -55,8 +55,8 @@ export function getTeams(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () => fromWire(checkResponse(_resp.data, checkTeam), "Team") as Team),
+    (response) =>
+      sdkDecode(response, () => fromWire(checkResponse(response.data, checkTeam), "Team") as Team),
   );
 }
 
@@ -327,8 +327,6 @@ export interface UpdateTeamParams {
  * @param defaultDeploymentProtection - Default deployment protection settings
  *   for new projects.
  * @param defaultPassport - Default Passport configuration for new projects.
- * @param deploymentPolicy - Typed representation of the
- *   `UpdateTeamRequestDeploymentPolicy` API schema.
  * @param strictDeploymentProtectionSettings - When enabled, deployment
  *   protection settings require stricter permissions (owner-only).
  * @param strictShareableLinks - When enabled, creating shareable links requires
@@ -337,10 +335,6 @@ export interface UpdateTeamParams {
  *   removing project password protection requires Owner role.
  * @param strictConnectors - When enabled, creating and managing connectors
  *   requires Owner role.
- * @param nsnbConfig - Typed representation of the `UpdateTeamRequestNsnbConfig`
- *   API schema.
- * @param defaultProjectJobs - Typed representation of the
- *   `UpdateTeamRequestDefaultProjectJobs` API schema.
  * @param resourceConfig - Resource configuration for the team.
  */
 export function updateTeam(
@@ -382,16 +376,16 @@ export function updateTeam(
 ): SdkPromise<Team> {
   return sdkPromise(
     async () => {
-      if (avatar != null) {
+      if (avatar !== undefined && avatar !== null) {
         validateLength("avatar", avatar, { max: 40 });
         validatePattern("avatar", avatar, "^[0-9a-f]+$");
       }
 
-      if (description != null) {
+      if (description !== undefined) {
         validateLength("description", description, { max: 140 });
       }
 
-      if (name != null) {
+      if (name !== undefined) {
         validateLength("name", name, { max: 256 });
       }
 
@@ -438,8 +432,8 @@ export function updateTeam(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () => fromWire(checkResponse(_resp.data, checkTeam), "Team") as Team),
+    (response) =>
+      sdkDecode(response, () => fromWire(checkResponse(response.data, checkTeam), "Team") as Team),
   );
 }
 
@@ -495,12 +489,12 @@ export function listTeams(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["pagination", "teams"]);
               checkField(value, path, "pagination", checkPagination);
               checkItems(value, path, "teams", checkListTeamsResponseTeamsItem);
@@ -587,7 +581,7 @@ export function createTeam(
     async () => {
       validateLength("slug", slug, { max: 48 });
 
-      if (name != null) {
+      if (name !== undefined) {
         validateLength("name", name, { max: 256 });
       }
 
@@ -614,9 +608,9 @@ export function createTeam(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["id", "slug"]);
         }),
       ),
@@ -704,9 +698,9 @@ export function deleteTeam(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["id"]);
         }),
       ),

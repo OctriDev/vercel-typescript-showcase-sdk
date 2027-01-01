@@ -83,9 +83,9 @@ export function updateMicrofrontendsGroup(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["updatedMicrofrontendsGroup"]);
           checkField(value, path, "updatedMicrofrontendsGroup", (value, path) => {
             requireFields(value, path, ["id"]);
@@ -128,6 +128,6 @@ export function deleteMicrofrontendsGroup(
         },
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }

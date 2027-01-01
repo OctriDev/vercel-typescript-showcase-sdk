@@ -130,7 +130,7 @@ export function getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -195,7 +195,7 @@ export function deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -391,7 +391,7 @@ export function updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -466,7 +466,7 @@ export function replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -520,12 +520,12 @@ export function createByTeamSlugByProjectSlugByRepositoryNameBlobsUploads(
         "^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$",
       );
 
-      if (mount != null) {
+      if (mount !== undefined) {
         validateLength("mount", mount, { max: 255 });
         validatePattern("mount", mount, "^[A-Za-z0-9_+.-]+:[A-Fa-f0-9]+$");
       }
 
-      if (from != null) {
+      if (from !== undefined) {
         validateLength("from", from, { max: 255 });
         validatePattern(
           "from",
@@ -550,6 +550,6 @@ export function createByTeamSlugByProjectSlugByRepositoryNameBlobsUploads(
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }

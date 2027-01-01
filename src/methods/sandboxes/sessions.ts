@@ -72,12 +72,12 @@ export function listSessions(
 > {
   return sdkPromise(
     async () => {
-      if (name != null) {
+      if (name !== undefined) {
         validateLength("name", name, { max: 128 });
         validatePattern("name", name, "^[a-zA-Z0-9_-]+$");
       }
 
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 50 });
       }
 
@@ -110,11 +110,11 @@ export function listSessions(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
-          fromWire(_resp.data, "listSessions response") as
+          fromWire(response.data, "listSessions response") as
             | { [key: string]: unknown }
             | {
                 pagination: {
@@ -179,12 +179,12 @@ export function getSession(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["routes", "session"]);
               checkItems(value, path, "routes", checkSandboxPublicRoute);
               checkField(value, path, "session", checkSession);
@@ -244,9 +244,9 @@ export function listSessionCommands(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["commands"]);
           checkItems(value, path, "commands", checkSessionCommand);
         }),
@@ -332,7 +332,7 @@ export function runSessionCommand(
 }> {
   return sdkPromise(
     async () => {
-      if (timeout != null) {
+      if (timeout !== undefined) {
         validateRange("timeout", timeout, { min: 100, max: 18000000 });
       }
 
@@ -367,9 +367,9 @@ export function runSessionCommand(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["command"]);
           checkField(value, path, "command", checkSessionCommand);
         }),
@@ -470,6 +470,7 @@ export async function* runSessionCommandStream(
       attachStdin,
     },
     config,
+    errorFrames: true,
     format: "ndjson",
     accept: "application/x-ndjson",
   })) {
@@ -535,9 +536,9 @@ export function getSessionCommand(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["command"]);
           checkField(value, path, "command", checkSessionCommand);
         }),
@@ -604,9 +605,9 @@ export function killSessionCommand(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["command"]);
           checkField(value, path, "command", checkSessionCommand);
         }),
@@ -670,11 +671,11 @@ export function writeSessionCommandStdin(
 }> {
   return sdkPromise(
     async () => {
-      if (data != null) {
+      if (data !== undefined) {
         validateLength("data", data, { max: 1000000 });
       }
 
-      if (offset != null) {
+      if (offset !== undefined) {
         validateRange("offset", offset, { min: 0 });
       }
 
@@ -703,9 +704,9 @@ export function writeSessionCommandStdin(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["command"]);
           checkField(value, path, "command", checkSessionCommand);
         }),
@@ -749,6 +750,7 @@ export async function* getSessionCommandLogs(
       slug: queryValue("slug", slug, "form", true),
     },
     config,
+    errorFrames: true,
     format: "ndjson",
     accept: "application/x-ndjson",
   })) {

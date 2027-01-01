@@ -132,29 +132,11 @@ export const checkGetEdgeConfigBackupResponse: ResponseCheck = (value, path) => 
  * The Global Config.
  */
 export interface GlobalConfigItem {
-  /**
-   * Required `number` value serialized in the `createdAt` wire field.
-   */
   createdAt: number;
-  /**
-   * Optional `string` value serialized in the `description` wire field.
-   */
   description?: string;
-  /**
-   * Required `string` value serialized in the `edgeConfigId` wire field.
-   */
   edgeConfigId: string;
-  /**
-   * Required `string` value serialized in the `key` wire field.
-   */
   key: string;
-  /**
-   * Required `number` value serialized in the `updatedAt` wire field.
-   */
   updatedAt: number;
-  /**
-   * Required API value serialized in the `value` wire field.
-   */
   value: GlobalConfigItemValue | null;
   [key: string]: any;
 }
@@ -169,21 +151,12 @@ export const checkGlobalConfigItem: ResponseCheck = (value, path) => {
  * The Global Config.
  */
 export interface GlobalConfigToken {
-  /**
-   * Required `number` value serialized in the `createdAt` wire field.
-   */
   createdAt: number;
-  /**
-   * Required `string` value serialized in the `edgeConfigId` wire field.
-   */
   edgeConfigId: string;
   /**
    * This is not the token itself, but rather an id to identify the token by
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `label` wire field.
-   */
   label: string;
   /**
    * A partially-masked representation of the token, safe to display in UIs. The format is the first

@@ -81,7 +81,7 @@ export function editRedirect(
 }> {
   return sdkPromise(
     async () => {
-      if (name != null) {
+      if (name !== undefined) {
         validateLength("name", name, { max: 256 });
       }
 
@@ -141,9 +141,9 @@ export function editRedirect(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["version"]);
           nullWhenMissing(value, ["alias"]);
           checkField(value, path, "version", (value, path) => {

@@ -45,9 +45,6 @@ export interface CreateFlagSegmentParams {
     rules?: {
       id: string;
       conditions: {
-        /**
-         * Typed representation of the `CreateFlagSegmentRequestDataRulesItemConditionsItemLhs` API schema.
-         */
         lhs: CreateFlagSegmentRequestDataRulesItemConditionsItemLhs;
         cmp:
           | "eq"
@@ -74,17 +71,11 @@ export interface CreateFlagSegmentParams {
           | "before"
           | "after"
           | (string & {});
-        /**
-         * Typed representation of the `CreateFlagSegmentRequestDataRulesItemConditionsItemRhs` API schema.
-         */
         rhs?: CreateFlagSegmentRequestDataRulesItemConditionsItemRhs;
         cmpOptions?: {
           ignoreCase?: boolean;
         };
       }[];
-      /**
-       * Typed representation of the `CreateFlagSegmentRequestDataRulesItemOutcome` API schema.
-       */
       outcome: CreateFlagSegmentRequestDataRulesItemOutcome;
     }[];
     include?: {
@@ -191,20 +182,11 @@ export function createFlagSegment(
           ignoreCase?: boolean;
           [key: string]: any;
         };
-        /**
-         * Typed representation of the `CreateFlagSegmentResponseDataRulesItemConditionsItemLhs` API schema.
-         */
         lhs: CreateFlagSegmentResponseDataRulesItemConditionsItemLhs;
-        /**
-         * Typed representation of the `CreateFlagSegmentResponseDataRulesItemConditionsItemRhs` API schema.
-         */
         rhs?: CreateFlagSegmentResponseDataRulesItemConditionsItemRhs;
         [key: string]: any;
       }[];
       id: string;
-      /**
-       * Typed representation of the `CreateFlagSegmentResponseDataRulesItemOutcome` API schema.
-       */
       outcome: CreateFlagSegmentResponseDataRulesItemOutcome;
       [key: string]: any;
     }[];
@@ -277,20 +259,11 @@ export function createFlagSegment(
                 ignoreCase?: boolean;
                 [key: string]: any;
               };
-              /**
-               * Typed representation of the `CreateFlagSegmentResponseDataRulesItemConditionsItemLhs` API schema.
-               */
               lhs: CreateFlagSegmentResponseDataRulesItemConditionsItemLhs;
-              /**
-               * Typed representation of the `CreateFlagSegmentResponseDataRulesItemConditionsItemRhs` API schema.
-               */
               rhs?: CreateFlagSegmentResponseDataRulesItemConditionsItemRhs;
               [key: string]: any;
             }[];
             id: string;
-            /**
-             * Typed representation of the `CreateFlagSegmentResponseDataRulesItemOutcome` API schema.
-             */
             outcome: CreateFlagSegmentResponseDataRulesItemOutcome;
             [key: string]: any;
           }[];
@@ -327,9 +300,9 @@ export function createFlagSegment(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, [
             "createdAt",
             "data",
@@ -433,9 +406,9 @@ export function listFlagSegments(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["data"]);
           checkItems(value, path, "data", checkSegment);
         }),
@@ -482,10 +455,10 @@ export function getFlagSegment(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkSegment)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkSegment)),
+        response.data,
       ),
   );
 }
@@ -557,9 +530,6 @@ export interface UpdateFlagSegmentParams {
     rules?: {
       id: string;
       conditions: {
-        /**
-         * Typed representation of the `UpdateFlagSegmentRequestDataRulesItemConditionsItemLhs` API schema.
-         */
         lhs: UpdateFlagSegmentRequestDataRulesItemConditionsItemLhs;
         cmp:
           | "eq"
@@ -586,17 +556,11 @@ export interface UpdateFlagSegmentParams {
           | "before"
           | "after"
           | (string & {});
-        /**
-         * Typed representation of the `UpdateFlagSegmentRequestDataRulesItemConditionsItemRhs` API schema.
-         */
         rhs?: UpdateFlagSegmentRequestDataRulesItemConditionsItemRhs;
         cmpOptions?: {
           ignoreCase?: boolean;
         };
       }[];
-      /**
-       * Typed representation of the `UpdateFlagSegmentRequestDataRulesItemOutcome` API schema.
-       */
       outcome: UpdateFlagSegmentRequestDataRulesItemOutcome;
     }[];
     include?: {
@@ -672,6 +636,7 @@ export function updateFlagSegment(
         },
         config,
       }),
-    (_resp) => sdkDecode(_resp, () => checkResponse(_resp.data, checkUpdateFlagSegmentResponse)),
+    (response) =>
+      sdkDecode(response, () => checkResponse(response.data, checkUpdateFlagSegmentResponse)),
   );
 }

@@ -152,9 +152,9 @@ export function getAccountInfo(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["url"]);
           nullWhenMissing(value, ["contact"]);
           checkField(value, path, "contact", (value, path) => {
@@ -213,9 +213,9 @@ export function getMember(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["id", "role"]);
         }),
       ),
@@ -275,12 +275,12 @@ export function rotateInstallationCredential(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["access_token", "expires_in", "scope", "token_type"]);
             }),
             "rotateInstallationCredential response",
@@ -349,12 +349,12 @@ export function revokeInstallationCredential(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["already_revoked", "revoked"]);
             }),
             "revokeInstallationCredential response",
@@ -386,9 +386,6 @@ export interface CreateEventParams {
  * Vercel to update the resource in Vercel’s datastores. - A resource has been suspended due to a
  * lack of use. The partner should dispatch a `resource.updated` event to notify Vercel to update
  * the resource's status in Vercel's datastores.
- *
- * @param event - Typed representation of the `CreateEventRequestEvent` API
- *   schema.
  */
 export function createEvent(
   config: ClientConfig,
@@ -584,9 +581,9 @@ export function getIntegrationResources(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["resources"]);
           checkItems(value, path, "resources", (value, path) => {
             requireFields(value, path, ["internalId", "name", "partnerId", "productId"]);

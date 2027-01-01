@@ -259,9 +259,9 @@ export function createOrTransferDomain(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["domain"]);
           checkField(value, path, "domain", (value, path) => {
             requireFields(value, path, [
@@ -293,7 +293,6 @@ export type UpdateDomainsParams = {
 } & (
   | {
       /**
-       *
        * @example "update"
        */
       op?: string;
@@ -316,7 +315,6 @@ export type UpdateDomainsParams = {
     }
   | {
       /**
-       *
        * @example "move-out"
        */
       op?: string;
@@ -361,7 +359,8 @@ export function updateDomains(
         body,
         config,
       }),
-    (_resp) => sdkDecode(_resp, () => checkResponse(_resp.data, checkUpdateDomainsResponse)),
+    (response) =>
+      sdkDecode(response, () => checkResponse(response.data, checkUpdateDomainsResponse)),
   );
 }
 
@@ -405,9 +404,9 @@ export function deleteDomain(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["uid"]);
         }),
       ),

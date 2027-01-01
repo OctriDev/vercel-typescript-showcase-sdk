@@ -468,9 +468,6 @@ export function createProject(
       }[]
     | null;
   createdAt?: number;
-  /**
-   * Typed representation of the `CreateProjectResponseCreator` API schema.
-   */
   creator?: CreateProjectResponseCreator;
   crons?: {
     definitions: {
@@ -728,9 +725,6 @@ export function createProject(
     action: "accept" | "cancel" | "delete" | (string & {});
     dismissedAt: number;
     key: string;
-    /**
-     * Typed representation of the `CreateProjectResponseDismissedToastsItemValue` API schema.
-     */
     value: CreateProjectResponseDismissedToastsItemValue | null;
     [key: string]: any;
   }[];
@@ -741,9 +735,6 @@ export function createProject(
   env?: {
     comment?: string;
     configurationId?: string | null;
-    /**
-     * Typed representation of the `CreateProjectResponseEnvItemContentHint` API schema.
-     */
     contentHint?: CreateProjectResponseEnvItemContentHint | null;
     createdAt?: number;
     createdBy?: string | null;
@@ -790,9 +781,6 @@ export function createProject(
     vsmValue?: string;
     [key: string]: any;
   }[];
-  /**
-   * Typed representation of the `CreateProjectResponseExpiration` API schema.
-   */
   expiration?: CreateProjectResponseExpiration;
   features?: {
     webAnalytics?: boolean;
@@ -1068,14 +1056,8 @@ export function createProject(
     withCache?: boolean;
     [key: string]: any;
   }[];
-  /**
-   * Typed representation of the `CreateProjectResponseLink` API schema.
-   */
   link?: CreateProjectResponseLink;
   live?: boolean;
-  /**
-   * Typed representation of the `CreateProjectResponseMicrofrontends` API schema.
-   */
   microfrontends?: CreateProjectResponseMicrofrontends;
   name: string;
   nodeVersion:
@@ -2910,9 +2892,6 @@ export function createProject(
   transferredFromAccountId?: string;
   transferStartedAt?: number;
   transferToAccountId?: string;
-  /**
-   * Typed representation of the `CreateProjectResponseTrustedIps` API schema.
-   */
   trustedIps?: CreateProjectResponseTrustedIps | null;
   trustedSources?: {
     /**
@@ -3038,35 +3017,35 @@ export function createProject(
     async () => {
       validateLength("name", name, { max: 100 });
 
-      if (previewDeploymentSuffix != null) {
+      if (previewDeploymentSuffix !== undefined && previewDeploymentSuffix !== null) {
         validateLength("previewDeploymentSuffix", previewDeploymentSuffix, { max: 253 });
       }
 
-      if (buildCommand != null) {
+      if (buildCommand !== undefined && buildCommand !== null) {
         validateLength("buildCommand", buildCommand, { max: 256 });
       }
 
-      if (commandForIgnoringBuildStep != null) {
+      if (commandForIgnoringBuildStep !== undefined && commandForIgnoringBuildStep !== null) {
         validateLength("commandForIgnoringBuildStep", commandForIgnoringBuildStep, { max: 256 });
       }
 
-      if (devCommand != null) {
+      if (devCommand !== undefined && devCommand !== null) {
         validateLength("devCommand", devCommand, { max: 256 });
       }
 
-      if (installCommand != null) {
+      if (installCommand !== undefined && installCommand !== null) {
         validateLength("installCommand", installCommand, { max: 256 });
       }
 
-      if (outputDirectory != null) {
+      if (outputDirectory !== undefined && outputDirectory !== null) {
         validateLength("outputDirectory", outputDirectory, { max: 256 });
       }
 
-      if (rootDirectory != null) {
+      if (rootDirectory !== undefined && rootDirectory !== null) {
         validateLength("rootDirectory", rootDirectory, { max: 256 });
       }
 
-      if (serverlessFunctionRegion != null) {
+      if (serverlessFunctionRegion !== undefined && serverlessFunctionRegion !== null) {
         validateLength("serverlessFunctionRegion", serverlessFunctionRegion, { max: 4 });
       }
 
@@ -3227,9 +3206,6 @@ export function createProject(
             }[]
           | null;
         createdAt?: number;
-        /**
-         * Typed representation of the `CreateProjectResponseCreator` API schema.
-         */
         creator?: CreateProjectResponseCreator;
         crons?: {
           definitions: {
@@ -3487,9 +3463,6 @@ export function createProject(
           action: "accept" | "cancel" | "delete" | (string & {});
           dismissedAt: number;
           key: string;
-          /**
-           * Typed representation of the `CreateProjectResponseDismissedToastsItemValue` API schema.
-           */
           value: CreateProjectResponseDismissedToastsItemValue | null;
           [key: string]: any;
         }[];
@@ -3500,9 +3473,6 @@ export function createProject(
         env?: {
           comment?: string;
           configurationId?: string | null;
-          /**
-           * Typed representation of the `CreateProjectResponseEnvItemContentHint` API schema.
-           */
           contentHint?: CreateProjectResponseEnvItemContentHint | null;
           createdAt?: number;
           createdBy?: string | null;
@@ -3549,9 +3519,6 @@ export function createProject(
           vsmValue?: string;
           [key: string]: any;
         }[];
-        /**
-         * Typed representation of the `CreateProjectResponseExpiration` API schema.
-         */
         expiration?: CreateProjectResponseExpiration;
         features?: {
           webAnalytics?: boolean;
@@ -3827,14 +3794,8 @@ export function createProject(
           withCache?: boolean;
           [key: string]: any;
         }[];
-        /**
-         * Typed representation of the `CreateProjectResponseLink` API schema.
-         */
         link?: CreateProjectResponseLink;
         live?: boolean;
-        /**
-         * Typed representation of the `CreateProjectResponseMicrofrontends` API schema.
-         */
         microfrontends?: CreateProjectResponseMicrofrontends;
         name: string;
         nodeVersion:
@@ -5669,9 +5630,6 @@ export function createProject(
         transferredFromAccountId?: string;
         transferStartedAt?: number;
         transferToAccountId?: string;
-        /**
-         * Typed representation of the `CreateProjectResponseTrustedIps` API schema.
-         */
         trustedIps?: CreateProjectResponseTrustedIps | null;
         trustedSources?: {
           /**
@@ -5830,12 +5788,12 @@ export function createProject(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, [
                 "accountId",
                 "alias",
@@ -6438,9 +6396,6 @@ export function createProject(
                 }[]
               | null;
             createdAt?: number;
-            /**
-             * Typed representation of the `CreateProjectResponseCreator` API schema.
-             */
             creator?: CreateProjectResponseCreator;
             crons?: {
               definitions: {
@@ -6698,9 +6653,6 @@ export function createProject(
               action: "accept" | "cancel" | "delete" | (string & {});
               dismissedAt: number;
               key: string;
-              /**
-               * Typed representation of the `CreateProjectResponseDismissedToastsItemValue` API schema.
-               */
               value: CreateProjectResponseDismissedToastsItemValue | null;
               [key: string]: any;
             }[];
@@ -6711,9 +6663,6 @@ export function createProject(
             env?: {
               comment?: string;
               configurationId?: string | null;
-              /**
-               * Typed representation of the `CreateProjectResponseEnvItemContentHint` API schema.
-               */
               contentHint?: CreateProjectResponseEnvItemContentHint | null;
               createdAt?: number;
               createdBy?: string | null;
@@ -6760,9 +6709,6 @@ export function createProject(
               vsmValue?: string;
               [key: string]: any;
             }[];
-            /**
-             * Typed representation of the `CreateProjectResponseExpiration` API schema.
-             */
             expiration?: CreateProjectResponseExpiration;
             features?: {
               webAnalytics?: boolean;
@@ -7044,14 +6990,8 @@ export function createProject(
               withCache?: boolean;
               [key: string]: any;
             }[];
-            /**
-             * Typed representation of the `CreateProjectResponseLink` API schema.
-             */
             link?: CreateProjectResponseLink;
             live?: boolean;
-            /**
-             * Typed representation of the `CreateProjectResponseMicrofrontends` API schema.
-             */
             microfrontends?: CreateProjectResponseMicrofrontends;
             name: string;
             nodeVersion:
@@ -8886,9 +8826,6 @@ export function createProject(
             transferredFromAccountId?: string;
             transferStartedAt?: number;
             transferToAccountId?: string;
-            /**
-             * Typed representation of the `CreateProjectResponseTrustedIps` API schema.
-             */
             trustedIps?: CreateProjectResponseTrustedIps | null;
             trustedSources?: {
               /**

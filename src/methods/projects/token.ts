@@ -38,7 +38,7 @@ export function getProjectToken(
     async () => {
       validateLength("idOrName", idOrName, { max: 150 });
 
-      if (source != null) {
+      if (source !== undefined) {
         validateLength("source", source, { max: 150 });
       }
 
@@ -62,9 +62,9 @@ export function getProjectToken(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["token"]);
         }),
       ),

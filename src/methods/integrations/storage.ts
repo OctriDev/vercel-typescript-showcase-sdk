@@ -257,9 +257,6 @@ export function createIntegrationStoreDirect(
       mcp?: boolean;
       mcpReadonly?: boolean;
       projects?: boolean;
-      /**
-       * Typed representation of the `CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation` API schema.
-       */
       secretRotation?: CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation;
       secretsSync?: boolean;
       sso?: boolean;
@@ -310,9 +307,6 @@ export function createIntegrationStoreDirect(
         nativeImportResource?: boolean;
         projects?: boolean;
         sandbox?: boolean;
-        /**
-         * Typed representation of the `CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotation` API schema.
-         */
         secretRotation?: CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotation;
         secretsSync?: boolean;
         sso?: boolean;
@@ -1297,9 +1291,6 @@ export function createIntegrationStoreDirect(
           nativeImportResource?: boolean;
           provisioning?: boolean;
           requiresBrowserInstall?: boolean;
-          /**
-           * Typed representation of the `CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotation` API schema.
-           */
           secretRotation?: CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotation;
           sso?: boolean;
           templateCloneOnly?: boolean;
@@ -1409,7 +1400,7 @@ export function createIntegrationStoreDirect(
         "^icfg_[a-zA-Z0-9]+$",
       );
 
-      if (prepaymentAmountCents != null) {
+      if (prepaymentAmountCents !== undefined) {
         validateRange("prepaymentAmountCents", prepaymentAmountCents, { min: 50 });
       }
 
@@ -1576,9 +1567,6 @@ export function createIntegrationStoreDirect(
             mcp?: boolean;
             mcpReadonly?: boolean;
             projects?: boolean;
-            /**
-             * Typed representation of the `CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation` API schema.
-             */
             secretRotation?: CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation;
             secretsSync?: boolean;
             sso?: boolean;
@@ -1629,9 +1617,6 @@ export function createIntegrationStoreDirect(
               nativeImportResource?: boolean;
               projects?: boolean;
               sandbox?: boolean;
-              /**
-               * Typed representation of the `CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotation` API schema.
-               */
               secretRotation?: CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotation;
               secretsSync?: boolean;
               sso?: boolean;
@@ -2616,9 +2601,6 @@ export function createIntegrationStoreDirect(
                 nativeImportResource?: boolean;
                 provisioning?: boolean;
                 requiresBrowserInstall?: boolean;
-                /**
-                 * Typed representation of the `CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotation` API schema.
-                 */
                 secretRotation?: CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotation;
                 sso?: boolean;
                 templateCloneOnly?: boolean;
@@ -2743,12 +2725,12 @@ export function createIntegrationStoreDirect(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               nullWhenMissing(value, ["store"]);
               checkField(value, path, "store", (value, path) => {
                 requireFields(value, path, [
@@ -3377,9 +3359,6 @@ export function createIntegrationStoreDirect(
                 mcp?: boolean;
                 mcpReadonly?: boolean;
                 projects?: boolean;
-                /**
-                 * Typed representation of the `CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation` API schema.
-                 */
                 secretRotation?: CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation;
                 secretsSync?: boolean;
                 sso?: boolean;
@@ -3430,9 +3409,6 @@ export function createIntegrationStoreDirect(
                   nativeImportResource?: boolean;
                   projects?: boolean;
                   sandbox?: boolean;
-                  /**
-                   * Typed representation of the `CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotation` API schema.
-                   */
                   secretRotation?: CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotation;
                   secretsSync?: boolean;
                   sso?: boolean;
@@ -4417,9 +4393,6 @@ export function createIntegrationStoreDirect(
                     nativeImportResource?: boolean;
                     provisioning?: boolean;
                     requiresBrowserInstall?: boolean;
-                    /**
-                     * Typed representation of the `CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotation` API schema.
-                     */
                     secretRotation?: CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotation;
                     sso?: boolean;
                     templateCloneOnly?: boolean;

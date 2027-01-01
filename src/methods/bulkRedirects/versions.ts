@@ -110,9 +110,9 @@ export function getVersions(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["versions"]);
           checkItems(value, path, "versions", (value, path) => {
             requireFields(value, path, ["createdBy", "id", "key", "lastModified"]);
@@ -184,7 +184,7 @@ export function updateVersion(
 }> {
   return sdkPromise(
     async () => {
-      if (name != null) {
+      if (name !== undefined) {
         validateLength("name", name, { max: 256 });
       }
 
@@ -243,9 +243,9 @@ export function updateVersion(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["version"]);
           checkField(value, path, "version", (value, path) => {
             requireFields(value, path, ["createdBy", "id", "key", "lastModified"]);

@@ -69,9 +69,9 @@ export function getDomainAvailability(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["available"]);
         }),
       ),
@@ -151,9 +151,9 @@ export function getBulkAvailability(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["results"]);
           checkItems(value, path, "results", (value, path) => {
             requireFields(value, path, ["domain", "available"]);

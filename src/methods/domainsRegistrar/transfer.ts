@@ -110,8 +110,8 @@ export interface TransferInDomainParams {
  * @param autoRenew - Whether the domain should be auto-renewed before it
  *   expires. This can be configured later through the Vercel Dashboard or the
  *   [Update auto-renew for a
- *   domain](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar
- *   /update-auto-renew-for-a-domain) endpoint.
+ *   domain](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/update-auto-renew-for-a-domain)
+ *   endpoint.
  * @param years - The number of years to renew the domain for once it is
  *   transferred in. This must be a valid number of transfer years for the TLD.
  */
@@ -180,12 +180,12 @@ export function transferInDomain(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["orderId", "_links"]);
               checkField(value, path, "_links", (value, path) => {
                 checkOtherFields(value, path, (value, path) => {
@@ -286,9 +286,9 @@ export function getDomainTransferIn(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["status"]);
         }),
       ),

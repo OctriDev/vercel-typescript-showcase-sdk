@@ -105,9 +105,9 @@ export function createMicrofrontendsGroupWithApplications(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["newMicrofrontendsGroup"]);
           checkField(value, path, "newMicrofrontendsGroup", (value, path) => {
             requireFields(value, path, [

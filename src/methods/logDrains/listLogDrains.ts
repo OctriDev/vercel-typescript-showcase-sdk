@@ -459,7 +459,7 @@ export function listLogDrains(
 > {
   return sdkPromise(
     async () => {
-      if (projectId != null) {
+      if (projectId !== undefined) {
         validatePattern("projectId", projectId, "^[a-zA-z0-9_]+$");
       }
 
@@ -905,12 +905,12 @@ export function listLogDrains(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               checkEach(value, path, (value, path) => {
                 requireFields(value, path, ["createdFrom"]);
                 checkItems(value, path, "projectsMetadata", (value, path) => {

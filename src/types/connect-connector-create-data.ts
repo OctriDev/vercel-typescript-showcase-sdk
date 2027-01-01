@@ -511,9 +511,6 @@ export type ConnectConnectorCreateData =
       extras?: { [key: string]: unknown };
     }
   | {
-      /**
-       * Optional array value serialized in the `phoneNumbers` wire field.
-       */
       phoneNumbers?: string[];
     }
   | {

@@ -34,9 +34,6 @@ export interface CreateConnectorAuthorizationRequestParams {
  * continue the connector authorization flow.
  *
  * Create an authorization request for a connector and return the URL and verifier details needed to complete the flow.
- *
- * @param subject - Typed representation of the
- *   `CreateConnectorAuthorizationRequestRequestSubject` API schema.
  */
 export function createConnectorAuthorizationRequest(
   config: ClientConfig,
@@ -163,9 +160,9 @@ export function createConnectorAuthorizationRequest(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["connector", "expiresAt", "request", "url", "verifier"]);
           checkField(value, path, "connector", (value, path) => {
             requireFields(value, path, ["displayName", "id", "name", "type", "uid"]);

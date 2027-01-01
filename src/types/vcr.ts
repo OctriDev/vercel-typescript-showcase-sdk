@@ -35,9 +35,6 @@ export interface VcrImageDetail {
    * Whether the manifest is a multi-platform image index, a single-platform image manifest or an attestation.
    */
   kind: "attestation" | "index" | "manifest" | (string & {});
-  /**
-   * Required array value serialized in the `layers` wire field.
-   */
   layers: VcrImageLayer[];
   /**
    * SHA-256 digest of the image manifest.
@@ -94,13 +91,7 @@ export const checkVcrImageDetail: ResponseCheck = (value, path) => {
 
 export type VcrImageLayer =
   | {
-      /**
-       * Required `string` value serialized in the `createdBy` wire field.
-       */
       createdBy: string | null;
-      /**
-       * Required `string` value serialized in the `digest` wire field.
-       */
       digest: string | null;
       /**
        * Docker/OCI build instruction associated with an image layer.
@@ -125,36 +116,15 @@ export type VcrImageLayer =
         | "VOLUME"
         | "WORKDIR"
         | (string & {});
-      /**
-       * Required `number` value serialized in the `sizeBytes` wire field.
-       */
       sizeBytes: number | null;
-      /**
-       * Required `string` value serialized in the `baseImage` wire field.
-       */
       baseImage: string | null;
-      /**
-       * Required array value serialized in the `collapsedDigests` wire field.
-       */
       collapsedDigests: string[];
-      /**
-       * Required `number` value serialized in the `collapsedLayerCount` wire field.
-       */
       collapsedLayerCount: number;
-      /**
-       * Required enumerated value serialized in the `type` wire field.
-       */
       type: "FROM" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `createdBy` wire field.
-       */
       createdBy: string | null;
-      /**
-       * Required `string` value serialized in the `digest` wire field.
-       */
       digest: string | null;
       /**
        * Docker/OCI build instruction associated with an image layer.
@@ -179,28 +149,13 @@ export type VcrImageLayer =
         | "VOLUME"
         | "WORKDIR"
         | (string & {});
-      /**
-       * Required `number` value serialized in the `sizeBytes` wire field.
-       */
       sizeBytes: number | null;
-      /**
-       * Required `string` value serialized in the `command` wire field.
-       */
       command: string | null;
-      /**
-       * Required enumerated value serialized in the `type` wire field.
-       */
       type: "RUN" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `createdBy` wire field.
-       */
       createdBy: string | null;
-      /**
-       * Required `string` value serialized in the `digest` wire field.
-       */
       digest: string | null;
       /**
        * Docker/OCI build instruction associated with an image layer.
@@ -225,28 +180,13 @@ export type VcrImageLayer =
         | "VOLUME"
         | "WORKDIR"
         | (string & {});
-      /**
-       * Required `number` value serialized in the `sizeBytes` wire field.
-       */
       sizeBytes: number | null;
-      /**
-       * Required `string` value serialized in the `env` wire field.
-       */
       env: string | null;
-      /**
-       * Required enumerated value serialized in the `type` wire field.
-       */
       type: "ENV" | (string & {});
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `createdBy` wire field.
-       */
       createdBy: string | null;
-      /**
-       * Required `string` value serialized in the `digest` wire field.
-       */
       digest: string | null;
       /**
        * Docker/OCI build instruction associated with an image layer.
@@ -271,13 +211,7 @@ export type VcrImageLayer =
         | "VOLUME"
         | "WORKDIR"
         | (string & {});
-      /**
-       * Required `number` value serialized in the `sizeBytes` wire field.
-       */
       sizeBytes: number | null;
-      /**
-       * Required enumerated value serialized in the `type` wire field.
-       */
       type:
         | "ADD"
         | "ARG"
@@ -295,9 +229,6 @@ export type VcrImageLayer =
         | "VOLUME"
         | "WORKDIR"
         | (string & {});
-      /**
-       * Required `string` value serialized in the `value` wire field.
-       */
       value: string | null;
       [key: string]: any;
     };
@@ -335,9 +266,6 @@ export const checkVcrImageLayer: ResponseCheck = (value, path) => {
  * A paginated list of images for a repository.
  */
 export interface VcrImageList {
-  /**
-   * Required array value serialized in the `images` wire field.
-   */
   images: VcrImageListItem[];
   /**
    * Cursor to fetch the next page of results, when more are available.
@@ -483,9 +411,6 @@ export interface VcrRepositoryList {
    * Cursor to fetch the next page of results, when more are available.
    */
   nextCursor?: string;
-  /**
-   * Required array value serialized in the `repositories` wire field.
-   */
   repositories: VcrRepository[];
   [key: string]: any;
 }
@@ -540,9 +465,6 @@ export interface VcrRepositoryPermissionList {
    * Cursor to fetch the next page of results, when more are available.
    */
   nextCursor?: string;
-  /**
-   * Required array value serialized in the `permissions` wire field.
-   */
   permissions: VcrRepositoryPermission[];
   [key: string]: any;
 }

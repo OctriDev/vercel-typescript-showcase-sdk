@@ -73,7 +73,7 @@ export function restoreRedirects(
     async () => {
       validateItems("redirects", redirects, { min: 1, max: 100 });
 
-      if (name != null) {
+      if (name !== undefined) {
         validateLength("name", name, { max: 256 });
       }
 
@@ -133,9 +133,9 @@ export function restoreRedirects(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["failedToRestore", "restored", "version"]);
           checkField(value, path, "version", (value, path) => {
             requireFields(value, path, ["createdBy", "id", "key", "lastModified"]);

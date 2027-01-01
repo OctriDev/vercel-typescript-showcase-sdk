@@ -641,7 +641,7 @@ export function getDeployments(
 }> {
   return sdkPromise(
     async () => {
-      if (projectIds != null) {
+      if (projectIds !== undefined) {
         validateItems("projectIds", projectIds, { min: 1, max: 20 });
       }
 
@@ -1227,12 +1227,12 @@ export function getDeployments(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["deployments", "pagination"]);
               checkItems(value, path, "deployments", (value, path) => {
                 requireFields(value, path, [

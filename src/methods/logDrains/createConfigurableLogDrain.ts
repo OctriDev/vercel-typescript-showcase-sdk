@@ -74,15 +74,15 @@ export function createConfigurableLogDrain(
 
       validateItems("sources", sources, { min: 1 });
 
-      if (projectIds != null) {
+      if (projectIds !== undefined) {
         validateItems("projectIds", projectIds, { min: 1, max: 50 });
       }
 
-      if (environments != null) {
+      if (environments !== undefined) {
         validateItems("environments", environments, { min: 1 });
       }
 
-      if (samplingRate != null) {
+      if (samplingRate !== undefined) {
         validateRange("samplingRate", samplingRate, { min: 0.01, max: 1, multipleOf: 0.01 });
       }
 
@@ -110,7 +110,7 @@ export function createConfigurableLogDrain(
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -204,7 +204,6 @@ export function getIntegrationLogDrains(
      */
     ownerId: string;
     /**
-     *
      * @example "AbCgVkqoxXeXCDWehVir51LHGrrcWL4mkYm14W6UBPWQeb"
      */
     projectId?: string | null;
@@ -220,9 +219,6 @@ export function getIntegrationLogDrains(
      * @example 0.5
      */
     samplingRate?: number;
-    /**
-     * Typed representation of the `GetIntegrationLogDrainsResponseItemSource` API schema.
-     */
     source: GetIntegrationLogDrainsResponseItemSource;
     /**
      * The sources from which logs are currently being delivered to this log drain.
@@ -319,7 +315,6 @@ export function getIntegrationLogDrains(
            */
           ownerId: string;
           /**
-           *
            * @example "AbCgVkqoxXeXCDWehVir51LHGrrcWL4mkYm14W6UBPWQeb"
            */
           projectId?: string | null;
@@ -335,9 +330,6 @@ export function getIntegrationLogDrains(
            * @example 0.5
            */
           samplingRate?: number;
-          /**
-           * Typed representation of the `GetIntegrationLogDrainsResponseItemSource` API schema.
-           */
           source: GetIntegrationLogDrainsResponseItemSource;
           /**
            * The sources from which logs are currently being delivered to this log drain.
@@ -374,9 +366,9 @@ export function getIntegrationLogDrains(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           checkEach(value, path, (value, path) => {
             requireFields(value, path, ["createdAt", "id", "name", "ownerId", "source", "url"]);
             checkField(value, path, "source", checkGetIntegrationLogDrainsResponseItemSource);
@@ -503,7 +495,6 @@ export function createLogDrain(
    */
   ownerId: string;
   /**
-   *
    * @example "AbCgVkqoxXeXCDWehVir51LHGrrcWL4mkYm14W6UBPWQeb"
    */
   projectId?: string | null;
@@ -519,9 +510,6 @@ export function createLogDrain(
    * @example 0.5
    */
   samplingRate?: number;
-  /**
-   * Typed representation of the `CreateLogDrainResponseSource` API schema.
-   */
   source: CreateLogDrainResponseSource;
   /**
    * The sources from which logs are currently being delivered to this log drain.
@@ -554,20 +542,20 @@ export function createLogDrain(
       validatePattern("url", url, "^https?://");
       validateUri("url", url);
 
-      if (projectIds != null) {
+      if (projectIds !== undefined) {
         validateItems("projectIds", projectIds, { min: 1, max: 50 });
       }
 
-      if (secret != null) {
+      if (secret !== undefined) {
         validateLength("secret", secret, { max: 100 });
         validatePattern("secret", secret, "^[A-z0-9_ -]+$");
       }
 
-      if (sources != null) {
+      if (sources !== undefined) {
         validateItems("sources", sources, { min: 1 });
       }
 
-      if (environments != null) {
+      if (environments !== undefined) {
         validateItems("environments", environments, { min: 1 });
       }
 
@@ -639,7 +627,6 @@ export function createLogDrain(
          */
         ownerId: string;
         /**
-         *
          * @example "AbCgVkqoxXeXCDWehVir51LHGrrcWL4mkYm14W6UBPWQeb"
          */
         projectId?: string | null;
@@ -655,9 +642,6 @@ export function createLogDrain(
          * @example 0.5
          */
         samplingRate?: number;
-        /**
-         * Typed representation of the `CreateLogDrainResponseSource` API schema.
-         */
         source: CreateLogDrainResponseSource;
         /**
          * The sources from which logs are currently being delivered to this log drain.
@@ -705,9 +689,9 @@ export function createLogDrain(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["createdAt", "id", "name", "ownerId", "source", "url"]);
           checkField(value, path, "source", checkCreateLogDrainResponseSource);
         }),

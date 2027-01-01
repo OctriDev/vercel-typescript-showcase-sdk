@@ -15,10 +15,17 @@ import {
   refusesStrictEnum,
   routeFor,
   startMockServer,
-} from "../../helpers/mock-sdk.mjs";
-import { configureClient } from "../../../dist/client.js";
-import { SdkHttpError, SdkNetworkError, SdkResponseDecodeError } from "../../../dist/errors.js";
-import { testDrain } from "../../../dist/methods/drains/test.js";
+} from "../helpers/mock-sdk.mjs";
+import { configureClient } from "../../dist/client.js";
+import { SdkHttpError, SdkNetworkError, SdkResponseDecodeError } from "../../dist/errors.js";
+import {
+  createDrain,
+  getDrains,
+  deleteDrain,
+  getDrain,
+  updateDrain,
+  testDrain,
+} from "../../dist/methods/drains.js";
 
 // Assigned once the mock server has a port. Declared at module scope because
 // the call map below is built here too, and a config-first SDK's call
@@ -30,6 +37,71 @@ let config;
 // the generated part: it encodes each method's real signature (argument order
 // for positional style, the params object otherwise).
 const CALL = {
+  createDrain: {
+    route: "createDrain",
+    endpoint: "POST /v1/drains",
+    mediaType: "application/json",
+    invoke: (bag) =>
+      createDrain(config, {
+        name: bag.__body?.["name"],
+        projects: bag.__body?.["projects"],
+        schemas: bag.__body?.["schemas"],
+        projectIds: bag.__body?.["projectIds"],
+        filter: bag.__body?.["filter"],
+        delivery: bag.__body?.["delivery"],
+        sampling: bag.__body?.["sampling"],
+        transforms: bag.__body?.["transforms"],
+        source: bag.__body?.["source"],
+        teamId: bag["teamId"],
+        slug: bag["slug"],
+      }),
+  },
+  getDrains: {
+    route: "getDrains",
+    endpoint: "GET /v1/drains",
+    mediaType: null,
+    invoke: (bag) =>
+      getDrains(config, {
+        projectId: bag["projectId"],
+        includeMetadata: bag["includeMetadata"],
+        teamId: bag["teamId"],
+        slug: bag["slug"],
+      }),
+  },
+  deleteDrain: {
+    route: "deleteDrain",
+    endpoint: "DELETE /v1/drains/{id}",
+    mediaType: null,
+    invoke: (bag) =>
+      deleteDrain(config, { id: bag["id"], teamId: bag["teamId"], slug: bag["slug"] }),
+  },
+  getDrain: {
+    route: "getDrain",
+    endpoint: "GET /v1/drains/{id}",
+    mediaType: null,
+    invoke: (bag) => getDrain(config, { id: bag["id"], teamId: bag["teamId"], slug: bag["slug"] }),
+  },
+  updateDrain: {
+    route: "updateDrain",
+    endpoint: "PATCH /v1/drains/{id}",
+    mediaType: "application/json",
+    invoke: (bag) =>
+      updateDrain(config, {
+        name: bag.__body?.["name"],
+        projects: bag.__body?.["projects"],
+        projectIds: bag.__body?.["projectIds"],
+        filter: bag.__body?.["filter"],
+        schemas: bag.__body?.["schemas"],
+        delivery: bag.__body?.["delivery"],
+        sampling: bag.__body?.["sampling"],
+        transforms: bag.__body?.["transforms"],
+        status: bag.__body?.["status"],
+        source: bag.__body?.["source"],
+        id: bag["id"],
+        teamId: bag["teamId"],
+        slug: bag["slug"],
+      }),
+  },
   testDrain: {
     route: "testDrain",
     endpoint: "POST /v1/drains/test",
@@ -44,7 +116,7 @@ const CALL = {
   },
 };
 
-test("drains/test methods reach the mock server and decode its responses", async (t) => {
+test("drains methods reach the mock server and decode its responses", async (t) => {
   const mock = await startMockServer();
   config = configureClient({ baseUrl: mock.baseUrl });
   void config;

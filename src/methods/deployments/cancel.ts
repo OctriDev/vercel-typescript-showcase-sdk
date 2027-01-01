@@ -95,9 +95,6 @@ export function cancelDeployment(
     [key: string]: any;
   } | null;
   alwaysRefuseToBuild?: boolean;
-  /**
-   * Typed representation of the `CancelDeploymentResponseAtproto` API schema.
-   */
   atproto?: CancelDeploymentResponseAtproto;
   /**
    * Attribution metadata for the deployment, linking commit author to git and Vercel users. Only populated when the `enable-deployment-attribution` flag is enabled.
@@ -290,9 +287,6 @@ export function cancelDeployment(
     schedule: string;
     [key: string]: any;
   }[];
-  /**
-   * Typed representation of the `CancelDeploymentResponseCustomEnvironment` API schema.
-   */
   customEnvironment?: CancelDeploymentResponseCustomEnvironment;
   /**
    * Computed field that is only available for deployments with a microfrontend configuration.
@@ -455,13 +449,7 @@ export function cancelDeployment(
       [key: string]: any;
     };
   } | null;
-  /**
-   * Typed representation of the `CancelDeploymentResponseGitRepo` API schema.
-   */
   gitRepo?: CancelDeploymentResponseGitRepo | null;
-  /**
-   * Typed representation of the `CancelDeploymentResponseGitSource` API schema.
-   */
   gitSource?: CancelDeploymentResponseGitSource;
   /**
    * A string holding the unique ID of the deployment
@@ -561,9 +549,6 @@ export function cancelDeployment(
     [key: string]: any;
   };
   meta: { [key: string]: string };
-  /**
-   * Typed representation of the `CancelDeploymentResponseMicrofrontends` API schema.
-   */
   microfrontends?: CancelDeploymentResponseMicrofrontends;
   monorepoManager?: string | null;
   /**
@@ -1025,9 +1010,6 @@ export function cancelDeployment(
           [key: string]: any;
         } | null;
         alwaysRefuseToBuild?: boolean;
-        /**
-         * Typed representation of the `CancelDeploymentResponseAtproto` API schema.
-         */
         atproto?: CancelDeploymentResponseAtproto;
         /**
          * Attribution metadata for the deployment, linking commit author to git and Vercel users. Only populated when the `enable-deployment-attribution` flag is enabled.
@@ -1220,9 +1202,6 @@ export function cancelDeployment(
           schedule: string;
           [key: string]: any;
         }[];
-        /**
-         * Typed representation of the `CancelDeploymentResponseCustomEnvironment` API schema.
-         */
         customEnvironment?: CancelDeploymentResponseCustomEnvironment;
         /**
          * Computed field that is only available for deployments with a microfrontend configuration.
@@ -1385,13 +1364,7 @@ export function cancelDeployment(
             [key: string]: any;
           };
         } | null;
-        /**
-         * Typed representation of the `CancelDeploymentResponseGitRepo` API schema.
-         */
         gitRepo?: CancelDeploymentResponseGitRepo | null;
-        /**
-         * Typed representation of the `CancelDeploymentResponseGitSource` API schema.
-         */
         gitSource?: CancelDeploymentResponseGitSource;
         /**
          * A string holding the unique ID of the deployment
@@ -1491,9 +1464,6 @@ export function cancelDeployment(
           [key: string]: any;
         };
         meta: { [key: string]: string };
-        /**
-         * Typed representation of the `CancelDeploymentResponseMicrofrontends` API schema.
-         */
         microfrontends?: CancelDeploymentResponseMicrofrontends;
         monorepoManager?: string | null;
         /**
@@ -1933,12 +1903,12 @@ export function cancelDeployment(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, [
                 "aliasAssigned",
                 "bootedAt",
@@ -2152,9 +2122,6 @@ export function cancelDeployment(
               [key: string]: any;
             } | null;
             alwaysRefuseToBuild?: boolean;
-            /**
-             * Typed representation of the `CancelDeploymentResponseAtproto` API schema.
-             */
             atproto?: CancelDeploymentResponseAtproto;
             /**
              * Attribution metadata for the deployment, linking commit author to git and Vercel users. Only populated when the `enable-deployment-attribution` flag is enabled.
@@ -2354,9 +2321,6 @@ export function cancelDeployment(
               schedule: string;
               [key: string]: any;
             }[];
-            /**
-             * Typed representation of the `CancelDeploymentResponseCustomEnvironment` API schema.
-             */
             customEnvironment?: CancelDeploymentResponseCustomEnvironment;
             /**
              * Computed field that is only available for deployments with a microfrontend configuration.
@@ -2519,13 +2483,7 @@ export function cancelDeployment(
                 [key: string]: any;
               };
             } | null;
-            /**
-             * Typed representation of the `CancelDeploymentResponseGitRepo` API schema.
-             */
             gitRepo?: CancelDeploymentResponseGitRepo | null;
-            /**
-             * Typed representation of the `CancelDeploymentResponseGitSource` API schema.
-             */
             gitSource?: CancelDeploymentResponseGitSource;
             /**
              * A string holding the unique ID of the deployment
@@ -2625,9 +2583,6 @@ export function cancelDeployment(
               [key: string]: any;
             };
             meta: { [key: string]: string };
-            /**
-             * Typed representation of the `CancelDeploymentResponseMicrofrontends` API schema.
-             */
             microfrontends?: CancelDeploymentResponseMicrofrontends;
             monorepoManager?: string | null;
             /**

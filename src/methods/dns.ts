@@ -194,9 +194,9 @@ export function getRecords(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           if (typeof value === "object") {
             checkFirstFit(value, path, [
               (value, path) => {
@@ -275,7 +275,8 @@ export function createRecord(
         },
         config,
       }),
-    (_resp) => sdkDecode(_resp, () => checkResponse(_resp.data, checkCreateRecordResponse)),
+    (response) =>
+      sdkDecode(response, () => checkResponse(response.data, checkCreateRecordResponse)),
   );
 }
 
@@ -302,7 +303,6 @@ export interface UpdateRecordParams {
   mxPriority?: number | null;
   srv?: {
     /**
-     *
      * @example "example2.com."
      */
     target: string | null;
@@ -313,7 +313,6 @@ export interface UpdateRecordParams {
   https?: {
     priority: number | null;
     /**
-     *
      * @example "example2.com."
      */
     target: string | null;
@@ -381,15 +380,15 @@ export function updateRecord(
 }> {
   return sdkPromise(
     async () => {
-      if (type_ != null) {
+      if (type_ !== undefined && type_ !== null) {
         validateLength("type", type_, { max: 255 });
       }
 
-      if (ttl != null) {
+      if (ttl !== undefined && ttl !== null) {
         validateRange("ttl", ttl, { min: 60, max: 2147483647 });
       }
 
-      if (comment != null) {
+      if (comment !== undefined) {
         validateLength("comment", comment, { max: 500 });
       }
 
@@ -439,9 +438,9 @@ export function updateRecord(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, [
             "creator",
             "domain",
@@ -490,7 +489,7 @@ export function removeRecord(
         },
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 

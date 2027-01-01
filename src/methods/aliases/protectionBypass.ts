@@ -78,6 +78,6 @@ export function patchUrlProtectionBypass(
         body,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }

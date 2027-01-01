@@ -116,9 +116,9 @@ export function getRouteVersions(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["versions"]);
           checkItems(value, path, "versions", (value, path) => {
             requireFields(value, path, ["createdBy", "id", "lastModified", "s3Key"]);
@@ -253,9 +253,9 @@ export function updateRouteVersions(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["version"]);
           checkField(value, path, "version", (value, path) => {
             requireFields(value, path, ["createdBy", "id", "lastModified", "s3Key"]);

@@ -51,9 +51,6 @@ export function getOrder(
   orderId: OrderId;
   domains: GetOrderResponseDomainsItem[];
   status: "draft" | "purchasing" | "completed" | "failed" | (string & {});
-  /**
-   * Typed representation of the `GetOrderResponseError` API schema.
-   */
   error?: GetOrderResponseError;
 }> {
   return sdkPromise(
@@ -65,9 +62,6 @@ export function getOrder(
         orderId: OrderId;
         domains: GetOrderResponseDomainsItem[];
         status: "draft" | "purchasing" | "completed" | "failed" | (string & {});
-        /**
-         * Typed representation of the `GetOrderResponseError` API schema.
-         */
         error?: GetOrderResponseError;
       }>({
         method: "GET",
@@ -88,9 +82,9 @@ export function getOrder(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["orderId", "domains", "status"]);
           checkItems(value, path, "domains", checkGetOrderResponseDomainsItem);
           checkField(value, path, "error", checkGetOrderResponseError);

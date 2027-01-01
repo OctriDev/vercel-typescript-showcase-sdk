@@ -42,7 +42,8 @@ export function getConfiguration(
         },
         config,
       }),
-    (_resp) => sdkDecode(_resp, () => checkResponse(_resp.data, checkGetConfigurationResponse)),
+    (response) =>
+      sdkDecode(response, () => checkResponse(response.data, checkGetConfigurationResponse)),
   );
 }
 

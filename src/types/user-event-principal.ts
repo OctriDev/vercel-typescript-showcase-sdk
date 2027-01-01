@@ -5,29 +5,11 @@ import { type ResponseCheck, checkEnum, checkFirstFit, requireFields } from "../
 
 export type UserEventPrincipal =
   | {
-      /**
-       * Required `string` value serialized in the `avatar` wire field.
-       */
       avatar: string;
-      /**
-       * Required `string` value serialized in the `email` wire field.
-       */
       email: string;
-      /**
-       * Optional `string` value serialized in the `slug` wire field.
-       */
       slug?: string;
-      /**
-       * Optional enumerated value serialized in the `type` wire field.
-       */
       type?: "user";
-      /**
-       * Required `string` value serialized in the `uid` wire field.
-       */
       uid: string;
-      /**
-       * Required `string` value serialized in the `username` wire field.
-       */
       username: string;
       [key: string]: any;
     }
@@ -40,39 +22,18 @@ export type UserEventPrincipal =
        * The backing Vercel App ID. When absent, defaults to `clientId`.
        */
       id?: string;
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
-      /**
-       * Required enumerated value serialized in the `type` wire field.
-       */
       type: "app";
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `email` wire field.
-       */
       email?: string;
-      /**
-       * Required `string` value serialized in the `id` wire field.
-       */
       id: string;
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
-      /**
-       * Required enumerated value serialized in the `type` wire field.
-       */
       type: "external";
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `type` wire field.
-       */
       type: "system";
       [key: string]: any;
     };
@@ -103,29 +64,11 @@ export const checkUserEventPrincipal: ResponseCheck = (value, path) => {
 
 export type UserEventViaItem =
   | {
-      /**
-       * Required `string` value serialized in the `avatar` wire field.
-       */
       avatar: string;
-      /**
-       * Required `string` value serialized in the `email` wire field.
-       */
       email: string;
-      /**
-       * Optional `string` value serialized in the `slug` wire field.
-       */
       slug?: string;
-      /**
-       * Optional enumerated value serialized in the `type` wire field.
-       */
       type?: "user";
-      /**
-       * Required `string` value serialized in the `uid` wire field.
-       */
       uid: string;
-      /**
-       * Required `string` value serialized in the `username` wire field.
-       */
       username: string;
       [key: string]: any;
     }
@@ -138,39 +81,18 @@ export type UserEventViaItem =
        * The backing Vercel App ID. When absent, defaults to `clientId`.
        */
       id?: string;
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
-      /**
-       * Required enumerated value serialized in the `type` wire field.
-       */
       type: "app";
       [key: string]: any;
     }
   | {
-      /**
-       * Optional `string` value serialized in the `email` wire field.
-       */
       email?: string;
-      /**
-       * Required `string` value serialized in the `id` wire field.
-       */
       id: string;
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
-      /**
-       * Required enumerated value serialized in the `type` wire field.
-       */
       type: "external";
       [key: string]: any;
     }
   | {
-      /**
-       * Required enumerated value serialized in the `type` wire field.
-       */
       type: "system";
       [key: string]: any;
     };

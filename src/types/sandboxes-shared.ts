@@ -217,25 +217,10 @@ export interface NamedSandbox {
    * Network policy configuration.
    */
   networkPolicy?: {
-    /**
-     * Optional array value serialized in the `allowedCIDRs` wire field.
-     */
     allowedCidrs?: string[];
-    /**
-     * Optional array value serialized in the `allowedDomains` wire field.
-     */
     allowedDomains?: string[];
-    /**
-     * Optional array value serialized in the `deniedCIDRs` wire field.
-     */
     deniedCidrs?: string[];
-    /**
-     * Required enumerated value serialized in the `mode` wire field.
-     */
     mode: "allow-all" | "custom" | "default-allow" | "default-deny" | "deny-all" | (string & {});
-    /**
-     * Optional `string` value serialized in the `s3Key` wire field.
-     */
     s3Key?: string;
     [key: string]: any;
   };
@@ -507,13 +492,7 @@ export interface Session {
    * @example {"in":12543852,"out":15368}
    */
   networkTransfer?: {
-    /**
-     * Required `number` value serialized in the `egress` wire field.
-     */
     egress: number;
-    /**
-     * Required `number` value serialized in the `ingress` wire field.
-     */
     ingress: number;
     [key: string]: any;
   };

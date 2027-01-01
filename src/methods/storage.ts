@@ -292,9 +292,9 @@ export function getStorageStoresById(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["store"]);
           checkField(value, path, "store", (value, path) => {
             requireFields(value, path, ["projectsMetadata", "usageQuotaExceeded"]);
@@ -529,7 +529,7 @@ export function createStorageStoresBlob(
     async () => {
       validateLength("name", name, { max: 70 });
 
-      if (projectId != null) {
+      if (projectId !== undefined) {
         validateLength("projectId", projectId, { max: 50 });
       }
 
@@ -712,9 +712,9 @@ export function createStorageStoresBlob(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           nullWhenMissing(value, ["store"]);
           checkField(value, path, "store", (value, path) => {
             requireFields(value, path, [
@@ -781,9 +781,9 @@ export function deleteStorageStoresBlobById(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["id"]);
         }),
       ),

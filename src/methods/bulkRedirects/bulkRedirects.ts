@@ -89,7 +89,7 @@ export function stageRedirects(
 }> {
   return sdkPromise(
     async () => {
-      if (name != null) {
+      if (name !== undefined) {
         validateLength("name", name, { max: 256 });
       }
 
@@ -150,9 +150,9 @@ export function stageRedirects(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["version"]);
           nullWhenMissing(value, ["alias"]);
           checkField(value, path, "version", (value, path) => {
@@ -310,11 +310,11 @@ export function getRedirects(
 > {
   return sdkPromise(
     async () => {
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 10, max: 250 });
       }
 
@@ -447,11 +447,11 @@ export function getRedirects(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
-          fromWire(_resp.data, "getRedirects response") as
+          fromWire(response.data, "getRedirects response") as
             | { [key: string]: unknown }
             | {
                 pagination: {
@@ -594,7 +594,7 @@ export function deleteRedirects(
     async () => {
       validateItems("redirects", redirects, { min: 1 });
 
-      if (name != null) {
+      if (name !== undefined) {
         validateLength("name", name, { max: 256 });
       }
 
@@ -617,6 +617,7 @@ export function deleteRedirects(
         config,
       });
     },
-    (_resp) => sdkDecode(_resp, () => checkResponse(_resp.data, checkDeleteRedirectsResponse)),
+    (response) =>
+      sdkDecode(response, () => checkResponse(response.data, checkDeleteRedirectsResponse)),
   );
 }

@@ -54,9 +54,9 @@ export function getObservabilityConfigurationProjects(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["disabledProjects"]);
           checkItems(value, path, "disabledProjects", (value, path) => {
             requireFields(value, path, ["disabledAt", "id"]);
@@ -114,9 +114,9 @@ export function updateObservabilityConfigurationProject(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["id"]);
         }),
       ),
@@ -218,7 +218,7 @@ export function createObservabilityQuery(
         },
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -253,9 +253,9 @@ export function getObservabilitySchema(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["metrics"]);
           checkItems(value, path, "metrics", (value, path) => {
             requireFields(value, path, ["description", "id"]);
@@ -317,9 +317,9 @@ export function getObservabilitySchemaByMetricId(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           checkEach(value, path, (value, path) => {
             requireFields(value, path, [
               "aggregations",

@@ -737,9 +737,9 @@ export function approveRollingReleaseStage(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           nullWhenMissing(value, ["rollingRelease"]);
           checkField(value, path, "rollingRelease", (value, path) => {
             requireFields(value, path, [

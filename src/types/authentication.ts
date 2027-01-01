@@ -102,17 +102,8 @@ export const checkAuthToken: ResponseCheck = (value, path) => {
 
 export type AuthTokenScopesItem =
   | {
-      /**
-       * Required `number` value serialized in the `createdAt` wire field.
-       */
       createdAt: number;
-      /**
-       * Optional `number` value serialized in the `expiresAt` wire field.
-       */
       expiresAt?: number;
-      /**
-       * Optional enumerated value serialized in the `origin` wire field.
-       */
       origin?:
         | "app"
         | "apple"
@@ -132,42 +123,21 @@ export type AuthTokenScopesItem =
         | "sms"
         | "token-exchange-oidc"
         | (string & {});
-      /**
-       * Optional object value serialized in the `sudo` wire field.
-       */
       sudo?: {
-        /**
-         * Required `number` value serialized in the `expiresAt` wire field.
-         */
         expiresAt: number;
         /**
          * Possible step-up auth origins
          */
         origin: "email-otp" | "otp" | "recovery-code" | "totp" | "webauthn" | (string & {});
-        /**
-         * Optional `number` value serialized in the `verifiedAt` wire field.
-         */
         verifiedAt?: number;
         [key: string]: any;
       };
-      /**
-       * Required enumerated value serialized in the `type` wire field.
-       */
       type: "user";
       [key: string]: any;
     }
   | {
-      /**
-       * Required `number` value serialized in the `createdAt` wire field.
-       */
       createdAt: number;
-      /**
-       * Optional `number` value serialized in the `expiresAt` wire field.
-       */
       expiresAt?: number;
-      /**
-       * Optional enumerated value serialized in the `origin` wire field.
-       */
       origin?:
         | "app"
         | "apple"
@@ -187,13 +157,7 @@ export type AuthTokenScopesItem =
         | "sms"
         | "token-exchange-oidc"
         | (string & {});
-      /**
-       * Required `string` value serialized in the `teamId` wire field.
-       */
       teamId: string;
-      /**
-       * Required enumerated value serialized in the `type` wire field.
-       */
       type: "team";
       [key: string]: any;
     };

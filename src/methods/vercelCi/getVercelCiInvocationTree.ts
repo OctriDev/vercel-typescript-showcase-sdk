@@ -75,9 +75,6 @@ export function getVercelCiInvocationTree(
     invocationId: string;
     attempt: number;
     teamId: string;
-    /**
-     * Typed representation of the `GetVercelCiInvocationTreeResponseInvocationSource` API schema.
-     */
     source: GetVercelCiInvocationTreeResponseInvocationSource;
     createdAt: number;
     repositoryKey: string;
@@ -173,9 +170,6 @@ export function getVercelCiInvocationTree(
       };
       completed?: {
         completedAt: number;
-        /**
-         * Typed representation of the `GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusion` API schema.
-         */
         conclusion: GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusion;
         [key: string]: any;
       };
@@ -190,9 +184,6 @@ export function getVercelCiInvocationTree(
         taskDefinitionId: string;
         name: string;
         packageDirectory?: string;
-        /**
-         * Typed representation of the `GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperation` API schema.
-         */
         operation: GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperation;
         dependencyTaskDefinitionIds: string[];
         createdAt: number;
@@ -212,9 +203,6 @@ export function getVercelCiInvocationTree(
         };
         completed?: {
           completedAt: number;
-          /**
-           * Typed representation of the `GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusion` API schema.
-           */
           conclusion: GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusion;
           [key: string]: any;
         };
@@ -235,7 +223,7 @@ export function getVercelCiInvocationTree(
 }> {
   return sdkPromise(
     async () => {
-      if (attempt != null) {
+      if (attempt !== undefined) {
         validatePattern("attempt", attempt, "^[1-9][0-9]*$");
       }
 
@@ -244,9 +232,6 @@ export function getVercelCiInvocationTree(
           invocationId: string;
           attempt: number;
           teamId: string;
-          /**
-           * Typed representation of the `GetVercelCiInvocationTreeResponseInvocationSource` API schema.
-           */
           source: GetVercelCiInvocationTreeResponseInvocationSource;
           createdAt: number;
           repositoryKey: string;
@@ -342,9 +327,6 @@ export function getVercelCiInvocationTree(
             };
             completed?: {
               completedAt: number;
-              /**
-               * Typed representation of the `GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusion` API schema.
-               */
               conclusion: GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusion;
               [key: string]: any;
             };
@@ -359,9 +341,6 @@ export function getVercelCiInvocationTree(
               taskDefinitionId: string;
               name: string;
               packageDirectory?: string;
-              /**
-               * Typed representation of the `GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperation` API schema.
-               */
               operation: GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperation;
               dependencyTaskDefinitionIds: string[];
               createdAt: number;
@@ -381,9 +360,6 @@ export function getVercelCiInvocationTree(
               };
               completed?: {
                 completedAt: number;
-                /**
-                 * Typed representation of the `GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusion` API schema.
-                 */
                 conclusion: GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusion;
                 [key: string]: any;
               };
@@ -422,9 +398,9 @@ export function getVercelCiInvocationTree(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["invocation", "repositories", "jobs"]);
           checkField(value, path, "invocation", (value, path) => {
             requireFields(value, path, [
@@ -592,9 +568,6 @@ export function getVercelCiInvocation(
     invocationId: string;
     attempt: number;
     teamId: string;
-    /**
-     * Typed representation of the `GetVercelCiInvocationResponseInvocationSource` API schema.
-     */
     source: GetVercelCiInvocationResponseInvocationSource;
     createdAt: number;
     repositoryKey: string;
@@ -676,9 +649,6 @@ export function getVercelCiInvocation(
           invocationId: string;
           attempt: number;
           teamId: string;
-          /**
-           * Typed representation of the `GetVercelCiInvocationResponseInvocationSource` API schema.
-           */
           source: GetVercelCiInvocationResponseInvocationSource;
           createdAt: number;
           repositoryKey: string;
@@ -770,9 +740,9 @@ export function getVercelCiInvocation(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["invocation", "repositories"]);
           checkField(value, path, "invocation", (value, path) => {
             requireFields(value, path, [
@@ -876,9 +846,9 @@ export function retryVercelCiInvocation(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["invocationId", "attempt"]);
         }),
       ),

@@ -71,7 +71,6 @@ export function createCheck(
   blocking: boolean;
   completedAt?: number;
   /**
-   *
    * @example "succeeded"
    */
   conclusion?:
@@ -87,13 +86,11 @@ export function createCheck(
   detailsUrl?: string;
   externalId?: string;
   /**
-   *
    * @example "chk_1a2b3c4d5e6f7g8h9i0j"
    */
   id: string;
   integrationId: string;
   /**
-   *
    * @example "Performance Check"
    */
   name: string;
@@ -134,14 +131,12 @@ export function createCheck(
     [key: string]: any;
   };
   /**
-   *
    * @example "/api/users"
    */
   path?: string;
   rerequestable?: boolean;
   startedAt?: number;
   /**
-   *
    * @example "completed"
    */
   status: "completed" | "registered" | "running" | (string & {});
@@ -152,7 +147,7 @@ export function createCheck(
     async () => {
       validateLength("name", name, { max: 100 });
 
-      if (path != null) {
+      if (path !== undefined) {
         validateLength("path", path, { max: 255 });
       }
 
@@ -160,7 +155,6 @@ export function createCheck(
         blocking: boolean;
         completedAt?: number;
         /**
-         *
          * @example "succeeded"
          */
         conclusion?:
@@ -176,13 +170,11 @@ export function createCheck(
         detailsUrl?: string;
         externalId?: string;
         /**
-         *
          * @example "chk_1a2b3c4d5e6f7g8h9i0j"
          */
         id: string;
         integrationId: string;
         /**
-         *
          * @example "Performance Check"
          */
         name: string;
@@ -223,14 +215,12 @@ export function createCheck(
           [key: string]: any;
         };
         /**
-         *
          * @example "/api/users"
          */
         path?: string;
         rerequestable?: boolean;
         startedAt?: number;
         /**
-         *
          * @example "completed"
          */
         status: "completed" | "registered" | "running" | (string & {});
@@ -258,12 +248,12 @@ export function createCheck(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, [
                 "blocking",
                 "createdAt",
@@ -305,7 +295,6 @@ export function createCheck(
             blocking: boolean;
             completedAt?: number;
             /**
-             *
              * @example "succeeded"
              */
             conclusion?:
@@ -321,13 +310,11 @@ export function createCheck(
             detailsUrl?: string;
             externalId?: string;
             /**
-             *
              * @example "chk_1a2b3c4d5e6f7g8h9i0j"
              */
             id: string;
             integrationId: string;
             /**
-             *
              * @example "Performance Check"
              */
             name: string;
@@ -368,14 +355,12 @@ export function createCheck(
               [key: string]: any;
             };
             /**
-             *
              * @example "/api/users"
              */
             path?: string;
             rerequestable?: boolean;
             startedAt?: number;
             /**
-             *
              * @example "completed"
              */
             status: "completed" | "registered" | "running" | (string & {});
@@ -546,12 +531,12 @@ export function listChecks(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["checks"]);
               checkItems(value, path, "checks", (value, path) => {
                 requireFields(value, path, [

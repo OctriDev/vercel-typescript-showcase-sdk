@@ -136,11 +136,11 @@ export function updateCustomEnvironment(
 }> {
   return sdkPromise(
     async () => {
-      if (slug_2 != null) {
+      if (slug_2 !== undefined) {
         validateLength("slug", slug_2, { max: 32 });
       }
 
-      if (description != null) {
+      if (description !== undefined) {
         validateLength("description", description, { max: 256 });
       }
 
@@ -240,9 +240,9 @@ export function updateCustomEnvironment(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["createdAt", "id", "slug", "type", "updatedAt"]);
           checkField(value, path, "branchMatcher", (value, path) => {
             requireFields(value, path, ["pattern", "type"]);
@@ -466,9 +466,9 @@ export function removeCustomEnvironment(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["createdAt", "id", "slug", "type", "updatedAt"]);
           checkField(value, path, "branchMatcher", (value, path) => {
             requireFields(value, path, ["pattern", "type"]);

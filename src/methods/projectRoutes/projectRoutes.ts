@@ -1666,6 +1666,6 @@ export function getRoutes(
         },
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }

@@ -3,9 +3,6 @@
 
 import { type ResponseCheck, checkField, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `Network` API schema.
- */
 export interface Network {
   /**
    * The ID of the AWS Account in which the network exists.
@@ -27,9 +24,6 @@ export interface Network {
    * The date at which the Network was created, represented as a UNIX timestamp since EPOCH.
    */
   createdAt: number;
-  /**
-   * Optional array value serialized in the `egressIpAddresses` wire field.
-   */
   egressIpAddresses?: string[];
   /**
    * Metadata about any AWS Route53 Hosted Zones associated with the Network.
@@ -63,13 +57,7 @@ export interface Network {
    * Metadata about any projects associated with the Network.
    */
   projects?: {
-    /**
-     * Required `number` value serialized in the `count` wire field.
-     */
     count: number;
-    /**
-     * Required array value serialized in the `ids` wire field.
-     */
     ids: string[];
     [key: string]: any;
   };

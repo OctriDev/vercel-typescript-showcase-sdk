@@ -173,11 +173,11 @@ export function aggregatePageviews(
     async () => {
       validateItems("by", by, { min: 1, max: 2 });
 
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 100 });
       }
 
-      if (filter != null) {
+      if (filter !== undefined) {
         validateLength("filter", filter, { max: 2048 });
       }
 
@@ -272,9 +272,9 @@ export function aggregatePageviews(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["data", "query", "version"]);
           checkField(value, path, "data", (value, path) => {
             if (Array.isArray(value)) {
@@ -483,11 +483,11 @@ export function aggregateEvents(
     async () => {
       validateItems("by", by, { min: 1, max: 2 });
 
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 100 });
       }
 
-      if (filter != null) {
+      if (filter !== undefined) {
         validateLength("filter", filter, { max: 2048 });
       }
 
@@ -588,9 +588,9 @@ export function aggregateEvents(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["data", "query", "version"]);
           checkField(value, path, "data", (value, path) => {
             if (Array.isArray(value)) {
@@ -677,9 +677,6 @@ export function countPageviews(
   { projectId, since, until, filter, teamId, slug }: CountPageviewsParams,
   requestOptions?: RequestOptions,
 ): SdkPromise<{
-  /**
-   * Typed representation of the `CountPageviewsResponseData` API schema.
-   */
   data: CountPageviewsResponseData;
   query: {
     filter?: string;
@@ -692,14 +689,11 @@ export function countPageviews(
 }> {
   return sdkPromise(
     async () => {
-      if (filter != null) {
+      if (filter !== undefined) {
         validateLength("filter", filter, { max: 2048 });
       }
 
       return sdkRequest<{
-        /**
-         * Typed representation of the `CountPageviewsResponseData` API schema.
-         */
         data: CountPageviewsResponseData;
         query: {
           filter?: string;
@@ -726,9 +720,9 @@ export function countPageviews(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["data", "query", "version"]);
           checkField(value, path, "data", checkCountPageviewsResponseData);
           checkField(value, path, "query", (value, path) => {
@@ -781,9 +775,6 @@ export function countEvents(
   { projectId, since, until, filter, teamId, slug }: CountEventsParams,
   requestOptions?: RequestOptions,
 ): SdkPromise<{
-  /**
-   * Typed representation of the `CountEventsResponseData` API schema.
-   */
   data: CountEventsResponseData;
   query: {
     filter?: string;
@@ -796,14 +787,11 @@ export function countEvents(
 }> {
   return sdkPromise(
     async () => {
-      if (filter != null) {
+      if (filter !== undefined) {
         validateLength("filter", filter, { max: 2048 });
       }
 
       return sdkRequest<{
-        /**
-         * Typed representation of the `CountEventsResponseData` API schema.
-         */
         data: CountEventsResponseData;
         query: {
           filter?: string;
@@ -830,9 +818,9 @@ export function countEvents(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["data", "query", "version"]);
           checkField(value, path, "data", checkCountEventsResponseData);
           checkField(value, path, "query", (value, path) => {

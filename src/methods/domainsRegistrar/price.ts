@@ -73,9 +73,9 @@ export function getDomainPrice(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["years", "purchasePrice", "renewalPrice", "transferPrice"]);
         }),
       ),
@@ -160,9 +160,9 @@ export function getBulkPrice(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["results"]);
           checkItems(value, path, "results", (value, path) => {
             requireFields(value, path, [

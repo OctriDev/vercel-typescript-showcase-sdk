@@ -633,9 +633,6 @@ export type ConnectConnectorUpdateData =
       accountIdentifier?: string;
     }
   | {
-      /**
-       * Optional array value serialized in the `phoneNumbers` wire field.
-       */
       phoneNumbers?: string[];
     }
   | {

@@ -285,9 +285,9 @@ export function getRollingReleaseConfig(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           nullWhenMissing(value, ["rollingRelease"]);
           checkField(value, path, "rollingRelease", (value, path) => {
             requireFields(value, path, ["target"]);
@@ -352,9 +352,9 @@ export function deleteRollingReleaseConfig(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value) => {
           nullWhenMissing(value, ["rollingRelease"]);
         }),
       ),
@@ -405,7 +405,9 @@ export function updateRollingReleaseConfig(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () => checkResponse(_resp.data, checkUpdateRollingReleaseConfigResponse)),
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, checkUpdateRollingReleaseConfigResponse),
+      ),
   );
 }

@@ -107,12 +107,12 @@ export function listUserEvents(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["events"]);
               checkItems(value, path, "events", checkUserEvent);
             }),
@@ -162,10 +162,10 @@ export function listEventTypes(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkListEventTypesResponse)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkListEventTypesResponse)),
+        response.data,
       ),
   );
 }
@@ -179,18 +179,12 @@ export function getAuthUser(
   config: ClientConfig,
   requestOptions?: RequestOptions,
 ): SdkPromise<{
-  /**
-   * Typed representation of the `GetAuthUserResponseUser` API schema.
-   */
   user: GetAuthUserResponseUser;
   [key: string]: any;
 }> {
   return sdkPromise(
     () =>
       sdkRequest<{
-        /**
-         * Typed representation of the `GetAuthUserResponseUser` API schema.
-         */
         user: GetAuthUserResponseUser;
         [key: string]: any;
       }>({
@@ -201,9 +195,9 @@ export function getAuthUser(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["user"]);
           checkField(value, path, "user", checkGetAuthUserResponseUser);
         }),
@@ -286,9 +280,9 @@ export function requestDelete(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["email", "id", "message"]);
         }),
       ),

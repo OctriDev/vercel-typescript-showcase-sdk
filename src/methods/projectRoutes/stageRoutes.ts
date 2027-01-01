@@ -174,9 +174,9 @@ export function stageRoutes(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["version"]);
           checkField(value, path, "version", (value, path) => {
             requireFields(value, path, ["createdBy", "id", "lastModified", "s3Key"]);
@@ -295,9 +295,6 @@ export function addRoute(
       check?: boolean;
       continue?: boolean;
       dest?: string;
-      /**
-       * Typed representation of the `AddRouteResponseRouteRouteDestination` API schema.
-       */
       destination?: AddRouteResponseRouteRouteDestination;
       env?: string[];
       has?: AddRouteResponseRouteRouteHasItem[];
@@ -432,9 +429,6 @@ export function addRoute(
             check?: boolean;
             continue?: boolean;
             dest?: string;
-            /**
-             * Typed representation of the `AddRouteResponseRouteRouteDestination` API schema.
-             */
             destination?: AddRouteResponseRouteRouteDestination;
             env?: string[];
             has?: AddRouteResponseRouteRouteHasItem[];
@@ -549,9 +543,9 @@ export function addRoute(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["route", "version"]);
           checkField(value, path, "route", (value, path) => {
             requireFields(value, path, ["id", "name", "route"]);
@@ -701,9 +695,9 @@ export function deleteRoutes(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["deletedCount", "version"]);
           checkField(value, path, "version", (value, path) => {
             requireFields(value, path, ["createdBy", "id", "lastModified", "s3Key"]);

@@ -89,11 +89,11 @@ export function listConnectors(
 ): SdkPromise<SdkResource<ConnectConnectorList>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 100 });
       }
 
-      if (search != null) {
+      if (search !== undefined) {
         validateLength("search", search, { max: 100 });
       }
 
@@ -101,15 +101,7 @@ export function listConnectors(
         method: "GET",
         path: `/v2/connect/connectors`,
         operationId: "listConnectors",
-        errors: {
-          "400": "ConnectError",
-          "401": "ConnectError",
-          "403": "ConnectError",
-          "404": "ConnectError",
-          "409": "ConnectError",
-          "410": "ConnectError",
-          "422": "ConnectError",
-        },
+        errors: "ConnectError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -126,10 +118,10 @@ export function listConnectors(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkConnectConnectorList)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkConnectConnectorList)),
+        response.data,
       ),
   );
 }
@@ -172,15 +164,7 @@ export function getConnector(
         method: "GET",
         path: `/v1/connect/connectors/${encodePathSegment(connector, "connector")}`,
         operationId: "getConnector",
-        errors: {
-          "400": "ConnectError",
-          "401": "ConnectError",
-          "403": "ConnectError",
-          "404": "ConnectError",
-          "409": "ConnectError",
-          "410": "ConnectError",
-          "422": "ConnectError",
-        },
+        errors: "ConnectError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -189,10 +173,10 @@ export function getConnector(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkConnectConnector)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkConnectConnector)),
+        response.data,
       ),
   );
 }
@@ -233,16 +217,7 @@ export function deleteConnector(
         method: "DELETE",
         path: `/v1/connect/connectors/${encodePathSegment(connector, "connector")}`,
         operationId: "deleteConnector",
-        errors: {
-          "400": "ConnectError",
-          "401": "ConnectError",
-          "403": "ConnectError",
-          "404": "ConnectError",
-          "409": "ConnectError",
-          "410": "ConnectError",
-          "422": "ConnectError",
-          "502": "ConnectError",
-        },
+        errors: "ConnectError",
         responseDecoder: "empty",
         ...requestOptions,
         query: {
@@ -285,12 +260,12 @@ export type CreateConnectorParams = ConnectCreateConnectorRequestRequest & {
  * @param icon - SHA-1 digest of a PNG or JPEG icon that is at least 640 by 640
  *   pixels. This field does not accept a URL or image bytes. First compute the
  *   digest and upload the raw image with [POST
- *   /v2/files](https://vercel.com/docs/rest-api/deployments/upload-deployment-file
- *   s). Send `Content-Length` and the same 40-character digest in
- *   `x-vercel-digest`. Then set `icon` to that digest. ```js import { createHash }
- *   from 'node:crypto'; import { readFile } from 'node:fs/promises'; const
- *   VERCEL_TOKEN = process.env.VERCEL_TOKEN; const connectorId = 'scl_...'; const
- *   bytes = await readFile('icon.png'); const digest =
+ *   /v2/files](https://vercel.com/docs/rest-api/deployments/upload-deployment-files).
+ *   Send `Content-Length` and the same 40-character digest in `x-vercel-digest`.
+ *   Then set `icon` to that digest. ```js import { createHash } from
+ *   'node:crypto'; import { readFile } from 'node:fs/promises'; const VERCEL_TOKEN
+ *   = process.env.VERCEL_TOKEN; const connectorId = 'scl_...'; const bytes = await
+ *   readFile('icon.png'); const digest =
  *   createHash('sha1').update(bytes).digest('hex'); await
  *   fetch('https://api.vercel.com/v2/files', { method: 'POST', headers: {
  *   Authorization: `Bearer ${VERCEL_TOKEN}`, 'Content-Type':
@@ -371,27 +346,27 @@ export function createConnector(
 ): SdkPromise<SdkResource<ConnectConnectorCreateResult>> {
   return sdkPromise(
     async () => {
-      if (icon != null) {
+      if (icon !== undefined) {
         validatePattern("icon", icon, "^[0-9a-fA-F]{40}$");
       }
 
-      if (backgroundColor != null) {
+      if (backgroundColor !== undefined) {
         validatePattern("backgroundColor", backgroundColor, "^#[0-9a-fA-F]{6}$");
       }
 
-      if (accentColor != null) {
+      if (accentColor !== undefined) {
         validatePattern("accentColor", accentColor, "^#[0-9a-fA-F]{6}$");
       }
 
-      if (connectionMethod != null) {
+      if (connectionMethod !== undefined) {
         validateLength("connectionMethod", connectionMethod, { max: 64 });
       }
 
-      if (target != null) {
+      if (target !== undefined) {
         validateLength("target", target, { max: 64 });
       }
 
-      if (environments != null) {
+      if (environments !== undefined) {
         validateItems("environments", environments, { min: 1 });
       }
 
@@ -399,17 +374,7 @@ export function createConnector(
         method: "POST",
         path: `/v1/connect/connectors`,
         operationId: "createConnector",
-        errors: {
-          "400": "ConnectError",
-          "401": "ConnectError",
-          "403": "ConnectError",
-          "404": "ConnectError",
-          "409": "ConnectError",
-          "410": "ConnectError",
-          "422": "ConnectError",
-          "500": "ConnectError",
-          "502": "ConnectError",
-        },
+        errors: "ConnectError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -441,10 +406,10 @@ export function createConnector(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkConnectConnectorCreateResult)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkConnectConnectorCreateResult)),
+        response.data,
       ),
   );
 }
@@ -487,12 +452,12 @@ export type UpdateConnectorParams = ConnectUpdateConnectorRequestRequest & {
  * @param icon - SHA-1 digest of a PNG or JPEG icon that is at least 640 by 640
  *   pixels. This field does not accept a URL or image bytes. First compute the
  *   digest and upload the raw image with [POST
- *   /v2/files](https://vercel.com/docs/rest-api/deployments/upload-deployment-file
- *   s). Send `Content-Length` and the same 40-character digest in
- *   `x-vercel-digest`. Then set `icon` to that digest. ```js import { createHash }
- *   from 'node:crypto'; import { readFile } from 'node:fs/promises'; const
- *   VERCEL_TOKEN = process.env.VERCEL_TOKEN; const connectorId = 'scl_...'; const
- *   bytes = await readFile('icon.png'); const digest =
+ *   /v2/files](https://vercel.com/docs/rest-api/deployments/upload-deployment-files).
+ *   Send `Content-Length` and the same 40-character digest in `x-vercel-digest`.
+ *   Then set `icon` to that digest. ```js import { createHash } from
+ *   'node:crypto'; import { readFile } from 'node:fs/promises'; const VERCEL_TOKEN
+ *   = process.env.VERCEL_TOKEN; const connectorId = 'scl_...'; const bytes = await
+ *   readFile('icon.png'); const digest =
  *   createHash('sha1').update(bytes).digest('hex'); await
  *   fetch('https://api.vercel.com/v2/files', { method: 'POST', headers: {
  *   Authorization: `Bearer ${VERCEL_TOKEN}`, 'Content-Type':
@@ -529,7 +494,7 @@ export function updateConnector(
 ): SdkPromise<SdkResource<ConnectConnectorUpdateResult>> {
   return sdkPromise(
     async () => {
-      if (icon != null) {
+      if (icon !== undefined) {
         validatePattern("icon", icon, "^[0-9a-fA-F]{40}$");
       }
 
@@ -537,17 +502,7 @@ export function updateConnector(
         method: "PATCH",
         path: `/v2/connect/connectors/${encodePathSegment(connector, "connector")}`,
         operationId: "updateConnector",
-        errors: {
-          "400": "ConnectError",
-          "401": "ConnectError",
-          "403": "ConnectError",
-          "404": "ConnectError",
-          "409": "ConnectError",
-          "410": "ConnectError",
-          "422": "ConnectError",
-          "500": "ConnectError",
-          "502": "ConnectError",
-        },
+        errors: "ConnectError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -569,10 +524,10 @@ export function updateConnector(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkConnectConnectorUpdateResult)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkConnectConnectorUpdateResult)),
+        response.data,
       ),
   );
 }
@@ -619,15 +574,7 @@ export function replaceConnectorTriggerDestinations(
         method: "PATCH",
         path: `/v1/connect/connectors/${encodePathSegment(connector, "connector")}/trigger-destinations`,
         operationId: "replaceConnectorTriggerDestinations",
-        errors: {
-          "400": "ConnectError",
-          "401": "ConnectError",
-          "403": "ConnectError",
-          "404": "ConnectError",
-          "409": "ConnectError",
-          "410": "ConnectError",
-          "422": "ConnectError",
-        },
+        errors: "ConnectError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -640,10 +587,10 @@ export function replaceConnectorTriggerDestinations(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkConnectConnector)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkConnectConnector)),
+        response.data,
       ),
   );
 }
@@ -678,10 +625,10 @@ export function ejectManagedConnector(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkConnectConnector)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkConnectConnector)),
+        response.data,
       ),
   );
 }
@@ -720,7 +667,7 @@ export function listConnectorProjectConnections(
 ): SdkPromise<SdkResource<ConnectConnectorProjectConnectionList>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 100 });
       }
 
@@ -728,14 +675,7 @@ export function listConnectorProjectConnections(
         method: "GET",
         path: `/v2/connect/connectors/${encodePathSegment(connector, "connector")}/projects`,
         operationId: "listConnectorProjectConnections",
-        errors: {
-          "400": "ConnectError",
-          "401": "ConnectError",
-          "403": "ConnectError",
-          "404": "ConnectError",
-          "409": "ConnectError",
-          "410": "ConnectError",
-        },
+        errors: "ConnectError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -747,12 +687,12 @@ export function listConnectorProjectConnections(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () =>
-          checkResponse(_resp.data, checkConnectConnectorProjectConnectionList),
+        sdkDecode(response, () =>
+          checkResponse(response.data, checkConnectConnectorProjectConnectionList),
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -792,14 +732,7 @@ export function getConnectorProjectConnection(
         method: "GET",
         path: `/v1/connect/connectors/${encodePathSegment(connector, "connector")}/projects/${encodePathSegment(projectId, "projectId")}`,
         operationId: "getConnectorProjectConnection",
-        errors: {
-          "400": "ConnectError",
-          "401": "ConnectError",
-          "403": "ConnectError",
-          "404": "ConnectError",
-          "409": "ConnectError",
-          "410": "ConnectError",
-        },
+        errors: "ConnectError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -808,10 +741,10 @@ export function getConnectorProjectConnection(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkConnectProjectConnection)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkConnectProjectConnection)),
+        response.data,
       ),
   );
 }

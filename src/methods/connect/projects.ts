@@ -51,7 +51,7 @@ export function listProjectConnectorConnections(
 ): SdkPromise<SdkResource<ConnectProjectConnectorConnectionList>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 100 });
       }
 
@@ -59,13 +59,7 @@ export function listProjectConnectorConnections(
         method: "GET",
         path: `/v2/connect/projects/${encodePathSegment(projectId, "projectId")}/connectors`,
         operationId: "listProjectConnectorConnections",
-        errors: {
-          "400": "ConnectError",
-          "401": "ConnectError",
-          "403": "ConnectError",
-          "404": "ConnectError",
-          "410": "ConnectError",
-        },
+        errors: "ConnectError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -77,12 +71,12 @@ export function listProjectConnectorConnections(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () =>
-          checkResponse(_resp.data, checkConnectProjectConnectorConnectionList),
+        sdkDecode(response, () =>
+          checkResponse(response.data, checkConnectProjectConnectorConnectionList),
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

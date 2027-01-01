@@ -173,9 +173,6 @@ export function updateSharedEnvVariable(
      * The last editor full name or username.
      */
     lastEditedByDisplayName?: string;
-    /**
-     * Typed representation of the `UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipal` API schema.
-     */
     lastEditedByPrincipal?: UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipal;
     /**
      * The unique identifier of the owner (team) the Shared Env Var was created for.
@@ -309,9 +306,6 @@ export function updateSharedEnvVariable(
            * The last editor full name or username.
            */
           lastEditedByDisplayName?: string;
-          /**
-           * Typed representation of the `UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipal` API schema.
-           */
           lastEditedByPrincipal?: UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipal;
           /**
            * The unique identifier of the owner (team) the Shared Env Var was created for.
@@ -371,9 +365,9 @@ export function updateSharedEnvVariable(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["failed", "updated"]);
           checkItems(value, path, "failed", (value, path) => {
             requireFields(value, path, ["error"]);
@@ -485,9 +479,9 @@ export function deleteSharedEnvVariable(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["deleted", "failed"]);
           checkItems(value, path, "failed", (value, path) => {
             requireFields(value, path, ["error"]);

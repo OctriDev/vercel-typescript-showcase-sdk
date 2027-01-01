@@ -232,9 +232,6 @@ export function uploadProjectAvatar(
       }[]
     | null;
   createdAt?: number;
-  /**
-   * Typed representation of the `UploadProjectAvatarResponseCreator` API schema.
-   */
   creator?: UploadProjectAvatarResponseCreator;
   crons?: {
     definitions: {
@@ -492,9 +489,6 @@ export function uploadProjectAvatar(
     action: "accept" | "cancel" | "delete" | (string & {});
     dismissedAt: number;
     key: string;
-    /**
-     * Typed representation of the `UploadProjectAvatarResponseDismissedToastsItemValue` API schema.
-     */
     value: UploadProjectAvatarResponseDismissedToastsItemValue | null;
     [key: string]: any;
   }[];
@@ -505,9 +499,6 @@ export function uploadProjectAvatar(
   env?: {
     comment?: string;
     configurationId?: string | null;
-    /**
-     * Typed representation of the `UploadProjectAvatarResponseEnvItemContentHint` API schema.
-     */
     contentHint?: UploadProjectAvatarResponseEnvItemContentHint | null;
     createdAt?: number;
     createdBy?: string | null;
@@ -554,9 +545,6 @@ export function uploadProjectAvatar(
     vsmValue?: string;
     [key: string]: any;
   }[];
-  /**
-   * Typed representation of the `UploadProjectAvatarResponseExpiration` API schema.
-   */
   expiration?: UploadProjectAvatarResponseExpiration;
   features?: {
     webAnalytics?: boolean;
@@ -832,14 +820,8 @@ export function uploadProjectAvatar(
     withCache?: boolean;
     [key: string]: any;
   }[];
-  /**
-   * Typed representation of the `UploadProjectAvatarResponseLink` API schema.
-   */
   link?: UploadProjectAvatarResponseLink;
   live?: boolean;
-  /**
-   * Typed representation of the `UploadProjectAvatarResponseMicrofrontends` API schema.
-   */
   microfrontends?: UploadProjectAvatarResponseMicrofrontends;
   name: string;
   nodeVersion:
@@ -2674,9 +2656,6 @@ export function uploadProjectAvatar(
   transferredFromAccountId?: string;
   transferStartedAt?: number;
   transferToAccountId?: string;
-  /**
-   * Typed representation of the `UploadProjectAvatarResponseTrustedIps` API schema.
-   */
   trustedIps?: UploadProjectAvatarResponseTrustedIps | null;
   trustedSources?: {
     /**
@@ -2957,9 +2936,6 @@ export function uploadProjectAvatar(
             }[]
           | null;
         createdAt?: number;
-        /**
-         * Typed representation of the `UploadProjectAvatarResponseCreator` API schema.
-         */
         creator?: UploadProjectAvatarResponseCreator;
         crons?: {
           definitions: {
@@ -3217,9 +3193,6 @@ export function uploadProjectAvatar(
           action: "accept" | "cancel" | "delete" | (string & {});
           dismissedAt: number;
           key: string;
-          /**
-           * Typed representation of the `UploadProjectAvatarResponseDismissedToastsItemValue` API schema.
-           */
           value: UploadProjectAvatarResponseDismissedToastsItemValue | null;
           [key: string]: any;
         }[];
@@ -3230,9 +3203,6 @@ export function uploadProjectAvatar(
         env?: {
           comment?: string;
           configurationId?: string | null;
-          /**
-           * Typed representation of the `UploadProjectAvatarResponseEnvItemContentHint` API schema.
-           */
           contentHint?: UploadProjectAvatarResponseEnvItemContentHint | null;
           createdAt?: number;
           createdBy?: string | null;
@@ -3279,9 +3249,6 @@ export function uploadProjectAvatar(
           vsmValue?: string;
           [key: string]: any;
         }[];
-        /**
-         * Typed representation of the `UploadProjectAvatarResponseExpiration` API schema.
-         */
         expiration?: UploadProjectAvatarResponseExpiration;
         features?: {
           webAnalytics?: boolean;
@@ -3557,14 +3524,8 @@ export function uploadProjectAvatar(
           withCache?: boolean;
           [key: string]: any;
         }[];
-        /**
-         * Typed representation of the `UploadProjectAvatarResponseLink` API schema.
-         */
         link?: UploadProjectAvatarResponseLink;
         live?: boolean;
-        /**
-         * Typed representation of the `UploadProjectAvatarResponseMicrofrontends` API schema.
-         */
         microfrontends?: UploadProjectAvatarResponseMicrofrontends;
         name: string;
         nodeVersion:
@@ -5399,9 +5360,6 @@ export function uploadProjectAvatar(
         transferredFromAccountId?: string;
         transferStartedAt?: number;
         transferToAccountId?: string;
-        /**
-         * Typed representation of the `UploadProjectAvatarResponseTrustedIps` API schema.
-         */
         trustedIps?: UploadProjectAvatarResponseTrustedIps | null;
         trustedSources?: {
           /**
@@ -5536,12 +5494,12 @@ export function uploadProjectAvatar(
         contentType: "application/octet-stream",
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, [
                 "accountId",
                 "alias",
@@ -6149,9 +6107,6 @@ export function uploadProjectAvatar(
                 }[]
               | null;
             createdAt?: number;
-            /**
-             * Typed representation of the `UploadProjectAvatarResponseCreator` API schema.
-             */
             creator?: UploadProjectAvatarResponseCreator;
             crons?: {
               definitions: {
@@ -6409,9 +6364,6 @@ export function uploadProjectAvatar(
               action: "accept" | "cancel" | "delete" | (string & {});
               dismissedAt: number;
               key: string;
-              /**
-               * Typed representation of the `UploadProjectAvatarResponseDismissedToastsItemValue` API schema.
-               */
               value: UploadProjectAvatarResponseDismissedToastsItemValue | null;
               [key: string]: any;
             }[];
@@ -6422,9 +6374,6 @@ export function uploadProjectAvatar(
             env?: {
               comment?: string;
               configurationId?: string | null;
-              /**
-               * Typed representation of the `UploadProjectAvatarResponseEnvItemContentHint` API schema.
-               */
               contentHint?: UploadProjectAvatarResponseEnvItemContentHint | null;
               createdAt?: number;
               createdBy?: string | null;
@@ -6471,9 +6420,6 @@ export function uploadProjectAvatar(
               vsmValue?: string;
               [key: string]: any;
             }[];
-            /**
-             * Typed representation of the `UploadProjectAvatarResponseExpiration` API schema.
-             */
             expiration?: UploadProjectAvatarResponseExpiration;
             features?: {
               webAnalytics?: boolean;
@@ -6755,14 +6701,8 @@ export function uploadProjectAvatar(
               withCache?: boolean;
               [key: string]: any;
             }[];
-            /**
-             * Typed representation of the `UploadProjectAvatarResponseLink` API schema.
-             */
             link?: UploadProjectAvatarResponseLink;
             live?: boolean;
-            /**
-             * Typed representation of the `UploadProjectAvatarResponseMicrofrontends` API schema.
-             */
             microfrontends?: UploadProjectAvatarResponseMicrofrontends;
             name: string;
             nodeVersion:
@@ -8597,9 +8537,6 @@ export function uploadProjectAvatar(
             transferredFromAccountId?: string;
             transferStartedAt?: number;
             transferToAccountId?: string;
-            /**
-             * Typed representation of the `UploadProjectAvatarResponseTrustedIps` API schema.
-             */
             trustedIps?: UploadProjectAvatarResponseTrustedIps | null;
             trustedSources?: {
               /**

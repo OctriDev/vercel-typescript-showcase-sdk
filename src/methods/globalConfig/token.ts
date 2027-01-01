@@ -50,10 +50,10 @@ export function getEdgeConfigToken(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkGlobalConfigToken)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkGlobalConfigToken)),
+        response.data,
       ),
   );
 }
@@ -109,9 +109,9 @@ export function createEdgeConfigToken(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["id", "token"]);
         }),
       ),

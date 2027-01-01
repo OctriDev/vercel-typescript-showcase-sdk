@@ -108,18 +108,18 @@ export interface BuySingleDomainParams {
  * @param autoRenew - Whether the domain should be auto-renewed before it
  *   expires. This can be configured later through the Vercel Dashboard or the
  *   [Update auto-renew for a
- *   domain](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar
- *   /update-auto-renew-for-a-domain) endpoint.
+ *   domain](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/update-auto-renew-for-a-domain)
+ *   endpoint.
  * @param years - The number of years to purchase the domain for.
  * @param contactInformation - The contact information for the domain. Some TLDs
  *   require additional contact information. Use the [Get contact info
- *   schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar
- *   /get-contact-info-schema) endpoint to retrieve the required fields.
+ *   schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema)
+ *   endpoint to retrieve the required fields.
  * @param languageCode - The language code for the domain. For punycode domains,
  *   this must be provided. The list of supported language codes for a TLD can be
  *   retrieved from the [Get
- *   TLD](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/ge
- *   t-tld) endpoint.
+ *   TLD](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-tld)
+ *   endpoint.
  */
 export function buySingleDomain(
   config: ClientConfig,
@@ -186,12 +186,12 @@ export function buySingleDomain(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["orderId", "_links"]);
               checkField(value, path, "_links", (value, path) => {
                 checkOtherFields(value, path, (value, path) => {
@@ -311,8 +311,8 @@ export interface BuyDomainsParams {
  *
  * @param contactInformation - The contact information for the domain. Some TLDs
  *   require additional contact information. Use the [Get contact info
- *   schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar
- *   /get-contact-info-schema) endpoint to retrieve the required fields.
+ *   schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema)
+ *   endpoint to retrieve the required fields.
  */
 export function buyDomains(
   config: ClientConfig,
@@ -368,12 +368,12 @@ export function buyDomains(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["orderId", "_links"]);
               checkField(value, path, "_links", (value, path) => {
                 checkOtherFields(value, path, (value, path) => {

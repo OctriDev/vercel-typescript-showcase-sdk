@@ -280,7 +280,7 @@ export function listFlagVersions(
 }> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 100 });
       }
 
@@ -525,9 +525,9 @@ export function listFlagVersions(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["pagination", "versions"]);
           checkItems(value, path, "versions", (value, path) => {
             requireFields(value, path, [

@@ -322,12 +322,12 @@ export function getMicrofrontendsConfig(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               nullWhenMissing(value, ["config"]);
               checkField(value, path, "config", (value, path) => {
                 requireFields(value, path, ["applications"]);

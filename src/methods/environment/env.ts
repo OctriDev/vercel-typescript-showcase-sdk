@@ -131,9 +131,6 @@ export function createSharedEnvVariable(
      * The last editor full name or username.
      */
     lastEditedByDisplayName?: string;
-    /**
-     * Typed representation of the `CreateSharedEnvVariableResponseCreatedItemLastEditedByPrincipal` API schema.
-     */
     lastEditedByPrincipal?: CreateSharedEnvVariableResponseCreatedItemLastEditedByPrincipal;
     /**
      * The unique identifier of the owner (team) the Shared Env Var was created for.
@@ -267,9 +264,6 @@ export function createSharedEnvVariable(
            * The last editor full name or username.
            */
           lastEditedByDisplayName?: string;
-          /**
-           * Typed representation of the `CreateSharedEnvVariableResponseCreatedItemLastEditedByPrincipal` API schema.
-           */
           lastEditedByPrincipal?: CreateSharedEnvVariableResponseCreatedItemLastEditedByPrincipal;
           /**
            * The unique identifier of the owner (team) the Shared Env Var was created for.
@@ -355,9 +349,9 @@ export function createSharedEnvVariable(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["created", "failed"]);
           checkItems(value, path, "created", (value, path) => {
             checkField(
@@ -484,9 +478,6 @@ export function listSharedEnvVariable(
      * The last editor full name or username.
      */
     lastEditedByDisplayName?: string;
-    /**
-     * Typed representation of the `ListSharedEnvVariableResponseDataItemLastEditedByPrincipal` API schema.
-     */
     lastEditedByPrincipal?: ListSharedEnvVariableResponseDataItemLastEditedByPrincipal;
     /**
      * The unique identifier of the owner (team) the Shared Env Var was created for.
@@ -603,9 +594,6 @@ export function listSharedEnvVariable(
            * The last editor full name or username.
            */
           lastEditedByDisplayName?: string;
-          /**
-           * Typed representation of the `ListSharedEnvVariableResponseDataItemLastEditedByPrincipal` API schema.
-           */
           lastEditedByPrincipal?: ListSharedEnvVariableResponseDataItemLastEditedByPrincipal;
           /**
            * The unique identifier of the owner (team) the Shared Env Var was created for.
@@ -674,9 +662,9 @@ export function listSharedEnvVariable(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["data", "pagination"]);
           checkItems(value, path, "data", (value, path) => {
             requireFields(value, path, ["created", "decrypted", "id", "key", "securityIssues"]);

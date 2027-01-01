@@ -3,21 +3,9 @@
 
 import { type ResponseCheck, checkEnum, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `NotAuthorizedForScope` API schema.
- */
 export interface NotAuthorizedForScope {
-  /**
-   * Required enumerated value serialized in the `status` wire field.
-   */
   status: number;
-  /**
-   * Required enumerated value serialized in the `code` wire field.
-   */
   code: "not_authorized_for_scope";
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
 }
 
@@ -27,21 +15,9 @@ export const checkNotAuthorizedForScope: ResponseCheck = (value, path) => {
   checkEnum(value, path, "code", ["not_authorized_for_scope"]);
 };
 
-/**
- * Typed representation of the `NotFound` API schema.
- */
 export interface NotFound {
-  /**
-   * Required enumerated value serialized in the `status` wire field.
-   */
   status: number;
-  /**
-   * Required enumerated value serialized in the `code` wire field.
-   */
   code: "not_found" | (string & {});
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
 }
 

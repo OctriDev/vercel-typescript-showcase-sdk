@@ -481,9 +481,9 @@ export function getAlias(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["alias", "created", "uid"]);
           nullWhenMissing(value, ["deploymentId", "projectId"]);
           checkField(value, path, "creator", (value, path) => {
@@ -599,9 +599,9 @@ export function deleteAlias(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["status"]);
         }),
       ),

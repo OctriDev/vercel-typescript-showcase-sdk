@@ -3,21 +3,9 @@
 
 import { type ResponseCheck, checkField, checkFirstFit, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `ListVercelCiInvocationsInternalServerError` API schema.
- */
 export interface ListVercelCiInvocationsInternalServerError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };
@@ -32,21 +20,9 @@ export const checkListVercelCiInvocationsInternalServerError: ResponseCheck = (v
   });
 };
 
-/**
- * Typed representation of the `ListVercelCiInvocationsPermissionDeniedError` API schema.
- */
 export interface ListVercelCiInvocationsPermissionDeniedError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };
@@ -61,29 +37,11 @@ export const checkListVercelCiInvocationsPermissionDeniedError: ResponseCheck = 
   });
 };
 
-/**
- * Typed representation of the `ListVercelCiInvocationsRateLimitError` API schema.
- */
 export interface ListVercelCiInvocationsRateLimitError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
     name: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
-    /**
-     * Required `number` value serialized in the `limit` wire field.
-     */
     limit: number;
     [key: string]: any;
   };
@@ -128,21 +86,9 @@ export const checkListVercelCiInvocationsResponseInvocationsItemSource: Response
   }
 };
 
-/**
- * Typed representation of the `ListVercelCiInvocationsUnauthorizedError` API schema.
- */
 export interface ListVercelCiInvocationsUnauthorizedError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };

@@ -97,7 +97,7 @@ export function listNamedSandboxes(
 }> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 50 });
       }
 
@@ -130,12 +130,12 @@ export function listNamedSandboxes(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["pagination", "sandboxes"]);
               checkField(value, path, "pagination", (value, path) => {
                 requireFields(value, path, ["count"]);
@@ -269,8 +269,6 @@ export interface CreateSandboxesV2Params {
  *
  * @param teamId - The Team identifier to perform the request on behalf of.
  * @param slug - The Team slug to perform the request on behalf of.
- * @param networkPolicy - Typed representation of the
- *   `CreateSandboxesV2RequestNetworkPolicy` API schema.
  * @param runtime - The runtime environment for the sandbox. Determines the
  *   pre-installed language runtimes and tools available.
  * @param architecture - CPU architecture. Inherits a snapshot or single image
@@ -345,27 +343,27 @@ export function createSandboxesV2(
 }> {
   return sdkPromise(
     async () => {
-      if (ports != null) {
+      if (ports !== undefined) {
         validateItems("ports", ports, { max: 15 });
       }
 
-      if (image != null) {
+      if (image !== undefined) {
         validateLength("image", image, { max: 255 });
       }
 
-      if (timeout != null) {
+      if (timeout !== undefined) {
         validateRange("timeout", timeout, { min: 1000 });
       }
 
-      if (failoverRegions != null) {
+      if (failoverRegions !== undefined) {
         validateItems("failoverRegions", failoverRegions, { max: 19 });
       }
 
-      if (networkId != null) {
+      if (networkId !== undefined) {
         validateLength("networkId", networkId, { max: 255 });
       }
 
-      if (name != null) {
+      if (name !== undefined) {
         validateLength("name", name, { max: 128 });
         validatePattern("name", name, "^[a-zA-Z0-9_-]+$");
       }
@@ -415,12 +413,12 @@ export function createSandboxesV2(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["routes", "sandbox", "session"]);
               checkItems(value, path, "routes", checkSandboxPublicRoute);
               checkField(value, path, "sandbox", checkNamedSandbox);
@@ -519,12 +517,12 @@ export function getNamedSandbox(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["resumed", "routes", "sandbox", "session"]);
               checkItems(value, path, "routes", checkSandboxPublicRoute);
               checkField(value, path, "sandbox", checkNamedSandbox);
@@ -663,8 +661,6 @@ export interface UpdateSandboxParams {
  *   expiration for all snapshots created for this sandbox.
  * @param keepLastSnapshots - Protect the N most recent snapshots with different
  *   expiration/deletion behavior. Set to null to clear.
- * @param networkPolicy - Typed representation of the
- *   `UpdateSandboxRequestNetworkPolicy` API schema.
  * @param region - The Vercel region in which to create the sandbox.
  * @param failoverRegions - The regions the sandbox falls back to when it cannot
  *   be created in `region`.
@@ -713,23 +709,23 @@ export function updateSandbox(
       validateLength("name", name, { max: 128 });
       validatePattern("name", name, "^[a-zA-Z0-9_-]+$");
 
-      if (projectId != null) {
+      if (projectId !== undefined) {
         validateLength("projectId", projectId, { max: 128 });
       }
 
-      if (timeout != null) {
+      if (timeout !== undefined) {
         validateRange("timeout", timeout, { min: 1000 });
       }
 
-      if (failoverRegions != null) {
+      if (failoverRegions !== undefined) {
         validateItems("failoverRegions", failoverRegions, { max: 19 });
       }
 
-      if (ports != null) {
+      if (ports !== undefined) {
         validateItems("ports", ports, { max: 15 });
       }
 
-      if (currentSnapshotId != null) {
+      if (currentSnapshotId !== undefined) {
         validateLength("currentSnapshotId", currentSnapshotId, { max: 128 });
       }
 
@@ -765,12 +761,12 @@ export function updateSandbox(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, checkUpdateSandboxResponse),
+            checkResponse(response.data, checkUpdateSandboxResponse),
             "UpdateSandboxResponse",
           ) as UpdateSandboxResponse,
       ),
@@ -820,7 +816,7 @@ export function deleteSandbox(
       validateLength("name", name, { max: 128 });
       validatePattern("name", name, "^[a-zA-Z0-9_-]+$");
 
-      if (projectId != null) {
+      if (projectId !== undefined) {
         validateLength("projectId", projectId, { max: 128 });
       }
 
@@ -850,12 +846,12 @@ export function deleteSandbox(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["sandbox"]);
               checkField(value, path, "sandbox", checkNamedSandbox);
             }),

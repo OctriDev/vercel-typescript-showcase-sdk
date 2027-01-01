@@ -45,10 +45,10 @@ export function listAiGatewayRouters(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkAiGatewayRouterList)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkAiGatewayRouterList)),
+        response.data,
       ),
   );
 }

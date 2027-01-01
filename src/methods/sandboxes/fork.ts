@@ -143,8 +143,6 @@ export interface CreateSandboxesByNameForkV2Params {
  *   Required unless authenticating with an OIDC token.
  * @param teamId - The Team identifier to perform the request on behalf of.
  * @param slug - The Team slug to perform the request on behalf of.
- * @param networkPolicy - Typed representation of the
- *   `CreateSandboxesByNameForkV2RequestNetworkPolicy` API schema.
  * @param resources - Resources to define the VM
  * @param ports - List of ports to expose from the sandbox. Each port will be
  *   accessible via a unique URL. Maximum of 15 ports can be exposed.
@@ -212,31 +210,31 @@ export function createSandboxesByNameForkV2(
       validateLength("name", name, { max: 128 });
       validatePattern("name", name, "^[a-zA-Z0-9_-]+$");
 
-      if (projectId != null) {
+      if (projectId !== undefined) {
         validateLength("projectId", projectId, { max: 128 });
       }
 
-      if (ports != null) {
+      if (ports !== undefined) {
         validateItems("ports", ports, { max: 15 });
       }
 
-      if (image != null) {
+      if (image !== undefined) {
         validateLength("image", image, { max: 255 });
       }
 
-      if (timeout != null) {
+      if (timeout !== undefined) {
         validateRange("timeout", timeout, { min: 1000 });
       }
 
-      if (failoverRegions != null) {
+      if (failoverRegions !== undefined) {
         validateItems("failoverRegions", failoverRegions, { max: 19 });
       }
 
-      if (networkId != null) {
+      if (networkId !== undefined) {
         validateLength("networkId", networkId, { max: 255 });
       }
 
-      if (name_2 != null) {
+      if (name_2 !== undefined) {
         validateLength("name", name_2, { max: 128 });
         validatePattern("name", name_2, "^[a-zA-Z0-9_-]+$");
       }
@@ -283,12 +281,12 @@ export function createSandboxesByNameForkV2(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["routes", "sandbox", "session"]);
               checkItems(value, path, "routes", checkSandboxPublicRoute);
               checkField(value, path, "sandbox", checkNamedSandbox);
@@ -419,8 +417,6 @@ export interface CreateSandboxesByNameForkV3Params {
  *   Required unless authenticating with an OIDC token.
  * @param teamId - The Team identifier to perform the request on behalf of.
  * @param slug - The Team slug to perform the request on behalf of.
- * @param networkPolicy - Typed representation of the
- *   `CreateSandboxesByNameForkV3RequestNetworkPolicy` API schema.
  * @param resources - Resources to define the VM
  * @param ports - List of ports to expose from the sandbox. Each port will be
  *   accessible via a unique URL. Maximum of 15 ports can be exposed.
@@ -490,31 +486,31 @@ export function createSandboxesByNameForkV3(
       validateLength("name", name, { max: 128 });
       validatePattern("name", name, "^[a-zA-Z0-9_-]+$");
 
-      if (projectId != null) {
+      if (projectId !== undefined) {
         validateLength("projectId", projectId, { max: 128 });
       }
 
-      if (ports != null) {
+      if (ports !== undefined) {
         validateItems("ports", ports, { max: 15 });
       }
 
-      if (image != null) {
+      if (image !== undefined) {
         validateLength("image", image, { max: 255 });
       }
 
-      if (timeout != null) {
+      if (timeout !== undefined) {
         validateRange("timeout", timeout, { min: 1000 });
       }
 
-      if (failoverRegions != null) {
+      if (failoverRegions !== undefined) {
         validateItems("failoverRegions", failoverRegions, { max: 19 });
       }
 
-      if (networkId != null) {
+      if (networkId !== undefined) {
         validateLength("networkId", networkId, { max: 255 });
       }
 
-      if (name_2 != null) {
+      if (name_2 !== undefined) {
         validateLength("name", name_2, { max: 128 });
         validatePattern("name", name_2, "^[a-zA-Z0-9_-]+$");
       }
@@ -561,12 +557,12 @@ export function createSandboxesByNameForkV3(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["routes", "sandbox", "session"]);
               checkItems(value, path, "routes", checkSandboxPublicRoute);
               checkField(value, path, "sandbox", checkNamedSandbox);

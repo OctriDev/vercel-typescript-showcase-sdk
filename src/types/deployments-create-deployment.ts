@@ -45,7 +45,6 @@ export type CreateDeploymentRequestGitSource =
        */
       repoId: string;
       /**
-       *
        * @example "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0"
        */
       sha: string;
@@ -53,17 +52,14 @@ export type CreateDeploymentRequestGitSource =
     }
   | {
       /**
-       *
        * @example "main"
        */
       ref: string;
       /**
-       *
        * @example 123456789
        */
       repoId: number | string;
       /**
-       *
        * @example "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0"
        */
       sha?: string;
@@ -72,22 +68,18 @@ export type CreateDeploymentRequestGitSource =
     }
   | {
       /**
-       *
        * @example "vercel"
        */
       org: string;
       /**
-       *
        * @example "main"
        */
       ref: string;
       /**
-       *
        * @example "next.js"
        */
       repo: string;
       /**
-       *
        * @example "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0"
        */
       sha?: string;
@@ -96,17 +88,14 @@ export type CreateDeploymentRequestGitSource =
     }
   | {
       /**
-       *
        * @example "main"
        */
       ref: string;
       /**
-       *
        * @example 123456789
        */
       repoId: number | string;
       /**
-       *
        * @example "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0"
        */
       sha?: string;
@@ -115,22 +104,18 @@ export type CreateDeploymentRequestGitSource =
     }
   | {
       /**
-       *
        * @example "vercel"
        */
       org: string;
       /**
-       *
        * @example "main"
        */
       ref: string;
       /**
-       *
        * @example "next.js"
        */
       repo: string;
       /**
-       *
        * @example "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0"
        */
       sha?: string;
@@ -139,17 +124,14 @@ export type CreateDeploymentRequestGitSource =
     }
   | {
       /**
-       *
        * @example 987654321
        */
       projectId: number | string;
       /**
-       *
        * @example "main"
        */
       ref: string;
       /**
-       *
        * @example "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0"
        */
       sha?: string;
@@ -158,23 +140,19 @@ export type CreateDeploymentRequestGitSource =
     }
   | {
       /**
-       *
        * @example "main"
        */
       ref: string;
       /**
-       *
        * @example "123e4567-e89b-12d3-a456-426614174000"
        */
       repoUuid: string;
       /**
-       *
        * @example "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0"
        */
       sha?: string;
       type: "bitbucket" | (string & {});
       /**
-       *
        * @example "987e6543-e21b-12d3-a456-426614174000"
        */
       workspaceUuid?: string;
@@ -182,22 +160,18 @@ export type CreateDeploymentRequestGitSource =
     }
   | {
       /**
-       *
        * @example "bitbucket_user"
        */
       owner: string;
       /**
-       *
        * @example "main"
        */
       ref: string;
       /**
-       *
        * @example "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0"
        */
       sha?: string;
       /**
-       *
        * @example "my-awesome-project"
        */
       slug: string;

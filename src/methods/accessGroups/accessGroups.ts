@@ -187,9 +187,9 @@ export function readAccessGroup(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, [
             "accessGroupId",
             "createdAt",
@@ -312,7 +312,7 @@ export function updateAccessGroup(
 }> {
   return sdkPromise(
     async () => {
-      if (name != null) {
+      if (name !== undefined) {
         validateLength("name", name, { max: 50 });
         validatePattern("name", name, "^[A-z0-9_ -]+$");
       }
@@ -393,9 +393,9 @@ export function updateAccessGroup(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, [
             "accessGroupId",
             "createdAt",
@@ -557,15 +557,15 @@ export function listAccessGroups(
 > {
   return sdkPromise(
     async () => {
-      if (membersLimit != null) {
+      if (membersLimit !== undefined) {
         validateRange("membersLimit", membersLimit, { min: 1, max: 100 });
       }
 
-      if (projectsLimit != null) {
+      if (projectsLimit !== undefined) {
         validateRange("projectsLimit", projectsLimit, { min: 1, max: 100 });
       }
 
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 100 });
       }
 
@@ -654,6 +654,6 @@ export function listAccessGroups(
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }

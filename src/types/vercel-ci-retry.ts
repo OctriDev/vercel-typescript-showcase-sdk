@@ -3,21 +3,9 @@
 
 import { type ResponseCheck, checkField, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `RetryVercelCiInvocationInternalServerError` API schema.
- */
 export interface RetryVercelCiInvocationInternalServerError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };
@@ -32,21 +20,9 @@ export const checkRetryVercelCiInvocationInternalServerError: ResponseCheck = (v
   });
 };
 
-/**
- * Typed representation of the `RetryVercelCiInvocationPermissionDeniedError` API schema.
- */
 export interface RetryVercelCiInvocationPermissionDeniedError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };
@@ -61,29 +37,11 @@ export const checkRetryVercelCiInvocationPermissionDeniedError: ResponseCheck = 
   });
 };
 
-/**
- * Typed representation of the `RetryVercelCiInvocationRateLimitError` API schema.
- */
 export interface RetryVercelCiInvocationRateLimitError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
     name: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
-    /**
-     * Required `number` value serialized in the `limit` wire field.
-     */
     limit: number;
     [key: string]: any;
   };
@@ -98,21 +56,9 @@ export const checkRetryVercelCiInvocationRateLimitError: ResponseCheck = (value,
   });
 };
 
-/**
- * Typed representation of the `RetryVercelCiInvocationUnauthorizedError` API schema.
- */
 export interface RetryVercelCiInvocationUnauthorizedError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };

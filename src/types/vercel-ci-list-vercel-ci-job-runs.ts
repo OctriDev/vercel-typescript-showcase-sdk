@@ -3,21 +3,9 @@
 
 import { type ResponseCheck, checkField, checkFirstFit, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `ListVercelCiJobRunsInternalServerError` API schema.
- */
 export interface ListVercelCiJobRunsInternalServerError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };
@@ -32,21 +20,9 @@ export const checkListVercelCiJobRunsInternalServerError: ResponseCheck = (value
   });
 };
 
-/**
- * Typed representation of the `ListVercelCiJobRunsPermissionDeniedError` API schema.
- */
 export interface ListVercelCiJobRunsPermissionDeniedError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };
@@ -61,29 +37,11 @@ export const checkListVercelCiJobRunsPermissionDeniedError: ResponseCheck = (val
   });
 };
 
-/**
- * Typed representation of the `ListVercelCiJobRunsRateLimitError` API schema.
- */
 export interface ListVercelCiJobRunsRateLimitError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
     name: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
-    /**
-     * Required `number` value serialized in the `limit` wire field.
-     */
     limit: number;
     [key: string]: any;
   };
@@ -134,21 +92,9 @@ export const checkListVercelCiJobRunsResponseJobRunsItemCompletedConclusion: Res
   }
 };
 
-/**
- * Typed representation of the `ListVercelCiJobRunsUnauthorizedError` API schema.
- */
 export interface ListVercelCiJobRunsUnauthorizedError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };

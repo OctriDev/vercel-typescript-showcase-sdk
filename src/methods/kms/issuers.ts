@@ -103,9 +103,9 @@ export function signKmsMessage(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["algorithm", "fingerprint", "keyId", "signature"]);
         }),
       ),
@@ -192,9 +192,9 @@ export function signKmsToken(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["algorithm", "fingerprint", "keyId", "token"]);
         }),
       ),
@@ -310,11 +310,11 @@ export function listKmsIssuers(
 }> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 100 });
       }
 
-      if (next != null) {
+      if (next !== undefined) {
         validateLength("next", next, { max: 1024 });
         validatePattern("next", next, "^[A-Za-z0-9_-]+$");
       }
@@ -417,12 +417,12 @@ export function listKmsIssuers(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["issuers", "pagination"]);
               checkItems(value, path, "issuers", (value, path) => {
                 requireFields(value, path, [

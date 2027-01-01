@@ -685,12 +685,12 @@ export function createSecurityFirewallConfigByConfigVersionActivate(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, [
                 "changes",
                 "firewallEnabled",

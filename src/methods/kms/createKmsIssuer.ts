@@ -52,8 +52,6 @@ export interface CreateKmsIssuerParams {
  * @param algorithm - The signing algorithm to use for the issuer.
  * @param claimsSchema - A JSON Schema used to validate the resolved token claims
  *   when signing tokens for this issuer.
- * @param policy - Typed representation of the `CreateKmsIssuerRequestPolicy` API
- *   schema.
  * @param importKey - The PEM-encoded private key to use for the issuer.
  * @param importKeyId - The key id to use as the imported key's JWT/JWKS `kid`.
  *   Only allowed when `importKey` is provided. Not required to be unique; the
@@ -150,7 +148,7 @@ export function createKmsIssuer(
 }> {
   return sdkPromise(
     async () => {
-      if (importKeyId != null) {
+      if (importKeyId !== undefined) {
         validateLength("importKeyId", importKeyId, { max: 128 });
         validatePattern("importKeyId", importKeyId, "^[A-Za-z0-9._-]+$");
       }
@@ -251,12 +249,12 @@ export function createKmsIssuer(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, [
                 "algorithm",
                 "createdAt",
@@ -466,11 +464,11 @@ export function createKmsSigningKey(
 }> {
   return sdkPromise(
     async () => {
-      if (revokePreviousAfterHours != null) {
+      if (revokePreviousAfterHours !== undefined) {
         validateRange("revokePreviousAfterHours", revokePreviousAfterHours, { min: 0 });
       }
 
-      if (importKeyId != null) {
+      if (importKeyId !== undefined) {
         validateLength("importKeyId", importKeyId, { max: 128 });
         validatePattern("importKeyId", importKeyId, "^[A-Za-z0-9._-]+$");
       }
@@ -547,12 +545,12 @@ export function createKmsSigningKey(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, [
                 "algorithm",
                 "createdAt",

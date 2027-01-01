@@ -53,12 +53,12 @@ export function listSessionSnapshots(
 > {
   return sdkPromise(
     async () => {
-      if (name != null) {
+      if (name !== undefined) {
         validateLength("name", name, { max: 128 });
         validatePattern("name", name, "^[a-zA-Z0-9_-]+$");
       }
 
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 50 });
       }
 
@@ -91,7 +91,7 @@ export function listSessionSnapshots(
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -147,9 +147,9 @@ export function getSessionSnapshot(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["snapshot"]);
           checkField(value, path, "snapshot", checkSnapshot);
         }),
@@ -209,9 +209,9 @@ export function deleteSessionSnapshot(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["snapshot"]);
           checkField(value, path, "snapshot", checkSnapshot);
         }),

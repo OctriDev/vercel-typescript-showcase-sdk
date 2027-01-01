@@ -64,75 +64,27 @@ export interface TeamLimited {
    * Sign-On provider in order to upgrade the authentication token with the necessary privileges.
    */
   limited: boolean;
-  /**
-   * Required array value serialized in the `limitedBy` wire field.
-   */
   limitedBy: ("invalidated" | "mfa" | "scope" | (string & {}))[];
   /**
    * The membership of the authenticated User in relation to the Team.
    */
   membership?: {
-    /**
-     * Optional `number` value serialized in the `accessRequestedAt` wire field.
-     */
     accessRequestedAt?: number;
-    /**
-     * Required enumerated value serialized in the `confirmed` wire field.
-     */
     confirmed: boolean;
-    /**
-     * Required `number` value serialized in the `created` wire field.
-     */
     created: number;
-    /**
-     * Required `number` value serialized in the `createdAt` wire field.
-     */
     createdAt: number;
-    /**
-     * Optional array value serialized in the `entitlements` wire field.
-     */
     entitlements?: {
-      /**
-       * Required `string` value serialized in the `entitlement` wire field.
-       */
       entitlement: string;
       [key: string]: any;
     }[];
-    /**
-     * Optional enumerated value serialized in the `isOrgBackingTeamMembership` wire field.
-     */
     isOrgBackingTeamMembership?: boolean;
-    /**
-     * Optional object value serialized in the `joinedFrom` wire field.
-     */
     joinedFrom?: {
-      /**
-       * Optional `string` value serialized in the `commitId` wire field.
-       */
       commitId?: string;
-      /**
-       * Optional `number` value serialized in the `dsyncConnectedAt` wire field.
-       */
       dsyncConnectedAt?: number;
-      /**
-       * Optional `string` value serialized in the `dsyncUserId` wire field.
-       */
       dsyncUserId?: string;
-      /**
-       * Optional API value serialized in the `gitUserId` wire field.
-       */
       gitUserId?: string | number;
-      /**
-       * Optional `string` value serialized in the `gitUserLogin` wire field.
-       */
       gitUserLogin?: string;
-      /**
-       * Optional `string` value serialized in the `idpUserId` wire field.
-       */
       idpUserId?: string;
-      /**
-       * Required enumerated value serialized in the `origin` wire field.
-       */
       origin:
         | "account-update"
         | "bitbucket"
@@ -154,31 +106,13 @@ export interface TeamLimited {
         | "saml"
         | "teams"
         | (string & {});
-      /**
-       * Optional `string` value serialized in the `repoId` wire field.
-       */
       repoId?: string;
-      /**
-       * Optional `string` value serialized in the `repoPath` wire field.
-       */
       repoPath?: string;
-      /**
-       * Optional `number` value serialized in the `ssoConnectedAt` wire field.
-       */
       ssoConnectedAt?: number;
-      /**
-       * Optional `string` value serialized in the `ssoUserId` wire field.
-       */
       ssoUserId?: string;
       [key: string]: any;
     };
-    /**
-     * Optional `string` value serialized in the `organizationId` wire field.
-     */
     organizationId?: string;
-    /**
-     * Required enumerated value serialized in the `role` wire field.
-     */
     role:
       | "BILLING"
       | "CONTRIBUTOR"
@@ -189,13 +123,7 @@ export interface TeamLimited {
       | "VIEWER"
       | "VIEWER_FOR_PLUS"
       | (string & {});
-    /**
-     * Optional `string` value serialized in the `teamId` wire field.
-     */
     teamId?: string;
-    /**
-     * Optional array value serialized in the `teamPermissions` wire field.
-     */
     teamPermissions?: (
       | "AiGatewayBudgetManager"
       | "AiGatewayCredits"
@@ -218,9 +146,6 @@ export interface TeamLimited {
       | "WorkflowDecryptor"
       | (string & {})
     )[];
-    /**
-     * Optional array value serialized in the `teamRoles` wire field.
-     */
     teamRoles?: (
       | "BILLING"
       | "CONTRIBUTOR"
@@ -232,9 +157,6 @@ export interface TeamLimited {
       | "VIEWER_FOR_PLUS"
       | (string & {})
     )[];
-    /**
-     * Optional `string` value serialized in the `uid` wire field.
-     */
     uid?: string;
     [key: string]: any;
   };
@@ -304,9 +226,6 @@ export interface TeamLimited {
        * @example "OktaSAML"
        */
       type: string;
-      /**
-       * Required `string` value serialized in the `status` wire field.
-       */
       status: string;
       [key: string]: any;
     };

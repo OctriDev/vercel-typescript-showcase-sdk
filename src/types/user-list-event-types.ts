@@ -1521,17 +1521,8 @@ export const checkListEventType: ResponseCheck = (value, path) => {
  * Response returned by the List Event Types endpoint.
  */
 export interface ListEventTypesResponse {
-  /**
-   * Required array value serialized in the `categories` wire field.
-   */
   categories: {
-    /**
-     * Required `string` value serialized in the `label` wire field.
-     */
     label: string;
-    /**
-     * Required enumerated value serialized in the `name` wire field.
-     */
     name:
       | "account"
       | "ai"
@@ -1559,9 +1550,6 @@ export interface ListEventTypesResponse {
       | (string & {});
     [key: string]: any;
   }[];
-  /**
-   * Required array value serialized in the `types` wire field.
-   */
   types: ListEventType[];
   [key: string]: any;
 }

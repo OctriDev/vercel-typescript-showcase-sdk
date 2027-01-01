@@ -3,21 +3,9 @@
 
 import { type ResponseCheck, checkField, checkFirstFit, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `SearchVercelCiLogsInternalServerError` API schema.
- */
 export interface SearchVercelCiLogsInternalServerError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };
@@ -32,21 +20,9 @@ export const checkSearchVercelCiLogsInternalServerError: ResponseCheck = (value,
   });
 };
 
-/**
- * Typed representation of the `SearchVercelCiLogsPermissionDeniedError` API schema.
- */
 export interface SearchVercelCiLogsPermissionDeniedError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };
@@ -61,29 +37,11 @@ export const checkSearchVercelCiLogsPermissionDeniedError: ResponseCheck = (valu
   });
 };
 
-/**
- * Typed representation of the `SearchVercelCiLogsRateLimitError` API schema.
- */
 export interface SearchVercelCiLogsRateLimitError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
     name: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
-    /**
-     * Required `number` value serialized in the `limit` wire field.
-     */
     limit: number;
     [key: string]: any;
   };
@@ -141,21 +99,9 @@ export const checkSearchVercelCiLogsResponseInvocationsItemTasksItemConclusion: 
   }
 };
 
-/**
- * Typed representation of the `SearchVercelCiLogsUnauthorizedError` API schema.
- */
 export interface SearchVercelCiLogsUnauthorizedError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };

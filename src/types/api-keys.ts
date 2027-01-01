@@ -179,21 +179,9 @@ export const checkAPIKeyQuota: ResponseCheck = (value, path) => {
   ]);
 };
 
-/**
- * Typed representation of the `CreateApiKeysInternalServerError` API schema.
- */
 export interface CreateApiKeysInternalServerError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };
@@ -208,21 +196,9 @@ export const checkCreateApiKeysInternalServerError: ResponseCheck = (value, path
   });
 };
 
-/**
- * Typed representation of the `CreateApiKeysPermissionDeniedError` API schema.
- */
 export interface CreateApiKeysPermissionDeniedError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };
@@ -237,29 +213,11 @@ export const checkCreateApiKeysPermissionDeniedError: ResponseCheck = (value, pa
   });
 };
 
-/**
- * Typed representation of the `CreateApiKeysRateLimitError` API schema.
- */
 export interface CreateApiKeysRateLimitError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
     name: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
-    /**
-     * Required `number` value serialized in the `limit` wire field.
-     */
     limit: number;
     [key: string]: any;
   };
@@ -274,21 +232,9 @@ export const checkCreateApiKeysRateLimitError: ResponseCheck = (value, path) => 
   });
 };
 
-/**
- * Typed representation of the `CreateApiKeysUnauthorizedError` API schema.
- */
 export interface CreateApiKeysUnauthorizedError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };

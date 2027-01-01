@@ -96,7 +96,8 @@ export function listProjectsDomains(
         },
         config,
       }),
-    (_resp) => sdkDecode(_resp, () => checkResponse(_resp.data, checkListProjectsDomainsResponse)),
+    (response) =>
+      sdkDecode(response, () => checkResponse(response.data, checkListProjectsDomainsResponse)),
   );
 }
 
@@ -195,9 +196,9 @@ export function getProjectDomain(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["apexName", "name", "projectId", "verified"]);
           checkItems(value, path, "verification", (value, path) => {
             requireFields(value, path, ["domain", "reason", "type", "value"]);
@@ -278,7 +279,7 @@ export function updateProjectDomain(
 }> {
   return sdkPromise(
     async () => {
-      if (gitBranch != null) {
+      if (gitBranch !== undefined && gitBranch !== null) {
         validateLength("gitBranch", gitBranch, { max: 250 });
       }
 
@@ -330,9 +331,9 @@ export function updateProjectDomain(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["apexName", "name", "projectId", "verified"]);
           checkItems(value, path, "verification", (value, path) => {
             requireFields(value, path, ["domain", "reason", "type", "value"]);
@@ -386,7 +387,7 @@ export function removeProjectDomain(
         },
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -469,7 +470,7 @@ export function addProjectDomain(
 }> {
   return sdkPromise(
     async () => {
-      if (gitBranch != null) {
+      if (gitBranch !== undefined && gitBranch !== null) {
         validateLength("gitBranch", gitBranch, { max: 250 });
       }
 
@@ -523,9 +524,9 @@ export function addProjectDomain(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["apexName", "name", "projectId", "verified"]);
           checkItems(value, path, "verification", (value, path) => {
             requireFields(value, path, ["domain", "reason", "type", "value"]);
@@ -609,7 +610,7 @@ export function moveProjectDomain(
 }> {
   return sdkPromise(
     async () => {
-      if (gitBranch != null) {
+      if (gitBranch !== undefined && gitBranch !== null) {
         validateLength("gitBranch", gitBranch, { max: 250 });
       }
 
@@ -662,9 +663,9 @@ export function moveProjectDomain(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["apexName", "name", "projectId", "verified"]);
           checkItems(value, path, "verification", (value, path) => {
             requireFields(value, path, ["domain", "reason", "type", "value"]);
@@ -741,9 +742,9 @@ export function verifyProjectDomain(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["apexName", "name", "projectId", "verified"]);
         }),
       ),

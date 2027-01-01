@@ -138,7 +138,7 @@ export function getProjectMembers(
 > {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 100 });
       }
 
@@ -262,7 +262,7 @@ export function getProjectMembers(
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -301,15 +301,15 @@ export function addProjectMember(
 }> {
   return sdkPromise(
     async () => {
-      if (uid != null) {
+      if (uid !== undefined) {
         validateLength("uid", uid, { max: 256 });
       }
 
-      if (username != null) {
+      if (username !== undefined) {
         validateLength("username", username, { max: 256 });
       }
 
-      if (email != null) {
+      if (email !== undefined) {
         validateEmail("email", email);
       }
 
@@ -335,9 +335,9 @@ export function addProjectMember(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["id"]);
         }),
       ),
@@ -386,9 +386,9 @@ export function removeProjectMember(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["id"]);
         }),
       ),

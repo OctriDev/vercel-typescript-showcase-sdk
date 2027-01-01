@@ -107,9 +107,9 @@ export function getFlagSettings(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, [
             "enabled",
             "entities",
@@ -213,7 +213,7 @@ export function updateFlagSettings(
 }> {
   return sdkPromise(
     async () => {
-      if (entities != null) {
+      if (entities !== undefined) {
         validateItems("entities", entities, { max: 32 });
       }
 
@@ -268,9 +268,9 @@ export function updateFlagSettings(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, [
             "enabled",
             "entities",
@@ -368,7 +368,7 @@ export function listTeamFlagSettings(
 > {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 100 });
       }
 
@@ -429,6 +429,6 @@ export function listTeamFlagSettings(
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }

@@ -58,11 +58,11 @@ export function getByTeamSlugByProjectSlugByRepositoryNameTagsList(
         "^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$",
       );
 
-      if (n != null) {
+      if (n !== undefined) {
         validateRange("n", n, { min: 1, max: 1000 });
       }
 
-      if (last != null) {
+      if (last !== undefined) {
         validateLength("last", last, { max: 1024 });
       }
 
@@ -83,9 +83,9 @@ export function getByTeamSlugByProjectSlugByRepositoryNameTagsList(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["name", "tags"]);
         }),
       ),

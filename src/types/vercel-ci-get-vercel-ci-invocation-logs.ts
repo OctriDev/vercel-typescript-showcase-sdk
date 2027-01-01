@@ -3,21 +3,9 @@
 
 import { type ResponseCheck, checkField, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `GetVercelCiInvocationLogsInternalServerError` API schema.
- */
 export interface GetVercelCiInvocationLogsInternalServerError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };
@@ -32,21 +20,9 @@ export const checkGetVercelCiInvocationLogsInternalServerError: ResponseCheck = 
   });
 };
 
-/**
- * Typed representation of the `GetVercelCiInvocationLogsPermissionDeniedError` API schema.
- */
 export interface GetVercelCiInvocationLogsPermissionDeniedError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };
@@ -61,29 +37,11 @@ export const checkGetVercelCiInvocationLogsPermissionDeniedError: ResponseCheck 
   });
 };
 
-/**
- * Typed representation of the `GetVercelCiInvocationLogsRateLimitError` API schema.
- */
 export interface GetVercelCiInvocationLogsRateLimitError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
     name: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
-    /**
-     * Required `number` value serialized in the `limit` wire field.
-     */
     limit: number;
     [key: string]: any;
   };
@@ -98,21 +56,9 @@ export const checkGetVercelCiInvocationLogsRateLimitError: ResponseCheck = (valu
   });
 };
 
-/**
- * Typed representation of the `GetVercelCiInvocationLogsUnauthorizedError` API schema.
- */
 export interface GetVercelCiInvocationLogsUnauthorizedError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };

@@ -223,9 +223,6 @@ export function getProjects(
       }[]
     | null;
   createdAt?: number;
-  /**
-   * Typed representation of the `GetProjectsResponseCreator` API schema.
-   */
   creator?: GetProjectsResponseCreator;
   crons?: {
     definitions: {
@@ -483,9 +480,6 @@ export function getProjects(
     action: "accept" | "cancel" | "delete" | (string & {});
     dismissedAt: number;
     key: string;
-    /**
-     * Typed representation of the `GetProjectsResponseDismissedToastsItemValue` API schema.
-     */
     value: GetProjectsResponseDismissedToastsItemValue | null;
     [key: string]: any;
   }[];
@@ -496,9 +490,6 @@ export function getProjects(
   env?: {
     comment?: string;
     configurationId?: string | null;
-    /**
-     * Typed representation of the `GetProjectsResponseEnvItemContentHint` API schema.
-     */
     contentHint?: GetProjectsResponseEnvItemContentHint | null;
     createdAt?: number;
     createdBy?: string | null;
@@ -545,9 +536,6 @@ export function getProjects(
     vsmValue?: string;
     [key: string]: any;
   }[];
-  /**
-   * Typed representation of the `GetProjectsResponseExpiration` API schema.
-   */
   expiration?: GetProjectsResponseExpiration;
   features?: {
     webAnalytics?: boolean;
@@ -839,14 +827,8 @@ export function getProjects(
     withCache?: boolean;
     [key: string]: any;
   }[];
-  /**
-   * Typed representation of the `GetProjectsResponseLink` API schema.
-   */
   link?: GetProjectsResponseLink;
   live?: boolean;
-  /**
-   * Typed representation of the `GetProjectsResponseMicrofrontends` API schema.
-   */
   microfrontends?: GetProjectsResponseMicrofrontends;
   name: string;
   nodeVersion:
@@ -2681,9 +2663,6 @@ export function getProjects(
   transferredFromAccountId?: string;
   transferStartedAt?: number;
   transferToAccountId?: string;
-  /**
-   * Typed representation of the `GetProjectsResponseTrustedIps` API schema.
-   */
   trustedIps?: GetProjectsResponseTrustedIps | null;
   trustedSources?: {
     /**
@@ -2964,9 +2943,6 @@ export function getProjects(
             }[]
           | null;
         createdAt?: number;
-        /**
-         * Typed representation of the `GetProjectsResponseCreator` API schema.
-         */
         creator?: GetProjectsResponseCreator;
         crons?: {
           definitions: {
@@ -3224,9 +3200,6 @@ export function getProjects(
           action: "accept" | "cancel" | "delete" | (string & {});
           dismissedAt: number;
           key: string;
-          /**
-           * Typed representation of the `GetProjectsResponseDismissedToastsItemValue` API schema.
-           */
           value: GetProjectsResponseDismissedToastsItemValue | null;
           [key: string]: any;
         }[];
@@ -3237,9 +3210,6 @@ export function getProjects(
         env?: {
           comment?: string;
           configurationId?: string | null;
-          /**
-           * Typed representation of the `GetProjectsResponseEnvItemContentHint` API schema.
-           */
           contentHint?: GetProjectsResponseEnvItemContentHint | null;
           createdAt?: number;
           createdBy?: string | null;
@@ -3286,9 +3256,6 @@ export function getProjects(
           vsmValue?: string;
           [key: string]: any;
         }[];
-        /**
-         * Typed representation of the `GetProjectsResponseExpiration` API schema.
-         */
         expiration?: GetProjectsResponseExpiration;
         features?: {
           webAnalytics?: boolean;
@@ -3580,14 +3547,8 @@ export function getProjects(
           withCache?: boolean;
           [key: string]: any;
         }[];
-        /**
-         * Typed representation of the `GetProjectsResponseLink` API schema.
-         */
         link?: GetProjectsResponseLink;
         live?: boolean;
-        /**
-         * Typed representation of the `GetProjectsResponseMicrofrontends` API schema.
-         */
         microfrontends?: GetProjectsResponseMicrofrontends;
         name: string;
         nodeVersion:
@@ -5422,9 +5383,6 @@ export function getProjects(
         transferredFromAccountId?: string;
         transferStartedAt?: number;
         transferToAccountId?: string;
-        /**
-         * Typed representation of the `GetProjectsResponseTrustedIps` API schema.
-         */
         trustedIps?: GetProjectsResponseTrustedIps | null;
         trustedSources?: {
           /**
@@ -5557,12 +5515,12 @@ export function getProjects(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, [
                 "accountId",
                 "alias",
@@ -6156,9 +6114,6 @@ export function getProjects(
                 }[]
               | null;
             createdAt?: number;
-            /**
-             * Typed representation of the `GetProjectsResponseCreator` API schema.
-             */
             creator?: GetProjectsResponseCreator;
             crons?: {
               definitions: {
@@ -6416,9 +6371,6 @@ export function getProjects(
               action: "accept" | "cancel" | "delete" | (string & {});
               dismissedAt: number;
               key: string;
-              /**
-               * Typed representation of the `GetProjectsResponseDismissedToastsItemValue` API schema.
-               */
               value: GetProjectsResponseDismissedToastsItemValue | null;
               [key: string]: any;
             }[];
@@ -6429,9 +6381,6 @@ export function getProjects(
             env?: {
               comment?: string;
               configurationId?: string | null;
-              /**
-               * Typed representation of the `GetProjectsResponseEnvItemContentHint` API schema.
-               */
               contentHint?: GetProjectsResponseEnvItemContentHint | null;
               createdAt?: number;
               createdBy?: string | null;
@@ -6478,9 +6427,6 @@ export function getProjects(
               vsmValue?: string;
               [key: string]: any;
             }[];
-            /**
-             * Typed representation of the `GetProjectsResponseExpiration` API schema.
-             */
             expiration?: GetProjectsResponseExpiration;
             features?: {
               webAnalytics?: boolean;
@@ -6778,14 +6724,8 @@ export function getProjects(
               withCache?: boolean;
               [key: string]: any;
             }[];
-            /**
-             * Typed representation of the `GetProjectsResponseLink` API schema.
-             */
             link?: GetProjectsResponseLink;
             live?: boolean;
-            /**
-             * Typed representation of the `GetProjectsResponseMicrofrontends` API schema.
-             */
             microfrontends?: GetProjectsResponseMicrofrontends;
             name: string;
             nodeVersion:
@@ -8620,9 +8560,6 @@ export function getProjects(
             transferredFromAccountId?: string;
             transferStartedAt?: number;
             transferToAccountId?: string;
-            /**
-             * Typed representation of the `GetProjectsResponseTrustedIps` API schema.
-             */
             trustedIps?: GetProjectsResponseTrustedIps | null;
             trustedSources?: {
               /**

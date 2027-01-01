@@ -9,17 +9,11 @@ import { type ResponseCheck, checkEnum, requireFields } from "../response-checks
  * The registrant contact has not yet been verified. The contact must be verified by `verifyBy`, and a verification email is sent to `email`.
  */
 export interface ContactPendingVerification {
-  /**
-   * Required enumerated value serialized in the `verified` wire field.
-   */
   verified: boolean;
   /**
    * a string to be decoded into a Date
    */
   verifyBy: DateFromString;
-  /**
-   * Required `string` value serialized in the `email` wire field.
-   */
   email: string;
 }
 
@@ -33,9 +27,6 @@ export const checkContactPendingVerification: ResponseCheck = (value, path) => {
  * The registrant contact has been verified.
  */
 export interface ContactVerified {
-  /**
-   * Required enumerated value serialized in the `verified` wire field.
-   */
   verified: boolean;
 }
 
