@@ -62,7 +62,9 @@ export function getDomainContactVerification(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () => checkResponse(_resp.data, checkGetDomainContactVerificationResponse)),
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, checkGetDomainContactVerificationResponse),
+      ),
   );
 }

@@ -539,15 +539,15 @@ export function createFlag(
     async () => {
       validatePattern("slug", slug, "^[a-zA-Z0-9_-]{1,512}$");
 
-      if (seed != null) {
+      if (seed !== undefined) {
         validateRange("seed", seed, { min: 0, max: 100000 });
       }
 
-      if (maintainerIds != null) {
+      if (maintainerIds !== undefined) {
         validateItems("maintainerIds", maintainerIds, { max: 5 });
       }
 
-      if (tags != null) {
+      if (tags !== undefined) {
         validateItems("tags", tags, { max: 20 });
       }
 
@@ -790,9 +790,9 @@ export function createFlag(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, [
             "createdAt",
             "createdBy",

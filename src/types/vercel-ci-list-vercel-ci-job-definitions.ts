@@ -3,21 +3,9 @@
 
 import { type ResponseCheck, checkField, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `ListVercelCiJobDefinitionsInternalServerError` API schema.
- */
 export interface ListVercelCiJobDefinitionsInternalServerError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };
@@ -32,21 +20,9 @@ export const checkListVercelCiJobDefinitionsInternalServerError: ResponseCheck =
   });
 };
 
-/**
- * Typed representation of the `ListVercelCiJobDefinitionsPermissionDeniedError` API schema.
- */
 export interface ListVercelCiJobDefinitionsPermissionDeniedError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };
@@ -64,29 +40,11 @@ export const checkListVercelCiJobDefinitionsPermissionDeniedError: ResponseCheck
   });
 };
 
-/**
- * Typed representation of the `ListVercelCiJobDefinitionsRateLimitError` API schema.
- */
 export interface ListVercelCiJobDefinitionsRateLimitError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
     name: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
-    /**
-     * Required `number` value serialized in the `limit` wire field.
-     */
     limit: number;
     [key: string]: any;
   };
@@ -101,21 +59,9 @@ export const checkListVercelCiJobDefinitionsRateLimitError: ResponseCheck = (val
   });
 };
 
-/**
- * Typed representation of the `ListVercelCiJobDefinitionsUnauthorizedError` API schema.
- */
 export interface ListVercelCiJobDefinitionsUnauthorizedError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };

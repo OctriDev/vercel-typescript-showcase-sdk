@@ -212,12 +212,12 @@ export function getKmsIssuer(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, [
                 "algorithm",
                 "createdAt",
@@ -517,12 +517,12 @@ export function updateKmsIssuer(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, [
                 "algorithm",
                 "createdAt",
@@ -731,8 +731,8 @@ export function createKmsIssuerPolicy(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () => checkResponse(_resp.data, checkCreateKmsIssuerPolicyResponse)),
+    (response) =>
+      sdkDecode(response, () => checkResponse(response.data, checkCreateKmsIssuerPolicyResponse)),
   );
 }
 
@@ -779,7 +779,7 @@ export function updateKmsIssuerPolicy(
 ): SdkPromise<UpdateKmsIssuerPolicyResponse> {
   return sdkPromise(
     async () => {
-      if (environments != null) {
+      if (environments !== undefined) {
         validateItems("environments", environments, { min: 1 });
       }
 
@@ -800,8 +800,8 @@ export function updateKmsIssuerPolicy(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () => checkResponse(_resp.data, checkUpdateKmsIssuerPolicyResponse)),
+    (response) =>
+      sdkDecode(response, () => checkResponse(response.data, checkUpdateKmsIssuerPolicyResponse)),
   );
 }
 

@@ -185,9 +185,9 @@ export function requestAccessToTeam(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["confirmed", "teamName", "teamSlug"]);
           nullWhenMissing(value, ["bitbucket", "github", "gitlab"]);
           checkField(value, path, "joinedFrom", (value, path) => {
@@ -391,9 +391,9 @@ export function getTeamAccessRequest(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, [
             "accessRequestedAt",
             "confirmed",

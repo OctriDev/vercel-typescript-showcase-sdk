@@ -9,17 +9,8 @@ export type TldName = string;
  * The TLD is not currently supported.
  */
 export interface TldNotSupported {
-  /**
-   * Required enumerated value serialized in the `status` wire field.
-   */
   status: number;
-  /**
-   * Required enumerated value serialized in the `code` wire field.
-   */
   code: "tld_not_supported" | (string & {});
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
 }
 

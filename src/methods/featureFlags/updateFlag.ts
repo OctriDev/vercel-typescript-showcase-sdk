@@ -548,15 +548,15 @@ export function updateFlag(
 }> {
   return sdkPromise(
     async () => {
-      if (seed != null) {
+      if (seed !== undefined) {
         validateRange("seed", seed, { min: 0, max: 100000 });
       }
 
-      if (maintainerIds != null) {
+      if (maintainerIds !== undefined) {
         validateItems("maintainerIds", maintainerIds, { max: 5 });
       }
 
-      if (tags != null) {
+      if (tags !== undefined) {
         validateItems("tags", tags, { max: 20 });
       }
 
@@ -801,9 +801,9 @@ export function updateFlag(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, [
             "createdAt",
             "createdBy",

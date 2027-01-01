@@ -94,9 +94,6 @@ export function getSharedEnvVar(
    * The last editor full name or username.
    */
   lastEditedByDisplayName?: string;
-  /**
-   * Typed representation of the `GetSharedEnvVarResponseLastEditedByPrincipal` API schema.
-   */
   lastEditedByPrincipal?: GetSharedEnvVarResponseLastEditedByPrincipal;
   /**
    * The unique identifier of the owner (team) the Shared Env Var was created for.
@@ -205,9 +202,6 @@ export function getSharedEnvVar(
          * The last editor full name or username.
          */
         lastEditedByDisplayName?: string;
-        /**
-         * Typed representation of the `GetSharedEnvVarResponseLastEditedByPrincipal` API schema.
-         */
         lastEditedByPrincipal?: GetSharedEnvVarResponseLastEditedByPrincipal;
         /**
          * The unique identifier of the owner (team) the Shared Env Var was created for.
@@ -262,9 +256,9 @@ export function getSharedEnvVar(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           checkField(
             value,
             path,
@@ -320,9 +314,9 @@ export function unlinkSharedEnvVariable(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["id"]);
         }),
       ),

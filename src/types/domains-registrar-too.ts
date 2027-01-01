@@ -7,17 +7,8 @@ import { type ResponseCheck, checkField, requireFields } from "../response-check
  * The number of domains in the order is too high.
  */
 export interface TooManyDomains {
-  /**
-   * Required enumerated value serialized in the `status` wire field.
-   */
   status: number;
-  /**
-   * Required enumerated value serialized in the `code` wire field.
-   */
   code: "too_many_domains" | (string & {});
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
 }
 
@@ -26,50 +17,17 @@ export const checkTooManyDomains: ResponseCheck = (value, path) => {
   requireFields(value, path, ["status", "code", "message"]);
 };
 
-/**
- * Typed representation of the `TooManyRequests` API schema.
- */
 export interface TooManyRequests {
-  /**
-   * Required enumerated value serialized in the `status` wire field.
-   */
   status: number;
-  /**
-   * Required enumerated value serialized in the `code` wire field.
-   */
   code: "too_many_requests" | (string & {});
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
-  /**
-   * Required object value serialized in the `retryAfter` wire field.
-   */
   retryAfter: {
-    /**
-     * Required `number` value serialized in the `value` wire field.
-     */
     value: number;
-    /**
-     * Required `string` value serialized in the `str` wire field.
-     */
     str: string;
   };
-  /**
-   * Required object value serialized in the `limit` wire field.
-   */
   limit: {
-    /**
-     * Required `number` value serialized in the `total` wire field.
-     */
     total: number;
-    /**
-     * Required `number` value serialized in the `remaining` wire field.
-     */
     remaining: number;
-    /**
-     * Required `number` value serialized in the `reset` wire field.
-     */
     reset: number;
   };
 }

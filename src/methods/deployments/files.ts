@@ -65,11 +65,11 @@ export function uploadFile(
 > {
   return sdkPromise(
     async () => {
-      if (xVercelDigest != null) {
+      if (xVercelDigest !== undefined) {
         validateLength("x-vercel-digest", xVercelDigest, { max: 40 });
       }
 
-      if (xNowDigest != null) {
+      if (xNowDigest !== undefined) {
         validateLength("x-now-digest", xNowDigest, { max: 40 });
       }
 
@@ -107,9 +107,9 @@ export function uploadFile(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           if (typeof value === "object") {
             checkFirstFit(value, path, [
               (value, path) => {
@@ -162,14 +162,14 @@ export function listDeploymentFiles(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
-        sdkDecode(_resp, () =>
-          checkResponse(_resp.data, (value, path) => {
+        sdkDecode(response, () =>
+          checkResponse(response.data, (value, path) => {
             checkEach(value, path, checkFileTree);
           }),
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -213,6 +213,6 @@ export function getDeploymentFileContents(
         },
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }

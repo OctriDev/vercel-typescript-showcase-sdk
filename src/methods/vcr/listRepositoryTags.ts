@@ -57,7 +57,7 @@ function _listRepositoryTags(
     async () => {
       validateLength("idOrName", idOrName, { max: 255 });
 
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 100 });
       }
 
@@ -96,9 +96,9 @@ function _listRepositoryTags(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["tags"]);
           checkItems(value, path, "tags", (value, path) => {
             requireFields(value, path, [
@@ -155,8 +155,8 @@ export async function* listRepositoryTags(
     const _items = _page.tags ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextCursor;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextCursor ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -206,10 +206,10 @@ export async function* listRepositoryTagsPages(
     const _page = await _listRepositoryTags(config, { ...params, cursor: _cursor }, requestOptions);
     const _items = _page.tags ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextCursor;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextCursor ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -271,9 +271,9 @@ export function getRepositoryTag(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["tag"]);
           checkField(value, path, "tag", checkVcrTag);
         }),
@@ -342,9 +342,9 @@ export function getRepositoryImage(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["image"]);
           checkField(value, path, "image", checkVcrImageDetail);
         }),
@@ -399,6 +399,6 @@ export function deleteRepositoryImage(
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }

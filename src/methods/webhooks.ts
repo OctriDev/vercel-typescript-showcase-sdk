@@ -320,7 +320,7 @@ export function createWebhook(
 
       validateItems("events", events, { min: 1 });
 
-      if (projectIds != null) {
+      if (projectIds !== undefined) {
         validateItems("projectIds", projectIds, { min: 1, max: 50 });
       }
 
@@ -505,9 +505,9 @@ export function createWebhook(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, [
             "createdAt",
             "events",
@@ -949,7 +949,7 @@ export function getWebhooks(
 > {
   return sdkPromise(
     async () => {
-      if (projectId != null) {
+      if (projectId !== undefined) {
         validatePattern("projectId", projectId, "^[a-zA-z0-9_]+$");
       }
 
@@ -1371,9 +1371,9 @@ export function getWebhooks(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           if (Array.isArray(value)) {
             checkFirstFit(value, path, [
               (value, path) => {
@@ -1764,9 +1764,9 @@ export function getWebhook(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["createdAt", "events", "id", "ownerId", "updatedAt", "url"]);
         }),
       ),

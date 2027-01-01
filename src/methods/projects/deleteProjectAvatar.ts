@@ -226,9 +226,6 @@ export function deleteProjectAvatar(
       }[]
     | null;
   createdAt?: number;
-  /**
-   * Typed representation of the `DeleteProjectAvatarResponseCreator` API schema.
-   */
   creator?: DeleteProjectAvatarResponseCreator;
   crons?: {
     definitions: {
@@ -486,9 +483,6 @@ export function deleteProjectAvatar(
     action: "accept" | "cancel" | "delete" | (string & {});
     dismissedAt: number;
     key: string;
-    /**
-     * Typed representation of the `DeleteProjectAvatarResponseDismissedToastsItemValue` API schema.
-     */
     value: DeleteProjectAvatarResponseDismissedToastsItemValue | null;
     [key: string]: any;
   }[];
@@ -499,9 +493,6 @@ export function deleteProjectAvatar(
   env?: {
     comment?: string;
     configurationId?: string | null;
-    /**
-     * Typed representation of the `DeleteProjectAvatarResponseEnvItemContentHint` API schema.
-     */
     contentHint?: DeleteProjectAvatarResponseEnvItemContentHint | null;
     createdAt?: number;
     createdBy?: string | null;
@@ -548,9 +539,6 @@ export function deleteProjectAvatar(
     vsmValue?: string;
     [key: string]: any;
   }[];
-  /**
-   * Typed representation of the `DeleteProjectAvatarResponseExpiration` API schema.
-   */
   expiration?: DeleteProjectAvatarResponseExpiration;
   features?: {
     webAnalytics?: boolean;
@@ -826,14 +814,8 @@ export function deleteProjectAvatar(
     withCache?: boolean;
     [key: string]: any;
   }[];
-  /**
-   * Typed representation of the `DeleteProjectAvatarResponseLink` API schema.
-   */
   link?: DeleteProjectAvatarResponseLink;
   live?: boolean;
-  /**
-   * Typed representation of the `DeleteProjectAvatarResponseMicrofrontends` API schema.
-   */
   microfrontends?: DeleteProjectAvatarResponseMicrofrontends;
   name: string;
   nodeVersion:
@@ -2668,9 +2650,6 @@ export function deleteProjectAvatar(
   transferredFromAccountId?: string;
   transferStartedAt?: number;
   transferToAccountId?: string;
-  /**
-   * Typed representation of the `DeleteProjectAvatarResponseTrustedIps` API schema.
-   */
   trustedIps?: DeleteProjectAvatarResponseTrustedIps | null;
   trustedSources?: {
     /**
@@ -2951,9 +2930,6 @@ export function deleteProjectAvatar(
             }[]
           | null;
         createdAt?: number;
-        /**
-         * Typed representation of the `DeleteProjectAvatarResponseCreator` API schema.
-         */
         creator?: DeleteProjectAvatarResponseCreator;
         crons?: {
           definitions: {
@@ -3211,9 +3187,6 @@ export function deleteProjectAvatar(
           action: "accept" | "cancel" | "delete" | (string & {});
           dismissedAt: number;
           key: string;
-          /**
-           * Typed representation of the `DeleteProjectAvatarResponseDismissedToastsItemValue` API schema.
-           */
           value: DeleteProjectAvatarResponseDismissedToastsItemValue | null;
           [key: string]: any;
         }[];
@@ -3224,9 +3197,6 @@ export function deleteProjectAvatar(
         env?: {
           comment?: string;
           configurationId?: string | null;
-          /**
-           * Typed representation of the `DeleteProjectAvatarResponseEnvItemContentHint` API schema.
-           */
           contentHint?: DeleteProjectAvatarResponseEnvItemContentHint | null;
           createdAt?: number;
           createdBy?: string | null;
@@ -3273,9 +3243,6 @@ export function deleteProjectAvatar(
           vsmValue?: string;
           [key: string]: any;
         }[];
-        /**
-         * Typed representation of the `DeleteProjectAvatarResponseExpiration` API schema.
-         */
         expiration?: DeleteProjectAvatarResponseExpiration;
         features?: {
           webAnalytics?: boolean;
@@ -3551,14 +3518,8 @@ export function deleteProjectAvatar(
           withCache?: boolean;
           [key: string]: any;
         }[];
-        /**
-         * Typed representation of the `DeleteProjectAvatarResponseLink` API schema.
-         */
         link?: DeleteProjectAvatarResponseLink;
         live?: boolean;
-        /**
-         * Typed representation of the `DeleteProjectAvatarResponseMicrofrontends` API schema.
-         */
         microfrontends?: DeleteProjectAvatarResponseMicrofrontends;
         name: string;
         nodeVersion:
@@ -5393,9 +5354,6 @@ export function deleteProjectAvatar(
         transferredFromAccountId?: string;
         transferStartedAt?: number;
         transferToAccountId?: string;
-        /**
-         * Typed representation of the `DeleteProjectAvatarResponseTrustedIps` API schema.
-         */
         trustedIps?: DeleteProjectAvatarResponseTrustedIps | null;
         trustedSources?: {
           /**
@@ -5528,12 +5486,12 @@ export function deleteProjectAvatar(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, [
                 "accountId",
                 "alias",
@@ -6141,9 +6099,6 @@ export function deleteProjectAvatar(
                 }[]
               | null;
             createdAt?: number;
-            /**
-             * Typed representation of the `DeleteProjectAvatarResponseCreator` API schema.
-             */
             creator?: DeleteProjectAvatarResponseCreator;
             crons?: {
               definitions: {
@@ -6401,9 +6356,6 @@ export function deleteProjectAvatar(
               action: "accept" | "cancel" | "delete" | (string & {});
               dismissedAt: number;
               key: string;
-              /**
-               * Typed representation of the `DeleteProjectAvatarResponseDismissedToastsItemValue` API schema.
-               */
               value: DeleteProjectAvatarResponseDismissedToastsItemValue | null;
               [key: string]: any;
             }[];
@@ -6414,9 +6366,6 @@ export function deleteProjectAvatar(
             env?: {
               comment?: string;
               configurationId?: string | null;
-              /**
-               * Typed representation of the `DeleteProjectAvatarResponseEnvItemContentHint` API schema.
-               */
               contentHint?: DeleteProjectAvatarResponseEnvItemContentHint | null;
               createdAt?: number;
               createdBy?: string | null;
@@ -6463,9 +6412,6 @@ export function deleteProjectAvatar(
               vsmValue?: string;
               [key: string]: any;
             }[];
-            /**
-             * Typed representation of the `DeleteProjectAvatarResponseExpiration` API schema.
-             */
             expiration?: DeleteProjectAvatarResponseExpiration;
             features?: {
               webAnalytics?: boolean;
@@ -6747,14 +6693,8 @@ export function deleteProjectAvatar(
               withCache?: boolean;
               [key: string]: any;
             }[];
-            /**
-             * Typed representation of the `DeleteProjectAvatarResponseLink` API schema.
-             */
             link?: DeleteProjectAvatarResponseLink;
             live?: boolean;
-            /**
-             * Typed representation of the `DeleteProjectAvatarResponseMicrofrontends` API schema.
-             */
             microfrontends?: DeleteProjectAvatarResponseMicrofrontends;
             name: string;
             nodeVersion:
@@ -8589,9 +8529,6 @@ export function deleteProjectAvatar(
             transferredFromAccountId?: string;
             transferStartedAt?: number;
             transferToAccountId?: string;
-            /**
-             * Typed representation of the `DeleteProjectAvatarResponseTrustedIps` API schema.
-             */
             trustedIps?: DeleteProjectAvatarResponseTrustedIps | null;
             trustedSources?: {
               /**

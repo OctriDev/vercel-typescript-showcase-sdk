@@ -1978,12 +1978,12 @@ export function getSecurityFirewallConfig(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["versions"]);
               nullWhenMissing(value, ["active", "draft"]);
               checkField(value, path, "active", (value, path) => {

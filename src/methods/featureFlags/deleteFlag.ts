@@ -130,19 +130,19 @@ export function listTeamFlagsV2(
 }> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 100 });
       }
 
-      if (search != null) {
+      if (search !== undefined) {
         validateLength("search", search, { max: 256 });
       }
 
-      if (createdBy != null) {
+      if (createdBy !== undefined) {
         validateLength("createdBy", createdBy, { max: 256 });
       }
 
-      if (maintainerIds != null) {
+      if (maintainerIds !== undefined) {
         validateItems("maintainerIds", maintainerIds, { max: 25 });
       }
 
@@ -179,9 +179,9 @@ export function listTeamFlagsV2(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["data", "pagination"]);
           checkField(value, path, "pagination", (value) => {
             nullWhenMissing(value, ["next"]);
@@ -238,11 +238,11 @@ export function listTeamFlags(
 }> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 100 });
       }
 
-      if (search != null) {
+      if (search !== undefined) {
         validateLength("search", search, { max: 256 });
       }
 
@@ -272,9 +272,9 @@ export function listTeamFlags(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["data", "pagination"]);
           checkItems(value, path, "data", checkFlag);
           checkField(value, path, "pagination", (value) => {
@@ -354,9 +354,9 @@ export function getDeploymentFeatureFlags(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["flags"]);
           nullWhenMissing(value, ["status"]);
           checkField(value, path, "status", (value, path) => {

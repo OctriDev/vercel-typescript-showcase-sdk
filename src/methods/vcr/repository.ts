@@ -86,9 +86,9 @@ export function createRepository(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["repository"]);
           checkField(value, path, "repository", checkVcrRepository);
         }),
@@ -111,11 +111,11 @@ function _listRepositories(
 ): SdkPromise<SdkResource<VcrRepositoryList>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 1000 });
       }
 
-      if (cursor != null) {
+      if (cursor !== undefined) {
         validateLength("cursor", cursor, { max: 1024 });
       }
 
@@ -135,10 +135,10 @@ function _listRepositories(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkVcrRepositoryList)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkVcrRepositoryList)),
+        response.data,
       ),
   );
 }
@@ -167,8 +167,8 @@ export async function* listRepositories(
     const _items = _page.repositories ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextCursor;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextCursor ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -183,10 +183,10 @@ export async function* listRepositoriesPages(
     const _page = await _listRepositories(config, { ...params, cursor: _cursor }, requestOptions);
     const _items = _page.repositories ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextCursor;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextCursor ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -244,9 +244,9 @@ export function getRepository(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["repository"]);
           checkField(value, path, "repository", checkVcrRepository);
         }),
@@ -298,7 +298,7 @@ export function deleteRepository(
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -321,11 +321,11 @@ function _listRepositoryImages(
     async () => {
       validateLength("idOrName", idOrName, { max: 255 });
 
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 100 });
       }
 
-      if (cursor != null) {
+      if (cursor !== undefined) {
         validateLength("cursor", cursor, { max: 1024 });
       }
 
@@ -346,10 +346,10 @@ function _listRepositoryImages(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkVcrImageList)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkVcrImageList)),
+        response.data,
       ),
   );
 }
@@ -382,8 +382,8 @@ export async function* listRepositoryImages(
     const _items = _page.images ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextCursor;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextCursor ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -402,10 +402,10 @@ export async function* listRepositoryImagesPages(
     );
     const _items = _page.images ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextCursor;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextCursor ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -448,12 +448,12 @@ export function addRepositoryPermission(
     async () => {
       validateLength("idOrName", idOrName, { max: 255 });
 
-      if (teamId_2 != null) {
+      if (teamId_2 !== undefined) {
         validateLength("teamId", teamId_2, { max: 64 });
         validatePattern("teamId", teamId_2, "^team_[a-zA-Z0-9]+$");
       }
 
-      if (teamSlug != null) {
+      if (teamSlug !== undefined) {
         validateLength("teamSlug", teamSlug, { max: 64 });
         validatePattern("teamSlug", teamSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$");
       }
@@ -482,9 +482,9 @@ export function addRepositoryPermission(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["permission"]);
           checkField(value, path, "permission", checkVcrRepositoryPermission);
         }),
@@ -524,12 +524,12 @@ export function removeRepositoryPermission(
     async () => {
       validateLength("idOrName", idOrName, { max: 255 });
 
-      if (teamId_2 != null) {
+      if (teamId_2 !== undefined) {
         validateLength("teamId", teamId_2, { max: 64 });
         validatePattern("teamId", teamId_2, "^team_[a-zA-Z0-9]+$");
       }
 
-      if (teamSlug != null) {
+      if (teamSlug !== undefined) {
         validateLength("teamSlug", teamSlug, { max: 64 });
         validatePattern("teamSlug", teamSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$");
       }
@@ -574,11 +574,11 @@ function _listRepositoryPermissions(
     async () => {
       validateLength("idOrName", idOrName, { max: 255 });
 
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 100 });
       }
 
-      if (cursor != null) {
+      if (cursor !== undefined) {
         validateLength("cursor", cursor, { max: 1024 });
       }
 
@@ -598,10 +598,10 @@ function _listRepositoryPermissions(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkVcrRepositoryPermissionList)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkVcrRepositoryPermissionList)),
+        response.data,
       ),
   );
 }
@@ -633,8 +633,8 @@ export async function* listRepositoryPermissions(
     const _items = _page.permissions ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextCursor;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextCursor ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -653,10 +653,10 @@ export async function* listRepositoryPermissionsPages(
     );
     const _items = _page.permissions ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextCursor;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextCursor ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }

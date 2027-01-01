@@ -255,9 +255,6 @@ export function updateMicrofrontends(
       }[]
     | null;
   createdAt?: number;
-  /**
-   * Typed representation of the `UpdateMicrofrontendsResponseCreator` API schema.
-   */
   creator?: UpdateMicrofrontendsResponseCreator;
   crons?: {
     definitions: {
@@ -515,9 +512,6 @@ export function updateMicrofrontends(
     action: "accept" | "cancel" | "delete" | (string & {});
     dismissedAt: number;
     key: string;
-    /**
-     * Typed representation of the `UpdateMicrofrontendsResponseDismissedToastsItemValue` API schema.
-     */
     value: UpdateMicrofrontendsResponseDismissedToastsItemValue | null;
     [key: string]: any;
   }[];
@@ -528,9 +522,6 @@ export function updateMicrofrontends(
   env?: {
     comment?: string;
     configurationId?: string | null;
-    /**
-     * Typed representation of the `UpdateMicrofrontendsResponseEnvItemContentHint` API schema.
-     */
     contentHint?: UpdateMicrofrontendsResponseEnvItemContentHint | null;
     createdAt?: number;
     createdBy?: string | null;
@@ -577,9 +568,6 @@ export function updateMicrofrontends(
     vsmValue?: string;
     [key: string]: any;
   }[];
-  /**
-   * Typed representation of the `UpdateMicrofrontendsResponseExpiration` API schema.
-   */
   expiration?: UpdateMicrofrontendsResponseExpiration;
   features?: {
     webAnalytics?: boolean;
@@ -855,14 +843,8 @@ export function updateMicrofrontends(
     withCache?: boolean;
     [key: string]: any;
   }[];
-  /**
-   * Typed representation of the `UpdateMicrofrontendsResponseLink` API schema.
-   */
   link?: UpdateMicrofrontendsResponseLink;
   live?: boolean;
-  /**
-   * Typed representation of the `UpdateMicrofrontendsResponseMicrofrontends` API schema.
-   */
   microfrontends?: UpdateMicrofrontendsResponseMicrofrontends;
   name: string;
   nodeVersion:
@@ -2697,9 +2679,6 @@ export function updateMicrofrontends(
   transferredFromAccountId?: string;
   transferStartedAt?: number;
   transferToAccountId?: string;
-  /**
-   * Typed representation of the `UpdateMicrofrontendsResponseTrustedIps` API schema.
-   */
   trustedIps?: UpdateMicrofrontendsResponseTrustedIps | null;
   trustedSources?: {
     /**
@@ -2980,9 +2959,6 @@ export function updateMicrofrontends(
             }[]
           | null;
         createdAt?: number;
-        /**
-         * Typed representation of the `UpdateMicrofrontendsResponseCreator` API schema.
-         */
         creator?: UpdateMicrofrontendsResponseCreator;
         crons?: {
           definitions: {
@@ -3240,9 +3216,6 @@ export function updateMicrofrontends(
           action: "accept" | "cancel" | "delete" | (string & {});
           dismissedAt: number;
           key: string;
-          /**
-           * Typed representation of the `UpdateMicrofrontendsResponseDismissedToastsItemValue` API schema.
-           */
           value: UpdateMicrofrontendsResponseDismissedToastsItemValue | null;
           [key: string]: any;
         }[];
@@ -3253,9 +3226,6 @@ export function updateMicrofrontends(
         env?: {
           comment?: string;
           configurationId?: string | null;
-          /**
-           * Typed representation of the `UpdateMicrofrontendsResponseEnvItemContentHint` API schema.
-           */
           contentHint?: UpdateMicrofrontendsResponseEnvItemContentHint | null;
           createdAt?: number;
           createdBy?: string | null;
@@ -3302,9 +3272,6 @@ export function updateMicrofrontends(
           vsmValue?: string;
           [key: string]: any;
         }[];
-        /**
-         * Typed representation of the `UpdateMicrofrontendsResponseExpiration` API schema.
-         */
         expiration?: UpdateMicrofrontendsResponseExpiration;
         features?: {
           webAnalytics?: boolean;
@@ -3580,14 +3547,8 @@ export function updateMicrofrontends(
           withCache?: boolean;
           [key: string]: any;
         }[];
-        /**
-         * Typed representation of the `UpdateMicrofrontendsResponseLink` API schema.
-         */
         link?: UpdateMicrofrontendsResponseLink;
         live?: boolean;
-        /**
-         * Typed representation of the `UpdateMicrofrontendsResponseMicrofrontends` API schema.
-         */
         microfrontends?: UpdateMicrofrontendsResponseMicrofrontends;
         name: string;
         nodeVersion:
@@ -5422,9 +5383,6 @@ export function updateMicrofrontends(
         transferredFromAccountId?: string;
         transferStartedAt?: number;
         transferToAccountId?: string;
-        /**
-         * Typed representation of the `UpdateMicrofrontendsResponseTrustedIps` API schema.
-         */
         trustedIps?: UpdateMicrofrontendsResponseTrustedIps | null;
         trustedSources?: {
           /**
@@ -5566,12 +5524,12 @@ export function updateMicrofrontends(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, [
                 "accountId",
                 "alias",
@@ -6179,9 +6137,6 @@ export function updateMicrofrontends(
                 }[]
               | null;
             createdAt?: number;
-            /**
-             * Typed representation of the `UpdateMicrofrontendsResponseCreator` API schema.
-             */
             creator?: UpdateMicrofrontendsResponseCreator;
             crons?: {
               definitions: {
@@ -6439,9 +6394,6 @@ export function updateMicrofrontends(
               action: "accept" | "cancel" | "delete" | (string & {});
               dismissedAt: number;
               key: string;
-              /**
-               * Typed representation of the `UpdateMicrofrontendsResponseDismissedToastsItemValue` API schema.
-               */
               value: UpdateMicrofrontendsResponseDismissedToastsItemValue | null;
               [key: string]: any;
             }[];
@@ -6452,9 +6404,6 @@ export function updateMicrofrontends(
             env?: {
               comment?: string;
               configurationId?: string | null;
-              /**
-               * Typed representation of the `UpdateMicrofrontendsResponseEnvItemContentHint` API schema.
-               */
               contentHint?: UpdateMicrofrontendsResponseEnvItemContentHint | null;
               createdAt?: number;
               createdBy?: string | null;
@@ -6501,9 +6450,6 @@ export function updateMicrofrontends(
               vsmValue?: string;
               [key: string]: any;
             }[];
-            /**
-             * Typed representation of the `UpdateMicrofrontendsResponseExpiration` API schema.
-             */
             expiration?: UpdateMicrofrontendsResponseExpiration;
             features?: {
               webAnalytics?: boolean;
@@ -6785,14 +6731,8 @@ export function updateMicrofrontends(
               withCache?: boolean;
               [key: string]: any;
             }[];
-            /**
-             * Typed representation of the `UpdateMicrofrontendsResponseLink` API schema.
-             */
             link?: UpdateMicrofrontendsResponseLink;
             live?: boolean;
-            /**
-             * Typed representation of the `UpdateMicrofrontendsResponseMicrofrontends` API schema.
-             */
             microfrontends?: UpdateMicrofrontendsResponseMicrofrontends;
             name: string;
             nodeVersion:
@@ -8627,9 +8567,6 @@ export function updateMicrofrontends(
             transferredFromAccountId?: string;
             transferStartedAt?: number;
             transferToAccountId?: string;
-            /**
-             * Typed representation of the `UpdateMicrofrontendsResponseTrustedIps` API schema.
-             */
             trustedIps?: UpdateMicrofrontendsResponseTrustedIps | null;
             trustedSources?: {
               /**

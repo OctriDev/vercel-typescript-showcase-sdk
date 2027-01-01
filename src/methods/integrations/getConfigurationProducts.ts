@@ -1949,12 +1949,12 @@ export function getConfigurationProducts(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["configuration", "integration", "products"]);
               checkField(value, path, "configuration", (value, path) => {
                 requireFields(value, path, ["id"]);

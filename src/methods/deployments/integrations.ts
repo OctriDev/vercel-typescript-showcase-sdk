@@ -40,7 +40,7 @@ export function updateIntegrationDeploymentAction(
 ): SdkPromise<void> {
   return sdkPromise(
     async () => {
-      if (statusUrl != null) {
+      if (statusUrl !== undefined) {
         validatePattern("statusUrl", statusUrl, "^https?://|^sso:");
         validateUri("statusUrl", statusUrl);
       }

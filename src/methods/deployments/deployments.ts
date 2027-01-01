@@ -65,12 +65,12 @@ export function getDeployment(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, checkGetDeploymentResponse),
+            checkResponse(response.data, checkGetDeploymentResponse),
             "GetDeploymentResponse",
           ) as GetDeploymentResponse,
       ),
@@ -398,7 +398,7 @@ export function createDeployment(
 ): SdkPromise<CreateDeploymentResponse> {
   return sdkPromise(
     async () => {
-      if (gitAccessToken != null) {
+      if (gitAccessToken !== undefined) {
         validateLength("gitAccessToken", gitAccessToken, { max: 1024 });
       }
 
@@ -438,12 +438,12 @@ export function createDeployment(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, checkCreateDeploymentResponse),
+            checkResponse(response.data, checkCreateDeploymentResponse),
             "CreateDeploymentResponse",
           ) as CreateDeploymentResponse,
       ),

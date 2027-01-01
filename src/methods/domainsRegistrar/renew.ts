@@ -158,12 +158,12 @@ export function renewDomain(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["orderId", "_links"]);
               checkField(value, path, "_links", (value, path) => {
                 checkOtherFields(value, path, (value, path) => {

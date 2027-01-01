@@ -94,9 +94,9 @@ export function createVercelCiTaskAnalysis(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["analysisId", "status"]);
         }),
       ),
@@ -160,9 +160,9 @@ export function getVercelCiTaskAnalysis(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["analysisId", "status"]);
         }),
       ),
@@ -234,9 +234,9 @@ export function createVercelCiTaskConfigurationPullRequest(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["url", "changedTaskNames"]);
         }),
       ),
@@ -318,9 +318,9 @@ export function listVercelCiTaskAnalysisTasks(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["tasks", "pagination"]);
           checkItems(value, path, "tasks", (value, path) => {
             requireFields(value, path, ["name", "configPath", "recommendationReasons"]);

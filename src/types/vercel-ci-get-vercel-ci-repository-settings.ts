@@ -3,21 +3,9 @@
 
 import { type ResponseCheck, checkField, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `GetVercelCiRepositorySettingsInternalServerError` API schema.
- */
 export interface GetVercelCiRepositorySettingsInternalServerError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };
@@ -35,21 +23,9 @@ export const checkGetVercelCiRepositorySettingsInternalServerError: ResponseChec
   });
 };
 
-/**
- * Typed representation of the `GetVercelCiRepositorySettingsPermissionDeniedError` API schema.
- */
 export interface GetVercelCiRepositorySettingsPermissionDeniedError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };
@@ -67,29 +43,11 @@ export const checkGetVercelCiRepositorySettingsPermissionDeniedError: ResponseCh
   });
 };
 
-/**
- * Typed representation of the `GetVercelCiRepositorySettingsRateLimitError` API schema.
- */
 export interface GetVercelCiRepositorySettingsRateLimitError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
     name: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
-    /**
-     * Required `number` value serialized in the `limit` wire field.
-     */
     limit: number;
     [key: string]: any;
   };
@@ -104,21 +62,9 @@ export const checkGetVercelCiRepositorySettingsRateLimitError: ResponseCheck = (
   });
 };
 
-/**
- * Typed representation of the `GetVercelCiRepositorySettingsUnauthorizedError` API schema.
- */
 export interface GetVercelCiRepositorySettingsUnauthorizedError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };

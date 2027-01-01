@@ -70,7 +70,7 @@ export function replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferen
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -208,7 +208,7 @@ export function getByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -272,6 +272,6 @@ export function deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenc
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }

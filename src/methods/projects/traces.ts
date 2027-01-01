@@ -137,9 +137,9 @@ export function getProjectTrace(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["trace"]);
           checkField(value, path, "trace", (value, path) => {
             requireFields(value, path, ["spans", "traceId"]);
@@ -226,9 +226,9 @@ export function createTraceSession(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["token"]);
         }),
       ),

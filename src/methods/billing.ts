@@ -230,6 +230,7 @@ export async function* listBillingCharges(
       slug: queryValue("slug", slug, "form", true),
     },
     config,
+    errorFrames: true,
     format: "ndjson",
     accept: "application/jsonl",
   })) {
@@ -488,6 +489,7 @@ export async function* listContractCommitments(
       slug: queryValue("slug", slug, "form", true),
     },
     config,
+    errorFrames: true,
     format: "ndjson",
     accept: "application/jsonl",
   })) {
@@ -631,7 +633,7 @@ export function buyCredits(
         },
         config,
       }),
-    (_resp) => sdkDecode(_resp, () => checkResponse(_resp.data, checkBuyCreditsResponse)),
+    (response) => sdkDecode(response, () => checkResponse(response.data, checkBuyCreditsResponse)),
   );
 }
 

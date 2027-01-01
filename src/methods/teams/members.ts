@@ -300,7 +300,7 @@ export function getTeamMembers(
 }> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1 });
       }
 
@@ -555,9 +555,9 @@ export function getTeamMembers(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["members", "pagination"]);
           checkItems(value, path, "emailInviteCodes", (value, path) => {
             requireFields(value, path, ["id", "isDSyncUser"]);
@@ -661,10 +661,10 @@ export function inviteUserToTeam(
         body,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkInvitedTeamMember)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkInvitedTeamMember)),
+        response.data,
       ),
   );
 }
@@ -775,9 +775,9 @@ export function updateTeamMember(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["id"]);
         }),
       ),
@@ -834,9 +834,9 @@ export function removeTeamMember(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["id"]);
         }),
       ),

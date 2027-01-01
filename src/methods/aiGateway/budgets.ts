@@ -47,7 +47,7 @@ function _listAiGatewayBudgets(
 ): SdkPromise<SdkResource<AiGatewayBudgetList>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1 });
       }
 
@@ -73,17 +73,17 @@ function _listAiGatewayBudgets(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAiGatewayBudgetList),
+              checkResponse(response.data, checkAiGatewayBudgetList),
               "AiGatewayBudgetList",
             ) as AiGatewayBudgetList,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -123,8 +123,8 @@ export async function* listAiGatewayBudgets(
     const _items = _page.budgets ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextCursor;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextCursor ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -143,10 +143,10 @@ export async function* listAiGatewayBudgetsPages(
     );
     const _items = _page.budgets ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextCursor;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextCursor ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -218,10 +218,10 @@ export function upsertAiGatewayBudget(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkAiGatewayBudget)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkAiGatewayBudget)),
+        response.data,
       ),
   );
 }
@@ -269,10 +269,10 @@ export function archiveAiGatewayBudget(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkAiGatewayBudget)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkAiGatewayBudget)),
+        response.data,
       ),
   );
 }
@@ -313,10 +313,10 @@ export function listAiGatewayBudgetDefaults(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkAiGatewayBudgetDefaultList)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkAiGatewayBudgetDefaultList)),
+        response.data,
       ),
   );
 }
@@ -376,10 +376,10 @@ export function upsertAiGatewayBudgetDefault(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkAiGatewayBudgetDefault)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkAiGatewayBudgetDefault)),
+        response.data,
       ),
   );
 }

@@ -7,29 +7,11 @@ import { type ResponseCheck, requireFields } from "../response-checks";
  * Representation of a Flags SDK key returned by CREATE. Includes cleartext secrets (`keyValue`, `tokenValue`, `connectionString`) which are only ever disclosed once, on creation.
  */
 export interface FlagsSdkKeyWithSecrets {
-  /**
-   * Required `number` value serialized in the `createdAt` wire field.
-   */
   createdAt: number;
-  /**
-   * Required `string` value serialized in the `createdBy` wire field.
-   */
   createdBy: string;
-  /**
-   * Optional `number` value serialized in the `deletedAt` wire field.
-   */
   deletedAt?: number;
-  /**
-   * Required `string` value serialized in the `environment` wire field.
-   */
   environment: string;
-  /**
-   * Required `string` value serialized in the `hashKey` wire field.
-   */
   hashKey: string;
-  /**
-   * Optional `string` value serialized in the `label` wire field.
-   */
   label?: string;
   /**
    * Partially-masked representation of the SDK key value, safe to display in UIs. The value is the
@@ -37,17 +19,8 @@ export interface FlagsSdkKeyWithSecrets {
    * 8-character `*` mask (e.g. `vf_server_abc********`).
    */
   partialKeyValue: string;
-  /**
-   * Required `string` value serialized in the `projectId` wire field.
-   */
   projectId: string;
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "client" | "mobile" | "server" | (string & {});
-  /**
-   * Required `number` value serialized in the `updatedAt` wire field.
-   */
   updatedAt: number;
   /**
    * Cleartext value of the SDK key.

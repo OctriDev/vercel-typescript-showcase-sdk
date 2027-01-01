@@ -451,9 +451,6 @@ export interface UpdateProjectParams {
      * Whether the toast was dismissed, the action was accepted, or the dismissal with this key should be removed
      */
     action: "cancel" | "accept" | "delete" | (string & {});
-    /**
-     * Typed representation of the `UpdateProjectRequestDismissedToastsItemValue` API schema.
-     */
     value: UpdateProjectRequestDismissedToastsItemValue;
   }[];
 }
@@ -534,8 +531,6 @@ export interface UpdateProjectParams {
  * @param trustedIps - Restricts access to deployments based on the incoming
  *   request IP address
  * @param trustedSources - Deployment Protection Trusted Sources
- * @param deploymentPolicy - Typed representation of the
- *   `UpdateProjectRequestDeploymentPolicy` API schema.
  * @param optionsAllowlist - Specify a list of paths that should not be protected
  *   by Deployment Protection to enable Cors preflight requests
  * @param connectConfigurations - The list of connections from project
@@ -755,9 +750,6 @@ export function updateProject(
       }[]
     | null;
   createdAt?: number;
-  /**
-   * Typed representation of the `UpdateProjectResponseCreator` API schema.
-   */
   creator?: UpdateProjectResponseCreator;
   crons?: {
     definitions: {
@@ -1015,9 +1007,6 @@ export function updateProject(
     action: "accept" | "cancel" | "delete" | (string & {});
     dismissedAt: number;
     key: string;
-    /**
-     * Typed representation of the `UpdateProjectResponseDismissedToastsItemValue` API schema.
-     */
     value: UpdateProjectResponseDismissedToastsItemValue | null;
     [key: string]: any;
   }[];
@@ -1028,9 +1017,6 @@ export function updateProject(
   env?: {
     comment?: string;
     configurationId?: string | null;
-    /**
-     * Typed representation of the `UpdateProjectResponseEnvItemContentHint` API schema.
-     */
     contentHint?: UpdateProjectResponseEnvItemContentHint | null;
     createdAt?: number;
     createdBy?: string | null;
@@ -1072,9 +1058,6 @@ export function updateProject(
     vsmValue?: string;
     [key: string]: any;
   }[];
-  /**
-   * Typed representation of the `UpdateProjectResponseExpiration` API schema.
-   */
   expiration?: UpdateProjectResponseExpiration;
   features?: {
     webAnalytics?: boolean;
@@ -1350,14 +1333,8 @@ export function updateProject(
     withCache?: boolean;
     [key: string]: any;
   }[];
-  /**
-   * Typed representation of the `UpdateProjectResponseLink` API schema.
-   */
   link?: UpdateProjectResponseLink;
   live?: boolean;
-  /**
-   * Typed representation of the `UpdateProjectResponseMicrofrontends` API schema.
-   */
   microfrontends?: UpdateProjectResponseMicrofrontends;
   name: string;
   nodeVersion:
@@ -3192,9 +3169,6 @@ export function updateProject(
   transferredFromAccountId?: string;
   transferStartedAt?: number;
   transferToAccountId?: string;
-  /**
-   * Typed representation of the `UpdateProjectResponseTrustedIps` API schema.
-   */
   trustedIps?: UpdateProjectResponseTrustedIps | null;
   trustedSources?: {
     /**
@@ -3318,59 +3292,59 @@ export function updateProject(
 }> {
   return sdkPromise(
     async () => {
-      if (buildCommand != null) {
+      if (buildCommand !== undefined && buildCommand !== null) {
         validateLength("buildCommand", buildCommand, { max: 256 });
       }
 
-      if (commandForIgnoringBuildStep != null) {
+      if (commandForIgnoringBuildStep !== undefined && commandForIgnoringBuildStep !== null) {
         validateLength("commandForIgnoringBuildStep", commandForIgnoringBuildStep, { max: 256 });
       }
 
-      if (devCommand != null) {
+      if (devCommand !== undefined && devCommand !== null) {
         validateLength("devCommand", devCommand, { max: 256 });
       }
 
-      if (installCommand != null) {
+      if (installCommand !== undefined && installCommand !== null) {
         validateLength("installCommand", installCommand, { max: 256 });
       }
 
-      if (name != null) {
+      if (name !== undefined) {
         validateLength("name", name, { max: 100 });
       }
 
-      if (outputDirectory != null) {
+      if (outputDirectory !== undefined && outputDirectory !== null) {
         validateLength("outputDirectory", outputDirectory, { max: 256 });
       }
 
-      if (previewDeploymentSuffix != null) {
+      if (previewDeploymentSuffix !== undefined && previewDeploymentSuffix !== null) {
         validateLength("previewDeploymentSuffix", previewDeploymentSuffix, { max: 253 });
       }
 
-      if (rootDirectory != null) {
+      if (rootDirectory !== undefined && rootDirectory !== null) {
         validateLength("rootDirectory", rootDirectory, { max: 256 });
       }
 
-      if (serverlessFunctionRegion != null) {
+      if (serverlessFunctionRegion !== undefined && serverlessFunctionRegion !== null) {
         validateLength("serverlessFunctionRegion", serverlessFunctionRegion, { max: 4 });
       }
 
-      if (skewProtectionBoundaryAt != null) {
+      if (skewProtectionBoundaryAt !== undefined) {
         validateRange("skewProtectionBoundaryAt", skewProtectionBoundaryAt, { min: 0 });
       }
 
-      if (skewProtectionMaxAge != null) {
+      if (skewProtectionMaxAge !== undefined) {
         validateRange("skewProtectionMaxAge", skewProtectionMaxAge, { min: 0 });
       }
 
-      if (skewProtectionAllowedDomains != null) {
+      if (skewProtectionAllowedDomains !== undefined) {
         validateItems("skewProtectionAllowedDomains", skewProtectionAllowedDomains, { max: 12 });
       }
 
-      if (connectConfigurations != null) {
+      if (connectConfigurations !== undefined && connectConfigurations !== null) {
         validateItems("connectConfigurations", connectConfigurations, { min: 1 });
       }
 
-      if (dismissedToasts != null) {
+      if (dismissedToasts !== undefined) {
         validateItems("dismissedToasts", dismissedToasts, { min: 0, max: 50 });
       }
 
@@ -3531,9 +3505,6 @@ export function updateProject(
             }[]
           | null;
         createdAt?: number;
-        /**
-         * Typed representation of the `UpdateProjectResponseCreator` API schema.
-         */
         creator?: UpdateProjectResponseCreator;
         crons?: {
           definitions: {
@@ -3791,9 +3762,6 @@ export function updateProject(
           action: "accept" | "cancel" | "delete" | (string & {});
           dismissedAt: number;
           key: string;
-          /**
-           * Typed representation of the `UpdateProjectResponseDismissedToastsItemValue` API schema.
-           */
           value: UpdateProjectResponseDismissedToastsItemValue | null;
           [key: string]: any;
         }[];
@@ -3804,9 +3772,6 @@ export function updateProject(
         env?: {
           comment?: string;
           configurationId?: string | null;
-          /**
-           * Typed representation of the `UpdateProjectResponseEnvItemContentHint` API schema.
-           */
           contentHint?: UpdateProjectResponseEnvItemContentHint | null;
           createdAt?: number;
           createdBy?: string | null;
@@ -3848,9 +3813,6 @@ export function updateProject(
           vsmValue?: string;
           [key: string]: any;
         }[];
-        /**
-         * Typed representation of the `UpdateProjectResponseExpiration` API schema.
-         */
         expiration?: UpdateProjectResponseExpiration;
         features?: {
           webAnalytics?: boolean;
@@ -4126,14 +4088,8 @@ export function updateProject(
           withCache?: boolean;
           [key: string]: any;
         }[];
-        /**
-         * Typed representation of the `UpdateProjectResponseLink` API schema.
-         */
         link?: UpdateProjectResponseLink;
         live?: boolean;
-        /**
-         * Typed representation of the `UpdateProjectResponseMicrofrontends` API schema.
-         */
         microfrontends?: UpdateProjectResponseMicrofrontends;
         name: string;
         nodeVersion:
@@ -5968,9 +5924,6 @@ export function updateProject(
         transferredFromAccountId?: string;
         transferStartedAt?: number;
         transferToAccountId?: string;
-        /**
-         * Typed representation of the `UpdateProjectResponseTrustedIps` API schema.
-         */
         trustedIps?: UpdateProjectResponseTrustedIps | null;
         trustedSources?: {
           /**
@@ -6151,12 +6104,12 @@ export function updateProject(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, [
                 "accountId",
                 "alias",
@@ -6759,9 +6712,6 @@ export function updateProject(
                 }[]
               | null;
             createdAt?: number;
-            /**
-             * Typed representation of the `UpdateProjectResponseCreator` API schema.
-             */
             creator?: UpdateProjectResponseCreator;
             crons?: {
               definitions: {
@@ -7019,9 +6969,6 @@ export function updateProject(
               action: "accept" | "cancel" | "delete" | (string & {});
               dismissedAt: number;
               key: string;
-              /**
-               * Typed representation of the `UpdateProjectResponseDismissedToastsItemValue` API schema.
-               */
               value: UpdateProjectResponseDismissedToastsItemValue | null;
               [key: string]: any;
             }[];
@@ -7032,9 +6979,6 @@ export function updateProject(
             env?: {
               comment?: string;
               configurationId?: string | null;
-              /**
-               * Typed representation of the `UpdateProjectResponseEnvItemContentHint` API schema.
-               */
               contentHint?: UpdateProjectResponseEnvItemContentHint | null;
               createdAt?: number;
               createdBy?: string | null;
@@ -7076,9 +7020,6 @@ export function updateProject(
               vsmValue?: string;
               [key: string]: any;
             }[];
-            /**
-             * Typed representation of the `UpdateProjectResponseExpiration` API schema.
-             */
             expiration?: UpdateProjectResponseExpiration;
             features?: {
               webAnalytics?: boolean;
@@ -7360,14 +7301,8 @@ export function updateProject(
               withCache?: boolean;
               [key: string]: any;
             }[];
-            /**
-             * Typed representation of the `UpdateProjectResponseLink` API schema.
-             */
             link?: UpdateProjectResponseLink;
             live?: boolean;
-            /**
-             * Typed representation of the `UpdateProjectResponseMicrofrontends` API schema.
-             */
             microfrontends?: UpdateProjectResponseMicrofrontends;
             name: string;
             nodeVersion:
@@ -9202,9 +9137,6 @@ export function updateProject(
             transferredFromAccountId?: string;
             transferStartedAt?: number;
             transferToAccountId?: string;
-            /**
-             * Typed representation of the `UpdateProjectResponseTrustedIps` API schema.
-             */
             trustedIps?: UpdateProjectResponseTrustedIps | null;
             trustedSources?: {
               /**

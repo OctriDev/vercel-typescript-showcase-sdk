@@ -3,21 +3,9 @@
 
 import { type ResponseCheck, checkField, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `GetVercelCiTaskRunLogsInternalServerError` API schema.
- */
 export interface GetVercelCiTaskRunLogsInternalServerError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };
@@ -32,21 +20,9 @@ export const checkGetVercelCiTaskRunLogsInternalServerError: ResponseCheck = (va
   });
 };
 
-/**
- * Typed representation of the `GetVercelCiTaskRunLogsPermissionDeniedError` API schema.
- */
 export interface GetVercelCiTaskRunLogsPermissionDeniedError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };
@@ -61,29 +37,11 @@ export const checkGetVercelCiTaskRunLogsPermissionDeniedError: ResponseCheck = (
   });
 };
 
-/**
- * Typed representation of the `GetVercelCiTaskRunLogsRateLimitError` API schema.
- */
 export interface GetVercelCiTaskRunLogsRateLimitError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
     name: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
-    /**
-     * Required `number` value serialized in the `limit` wire field.
-     */
     limit: number;
     [key: string]: any;
   };
@@ -98,21 +56,9 @@ export const checkGetVercelCiTaskRunLogsRateLimitError: ResponseCheck = (value, 
   });
 };
 
-/**
- * Typed representation of the `GetVercelCiTaskRunLogsUnauthorizedError` API schema.
- */
 export interface GetVercelCiTaskRunLogsUnauthorizedError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };

@@ -60,12 +60,12 @@ export function stopSession(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, checkStopSessionResponse),
+            checkResponse(response.data, checkStopSessionResponse),
             "StopSessionResponse",
           ) as StopSessionResponse,
       ),
@@ -131,12 +131,12 @@ export function extendSessionTimeout(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["session"]);
               checkField(value, path, "session", checkSession);
             }),
@@ -470,12 +470,12 @@ export function updateSessionNetworkPolicy(
         body: toWire(body, "updateSessionNetworkPolicyWithMode"),
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["session"]);
               checkField(value, path, "session", checkSession);
             }),
@@ -593,7 +593,7 @@ export function createSessionDirectory(
         },
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -641,7 +641,7 @@ export function writeSessionFiles(
         headers: { ...serializeHeaders({ "x-cwd": xCwd }), ...requestOptions?.headers },
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -711,12 +711,12 @@ export function createSandboxesSessionsBySessionIdSnapshotV2(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["session", "snapshot"]);
               checkField(value, path, "session", checkSession);
               checkField(value, path, "snapshot", checkSnapshot);

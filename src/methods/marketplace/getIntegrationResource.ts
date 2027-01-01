@@ -205,9 +205,9 @@ export function getIntegrationResource(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["id", "internalId", "name", "productId"]);
           checkField(value, path, "customClaims", (value, path) => {
             checkItems(value, path, "claimRules", (value, path) => {
@@ -423,9 +423,9 @@ export function importResource(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["name"]);
         }),
       ),
@@ -566,8 +566,6 @@ export interface UpdateResourceParams {
  *
  * This endpoint updates an existing resource in the installation. All parameters are optional, allowing partial updates.
  *
- * @param notification - Typed representation of the
- *   `UpdateResourceRequestNotification` API schema.
  * @param customClaims - Custom claims embedded in the resource tokens Vercel
  *   mints for this resource.
  */
@@ -615,9 +613,9 @@ export function updateResource(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["name"]);
         }),
       ),

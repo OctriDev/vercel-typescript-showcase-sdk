@@ -51,11 +51,11 @@ export function updateInstallationsByIntegrationConfigurationIdResourcesByResour
 
       validateLength("origin", origin, { max: 2048 });
 
-      if (name != null) {
+      if (name !== undefined) {
         validateLength("name", name, { max: 1024 });
       }
 
-      if (description != null) {
+      if (description !== undefined) {
         validateLength("description", description, { max: 1024 });
       }
 
@@ -208,9 +208,9 @@ export function getInstallationsByIntegrationConfigurationIdResourcesByResourceI
         ...requestOptions,
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["digest", "items", "updatedAt"]);
         }),
       ),
@@ -268,9 +268,9 @@ export function replaceInstallationsByIntegrationConfigurationIdResourcesByResou
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["digest", "items", "updatedAt"]);
         }),
       ),

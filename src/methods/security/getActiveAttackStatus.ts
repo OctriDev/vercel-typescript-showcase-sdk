@@ -71,7 +71,7 @@ export function getActiveAttackStatus(
 > {
   return sdkPromise(
     async () => {
-      if (since != null) {
+      if (since !== undefined) {
         validateRange("since", since, { min: 1 });
       }
 
@@ -126,11 +126,11 @@ export function getActiveAttackStatus(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
-          fromWire(_resp.data, "getActiveAttackStatus response") as
+          fromWire(response.data, "getActiveAttackStatus response") as
             | { [key: string]: unknown }
             | {
                 anomalies: {
@@ -224,20 +224,20 @@ export function getBypassIp(
 }> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { max: 256 });
       }
 
-      if (sourceIp != null) {
+      if (sourceIp !== undefined) {
         validateLength("sourceIp", sourceIp, { max: 49 });
       }
 
-      if (domain != null) {
+      if (domain !== undefined) {
         validateLength("domain", domain, { max: 2544 });
         validatePattern("domain", domain, "([a-z]+[a-z.]+)$");
       }
 
-      if (offset != null) {
+      if (offset !== undefined) {
         validateLength("offset", offset, { max: 2560 });
       }
 
@@ -284,12 +284,12 @@ export function getBypassIp(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["result"]);
               checkField(value, path, "pagination", (value, path) => {
                 requireFields(value, path, ["Id", "OwnerId"]);
@@ -378,12 +378,12 @@ export function addBypassIp(
 ): SdkPromise<AddBypassIpResponse> {
   return sdkPromise(
     async () => {
-      if (domain != null) {
+      if (domain !== undefined) {
         validateLength("domain", domain, { max: 2544 });
         validatePattern("domain", domain, "([a-z]+[a-z.]+)$");
       }
 
-      if (note != null) {
+      if (note !== undefined) {
         validateLength("note", note, { max: 500 });
       }
 
@@ -409,12 +409,12 @@ export function addBypassIp(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, checkAddBypassIpResponse),
+            checkResponse(response.data, checkAddBypassIpResponse),
             "AddBypassIpResponse",
           ) as AddBypassIpResponse,
       ),
@@ -460,12 +460,12 @@ export function removeBypassIp(
 }> {
   return sdkPromise(
     async () => {
-      if (domain != null) {
+      if (domain !== undefined) {
         validateLength("domain", domain, { max: 2544 });
         validatePattern("domain", domain, "([a-z]+[a-z.]+)$");
       }
 
-      if (note != null) {
+      if (note !== undefined) {
         validateLength("note", note, { max: 500 });
       }
 
@@ -493,9 +493,9 @@ export function removeBypassIp(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["ok"]);
         }),
       ),
@@ -527,11 +527,11 @@ export function getConditionalBypass(
 ): SdkPromise<GetConditionalBypassResponse> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 100 });
       }
 
-      if (offset != null) {
+      if (offset !== undefined) {
         validateLength("offset", offset, { max: 512 });
       }
 
@@ -552,7 +552,8 @@ export function getConditionalBypass(
         config,
       });
     },
-    (_resp) => sdkDecode(_resp, () => checkResponse(_resp.data, checkGetConditionalBypassResponse)),
+    (response) =>
+      sdkDecode(response, () => checkResponse(response.data, checkGetConditionalBypassResponse)),
   );
 }
 
@@ -660,7 +661,7 @@ export function createConditionalBypass(
     async () => {
       validateItems("conditionGroup", conditionGroup, { min: 1, max: 25 });
 
-      if (note != null) {
+      if (note !== undefined) {
         validateLength("note", note, { max: 500 });
       }
 
@@ -757,9 +758,9 @@ export function createConditionalBypass(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["result"]);
           checkField(value, path, "result", (value, path) => {
             requireFields(value, path, [
@@ -826,9 +827,9 @@ export function deleteConditionalBypass(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["ok"]);
         }),
       ),

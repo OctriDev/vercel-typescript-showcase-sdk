@@ -158,9 +158,9 @@ export function generateRoute(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           checkField(value, path, "route", (value, path) => {
             requireFields(value, path, ["actions", "description", "name", "pathCondition"]);
             checkItems(value, path, "actions", (value, path) => {

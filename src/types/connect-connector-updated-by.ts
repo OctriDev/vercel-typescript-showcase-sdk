@@ -410,13 +410,7 @@ export interface ConnectUpdateConnectorRequest {
    * ```
    */
   icon?: string;
-  /**
-   * Optional `string` value serialized in the `backgroundColor` wire field.
-   */
   backgroundColor?: string;
-  /**
-   * Optional `string` value serialized in the `accentColor` wire field.
-   */
   accentColor?: string;
   /**
    * Full team-scoped UID, such as `slack/my-bot`. It cannot contain whitespace, `%`, `#`, control

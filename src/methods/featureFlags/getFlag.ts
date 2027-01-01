@@ -58,10 +58,10 @@ export function getFlag(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkFlag)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkFlag)),
+        response.data,
       ),
   );
 }

@@ -45,9 +45,6 @@ export function removeProjectEnv(
   | ({
       comment?: string;
       configurationId?: string | null;
-      /**
-       * Typed representation of the `RemoveProjectEnvResponseItemContentHint` API schema.
-       */
       contentHint?: RemoveProjectEnvResponseItemContentHint | null;
       createdAt?: number;
       createdBy?: string | null;
@@ -376,9 +373,6 @@ export function removeProjectEnv(
         | ({
             comment?: string;
             configurationId?: string | null;
-            /**
-             * Typed representation of the `RemoveProjectEnvResponseItemContentHint` API schema.
-             */
             contentHint?: RemoveProjectEnvResponseItemContentHint | null;
             createdAt?: number;
             createdBy?: string | null;
@@ -713,9 +707,9 @@ export function removeProjectEnv(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           checkEach(value, path, (value, path) => {
             requireFields(value, path, ["key", "type", "value"]);
             checkField(value, path, "contentHint", checkRemoveProjectEnvResponseItemContentHint);

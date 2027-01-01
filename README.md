@@ -59,7 +59,7 @@ High-level operation methods return the typed response body directly. The low-le
 
 ## Examples
 
-They use the `client` of the quickstart. A bare name such as `messages` stands for a value of your own.
+They use the `client` of the quickstart.
 
 ### Read a list
 
@@ -76,9 +76,10 @@ for await (const item of client.aiGateway.listVirtualModelConfigs()) {
 Each event arrives as it is sent. Leaving the loop closes the connection.
 
 ```ts
-for await (const event of client.billing.listCharges({
-  from: "2025-01-01T00:00:00.000Z",
-  to: "2025-01-31T00:00:00.000Z",
+for await (const event of client.sandboxes.runSessionCommandStream({
+  sessionId: "sbx_abc123",
+  cmdId: "cmd_abc123",
+  command: "npm",
 })) {
   console.log(event);
 }
@@ -136,7 +137,10 @@ await client.dns.updateRecord({ recordId: "rec_2qn7pzrx89yxy34vezpd31y9", name: 
 Write it beside the others, under the name the API has for it. `toObject()` returns the answer as it was sent, with every field.
 
 ```ts
-const result = await client.connect.createConnector({ data: data, new_field: "value" });
+const result = await client.connect.createConnector({
+  data: { clientId: "client-1" },
+  new_field: "value",
+});
 console.log(result.toObject().new_field);
 ```
 

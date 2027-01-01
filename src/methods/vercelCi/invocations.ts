@@ -101,9 +101,6 @@ export function listVercelCiInvocations(
     invocationId: string;
     attempt: number;
     teamId: string;
-    /**
-     * Typed representation of the `ListVercelCiInvocationsResponseInvocationsItemSource` API schema.
-     */
     source: ListVercelCiInvocationsResponseInvocationsItemSource;
     createdAt: number;
     repositoryKey: string;
@@ -184,15 +181,15 @@ export function listVercelCiInvocations(
 }> {
   return sdkPromise(
     async () => {
-      if (status != null) {
+      if (status !== undefined) {
         validateItems("status", status, { min: 1 });
       }
 
-      if (conclusion != null) {
+      if (conclusion !== undefined) {
         validateItems("conclusion", conclusion, { min: 1 });
       }
 
-      if (source != null) {
+      if (source !== undefined) {
         validateItems("source", source, { min: 1 });
       }
 
@@ -201,9 +198,6 @@ export function listVercelCiInvocations(
           invocationId: string;
           attempt: number;
           teamId: string;
-          /**
-           * Typed representation of the `ListVercelCiInvocationsResponseInvocationsItemSource` API schema.
-           */
           source: ListVercelCiInvocationsResponseInvocationsItemSource;
           createdAt: number;
           repositoryKey: string;
@@ -313,9 +307,9 @@ export function listVercelCiInvocations(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["invocations", "repositories", "pagination"]);
           checkItems(value, path, "invocations", (value, path) => {
             requireFields(value, path, [
@@ -399,9 +393,6 @@ export function listVercelCiInvocationAttempts(
     invocationId: string;
     attempt: number;
     teamId: string;
-    /**
-     * Typed representation of the `ListVercelCiInvocationAttemptsResponseAttemptsItemSource` API schema.
-     */
     source: ListVercelCiInvocationAttemptsResponseAttemptsItemSource;
     createdAt: number;
     repositoryKey: string;
@@ -483,9 +474,6 @@ export function listVercelCiInvocationAttempts(
           invocationId: string;
           attempt: number;
           teamId: string;
-          /**
-           * Typed representation of the `ListVercelCiInvocationAttemptsResponseAttemptsItemSource` API schema.
-           */
           source: ListVercelCiInvocationAttemptsResponseAttemptsItemSource;
           createdAt: number;
           repositoryKey: string;
@@ -577,9 +565,9 @@ export function listVercelCiInvocationAttempts(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["attempts", "repositories"]);
           checkItems(value, path, "attempts", (value, path) => {
             requireFields(value, path, [

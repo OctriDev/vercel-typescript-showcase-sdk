@@ -124,9 +124,9 @@ export function getDomainProjectDomains(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["pagination", "projectDomains"]);
           checkField(value, path, "pagination", checkPagination);
           checkItems(value, path, "projectDomains", (value, path) => {

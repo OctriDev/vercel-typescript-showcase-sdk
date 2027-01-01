@@ -35,9 +35,6 @@ export interface ConnectConnector {
      * Whether one app token can be used across installations.
      */
     crossInstallation: boolean;
-    /**
-     * Required enumerated value serialized in the `isStaticCredential` wire field.
-     */
     isStaticCredential: boolean;
     /**
      * Link to the page on the service where this connector's app-level permissions are declared and granted, when the service has one and it differs from `clientUrl`.
@@ -254,9 +251,6 @@ export interface ConnectConnector {
      * Whether one user token can be used across installations.
      */
     crossInstallation: boolean;
-    /**
-     * Required enumerated value serialized in the `isStaticCredential` wire field.
-     */
     isStaticCredential: boolean;
     /**
      * User authorization is completed by the Connect consent screen submitting a credential instead of an OAuth redirect.

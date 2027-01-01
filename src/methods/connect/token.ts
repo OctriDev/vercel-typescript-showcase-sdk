@@ -28,9 +28,6 @@ export interface GetConnectorTokenParams {
  * expiration details to access the connector.
  *
  * Get an access token for a connector identified by the path parameter and scoped to the requester.
- *
- * @param subject - Typed representation of the `GetConnectorTokenRequestSubject`
- *   API schema.
  */
 export function getConnectorToken(
   config: ClientConfig,
@@ -129,9 +126,9 @@ export function getConnectorToken(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["connector", "expiresAt", "token", "tokenId"]);
           checkField(value, path, "connector", (value, path) => {
             requireFields(value, path, ["id", "type", "uid"]);

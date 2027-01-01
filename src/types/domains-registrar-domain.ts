@@ -7,17 +7,8 @@ import { type ResponseCheck, requireFields } from "../response-checks";
  * The domain is already owned by another team or user.
  */
 export interface DomainAlreadyOwned {
-  /**
-   * Required enumerated value serialized in the `status` wire field.
-   */
   status: number;
-  /**
-   * Required enumerated value serialized in the `code` wire field.
-   */
   code: "domain_already_owned" | (string & {});
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
 }
 
@@ -30,17 +21,8 @@ export const checkDomainAlreadyOwned: ResponseCheck = (value, path) => {
  * The domain is already renewing.
  */
 export interface DomainAlreadyRenewing {
-  /**
-   * Required enumerated value serialized in the `status` wire field.
-   */
   status: number;
-  /**
-   * Required enumerated value serialized in the `code` wire field.
-   */
   code: "domain_already_renewing" | (string & {});
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
 }
 
@@ -53,17 +35,8 @@ export const checkDomainAlreadyRenewing: ResponseCheck = (value, path) => {
  * The domain cannot be transfered out until the specified date.
  */
 export interface DomainCannotBeTransferedOutUntil {
-  /**
-   * Required enumerated value serialized in the `status` wire field.
-   */
   status: number;
-  /**
-   * Required enumerated value serialized in the `code` wire field.
-   */
   code: "domain_cannot_be_transfered_out_until" | (string & {});
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
 }
 
@@ -78,17 +51,8 @@ export type DomainName = string;
  * The domain is not available.
  */
 export interface DomainNotAvailable {
-  /**
-   * Required enumerated value serialized in the `status` wire field.
-   */
   status: number;
-  /**
-   * Required enumerated value serialized in the `code` wire field.
-   */
   code: "domain_not_available" | (string & {});
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
 }
 
@@ -101,17 +65,8 @@ export const checkDomainNotAvailable: ResponseCheck = (value, path) => {
  * The domain was not found in our system.
  */
 export interface DomainNotFound {
-  /**
-   * Required enumerated value serialized in the `status` wire field.
-   */
   status: number;
-  /**
-   * Required enumerated value serialized in the `code` wire field.
-   */
   code: "domain_not_found" | (string & {});
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
 }
 
@@ -124,17 +79,8 @@ export const checkDomainNotFound: ResponseCheck = (value, path) => {
  * The domain is not registered with Vercel.
  */
 export interface DomainNotRegistered {
-  /**
-   * Required enumerated value serialized in the `status` wire field.
-   */
   status: number;
-  /**
-   * Required enumerated value serialized in the `code` wire field.
-   */
   code: "domain_not_registered" | (string & {});
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
 }
 
@@ -147,17 +93,8 @@ export const checkDomainNotRegistered: ResponseCheck = (value, path) => {
  * The domain is not renewable.
  */
 export interface DomainNotRenewable {
-  /**
-   * Required enumerated value serialized in the `status` wire field.
-   */
   status: number;
-  /**
-   * Required enumerated value serialized in the `code` wire field.
-   */
   code: "domain_not_renewable" | (string & {});
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
 }
 
@@ -170,17 +107,8 @@ export const checkDomainNotRenewable: ResponseCheck = (value, path) => {
  * The domain name (excluding the TLD) is too short.
  */
 export interface DomainTooShort {
-  /**
-   * Required enumerated value serialized in the `status` wire field.
-   */
   status: number;
-  /**
-   * Required enumerated value serialized in the `code` wire field.
-   */
   code: "domain_too_short" | (string & {});
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
 }
 

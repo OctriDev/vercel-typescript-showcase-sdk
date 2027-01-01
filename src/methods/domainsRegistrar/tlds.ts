@@ -60,7 +60,7 @@ export function getSupportedTlds(
         },
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -118,9 +118,9 @@ export function getTld(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["supportedLanguageCodes"]);
         }),
       ),
@@ -195,9 +195,9 @@ export function getTldPrice(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["years", "purchasePrice", "renewalPrice", "transferPrice"]);
         }),
       ),

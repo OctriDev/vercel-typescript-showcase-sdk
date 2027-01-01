@@ -5,24 +5,12 @@ import { type ResponseCheck, checkEnum, checkFirstFit, requireFields } from "../
 
 export type TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItem =
   | {
-      /**
-       * Required enumerated value serialized in the `target` wire field.
-       */
       target: "preview" | "production" | (string & {});
-      /**
-       * Required enumerated value serialized in the `type` wire field.
-       */
       type: "system";
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `environmentId` wire field.
-       */
       environmentId: string;
-      /**
-       * Required enumerated value serialized in the `type` wire field.
-       */
       type: "custom";
       [key: string]: any;
     };
@@ -48,24 +36,12 @@ export const checkTeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItem: Res
 
 export type TeamDeploymentPolicyGitSourcesItemEnvironmentsItem =
   | {
-      /**
-       * Required enumerated value serialized in the `target` wire field.
-       */
       target: "preview" | "production" | (string & {});
-      /**
-       * Required enumerated value serialized in the `type` wire field.
-       */
       type: "system";
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `environmentId` wire field.
-       */
       environmentId: string;
-      /**
-       * Required enumerated value serialized in the `type` wire field.
-       */
       type: "custom";
       [key: string]: any;
     };
@@ -91,32 +67,14 @@ export const checkTeamDeploymentPolicyGitSourcesItemEnvironmentsItem: ResponseCh
 
 export type TeamDeploymentPolicyGitSourcesItemSourcesItem =
   | {
-      /**
-       * Required `string` value serialized in the `org` wire field.
-       */
       org: string;
-      /**
-       * Required enumerated value serialized in the `provider` wire field.
-       */
       provider: "bitbucket" | "github" | (string & {});
-      /**
-       * Optional `string` value serialized in the `repo` wire field.
-       */
       repo?: string;
       [key: string]: any;
     }
   | {
-      /**
-       * Required `string` value serialized in the `namespace` wire field.
-       */
       namespace: string;
-      /**
-       * Optional `string` value serialized in the `project` wire field.
-       */
       project?: string;
-      /**
-       * Required enumerated value serialized in the `provider` wire field.
-       */
       provider: "gitlab" | (string & {});
       [key: string]: any;
     };

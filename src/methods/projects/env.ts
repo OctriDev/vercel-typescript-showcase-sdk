@@ -66,7 +66,7 @@ export function filterProjectEnvs(
 ): SdkPromise<FilterProjectEnvsResponse> {
   return sdkPromise(
     async () => {
-      if (gitBranch != null) {
+      if (gitBranch !== undefined) {
         validateLength("gitBranch", gitBranch, { max: 250 });
       }
 
@@ -93,7 +93,8 @@ export function filterProjectEnvs(
         config,
       });
     },
-    (_resp) => sdkDecode(_resp, () => checkResponse(_resp.data, checkFilterProjectEnvsResponse)),
+    (response) =>
+      sdkDecode(response, () => checkResponse(response.data, checkFilterProjectEnvsResponse)),
   );
 }
 
@@ -354,9 +355,6 @@ export function createProjectEnv(
     | {
         comment?: string;
         configurationId?: string | null;
-        /**
-         * Typed representation of the `CreateProjectEnvResponseCreatedItemContentHint` API schema.
-         */
         contentHint?: CreateProjectEnvResponseCreatedItemContentHint | null;
         createdAt?: number;
         createdBy?: string | null;
@@ -569,9 +567,6 @@ export function createProjectEnv(
           | {
               comment?: string;
               configurationId?: string | null;
-              /**
-               * Typed representation of the `CreateProjectEnvResponseCreatedItemContentHint` API schema.
-               */
               contentHint?: CreateProjectEnvResponseCreatedItemContentHint | null;
               createdAt?: number;
               createdBy?: string | null;
@@ -651,9 +646,9 @@ export function createProjectEnv(
         body,
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["failed"]);
           checkField(value, path, "created", (value, path) => {
             requireFields(value, path, ["key", "type", "value"]);
@@ -803,6 +798,7 @@ export function getProjectEnv(
         },
         config,
       }),
-    (_resp) => sdkDecode(_resp, () => checkResponse(_resp.data, checkGetProjectEnvResponse)),
+    (response) =>
+      sdkDecode(response, () => checkResponse(response.data, checkGetProjectEnvResponse)),
   );
 }

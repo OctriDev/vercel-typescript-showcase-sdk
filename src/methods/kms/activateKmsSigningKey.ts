@@ -99,7 +99,7 @@ export function activateKmsSigningKey(
 }> {
   return sdkPromise(
     async () => {
-      if (revokePreviousAfterHours != null) {
+      if (revokePreviousAfterHours !== undefined) {
         validateRange("revokePreviousAfterHours", revokePreviousAfterHours, { min: 0 });
       }
 
@@ -171,12 +171,12 @@ export function activateKmsSigningKey(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, [
                 "algorithm",
                 "createdAt",
@@ -434,12 +434,12 @@ export function revokeKmsSigningKey(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, [
                 "algorithm",
                 "createdAt",

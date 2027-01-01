@@ -54,10 +54,10 @@ export function createAiGatewayVirtualModelConfig(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkAiGatewayVirtualModelConfig)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkAiGatewayVirtualModelConfig)),
+        response.data,
       ),
   );
 }
@@ -95,7 +95,7 @@ export function getAiGatewayVirtualModelConfig(
 ): SdkPromise<GetAiGatewayVirtualModelConfigResponse> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1 });
       }
 
@@ -116,9 +116,9 @@ export function getAiGatewayVirtualModelConfig(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, checkGetAiGatewayVirtualModelConfigResponse),
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, checkGetAiGatewayVirtualModelConfigResponse),
       ),
   );
 }
@@ -155,10 +155,10 @@ export function updateAiGatewayVirtualModelConfig(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkAiGatewayVirtualModelConfig)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkAiGatewayVirtualModelConfig)),
+        response.data,
       ),
   );
 }
@@ -242,7 +242,7 @@ function _listAiGatewayVirtualModelConfigs(
 ): SdkPromise<SdkResource<AiGatewayVirtualModelConfigList>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1 });
       }
 
@@ -263,10 +263,12 @@ function _listAiGatewayVirtualModelConfigs(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkAiGatewayVirtualModelConfigList)),
-        _resp.data,
+        sdkDecode(response, () =>
+          checkResponse(response.data, checkAiGatewayVirtualModelConfigList),
+        ),
+        response.data,
       ),
   );
 }
@@ -298,8 +300,8 @@ export async function* listAiGatewayVirtualModelConfigs(
     const _items = _page.virtualModelConfigs ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.cursor;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.cursor ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -318,10 +320,10 @@ export async function* listAiGatewayVirtualModelConfigsPages(
     );
     const _items = _page.virtualModelConfigs ?? [];
     if (_items.length === 0) break;
-    const _next = _page.cursor;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.cursor ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -363,10 +365,10 @@ export function getAiGatewayVirtualModelConfigBySlug(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkAiGatewayVirtualModelConfig)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkAiGatewayVirtualModelConfig)),
+        response.data,
       ),
   );
 }
@@ -405,10 +407,10 @@ export function updateAiGatewayVirtualModelConfigBySlug(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkAiGatewayVirtualModelConfig)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkAiGatewayVirtualModelConfig)),
+        response.data,
       ),
   );
 }

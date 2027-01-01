@@ -48,11 +48,11 @@ export function listVercelCiBranches(
 }> {
   return sdkPromise(
     async () => {
-      if (query != null) {
+      if (query !== undefined) {
         validateLength("query", query, { max: 100 });
       }
 
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 50 });
       }
 
@@ -84,9 +84,9 @@ export function listVercelCiBranches(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["branches"]);
           checkItems(value, path, "branches", (value, path) => {
             requireFields(value, path, ["name", "count"]);

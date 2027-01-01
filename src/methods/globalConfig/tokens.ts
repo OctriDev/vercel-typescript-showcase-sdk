@@ -49,14 +49,14 @@ export function getEdgeConfigTokens(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
-        sdkDecode(_resp, () =>
-          checkResponse(_resp.data, (value, path) => {
+        sdkDecode(response, () =>
+          checkResponse(response.data, (value, path) => {
             checkEach(value, path, checkGlobalConfigToken);
           }),
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -88,11 +88,11 @@ export function deleteEdgeConfigTokens(
     async () => {
       validatePattern("edgeConfigId", edgeConfigId, "^ecfg_");
 
-      if (tokens != null) {
+      if (tokens !== undefined) {
         validateItems("tokens", tokens, { min: 1 });
       }
 
-      if (ids != null) {
+      if (ids !== undefined) {
         validateItems("ids", ids, { min: 1 });
       }
 

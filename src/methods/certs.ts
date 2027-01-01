@@ -56,9 +56,9 @@ export function getCertById(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["autoRenew", "cns", "createdAt", "expiresAt", "id"]);
         }),
       ),
@@ -99,7 +99,7 @@ export function removeCert(
         },
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -164,9 +164,9 @@ export function getCerts(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["certs", "pagination"]);
           checkItems(value, path, "certs", (value, path) => {
             requireFields(value, path, ["autoRenew", "cns", "createdAt", "expiresAt", "id"]);
@@ -232,9 +232,9 @@ export function issueCert(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["autoRenew", "cns", "createdAt", "expiresAt", "id"]);
         }),
       ),
@@ -303,9 +303,9 @@ export function uploadCert(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["autoRenew", "cns", "createdAt", "expiresAt", "id"]);
         }),
       ),

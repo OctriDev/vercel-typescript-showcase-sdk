@@ -85,9 +85,9 @@ export function getVercelCiRepositorySettings(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["provider", "organizationId", "repository", "ciEnabled"]);
         }),
       ),
@@ -173,9 +173,9 @@ export function updateVercelCiRepositorySettings(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["provider", "organizationId", "repository", "ciEnabled"]);
         }),
       ),

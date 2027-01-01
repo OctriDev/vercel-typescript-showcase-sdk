@@ -118,9 +118,9 @@ export function listVercelCiJobDefinitions(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["jobDefinitions"]);
           checkItems(value, path, "jobDefinitions", (value, path) => {
             requireFields(value, path, [
@@ -214,9 +214,9 @@ export function getVercelCiJobDefinition(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["jobDefinition"]);
           checkField(value, path, "jobDefinition", (value, path) => {
             requireFields(value, path, [
@@ -276,9 +276,6 @@ export function listVercelCiJobRuns(
     };
     completed?: {
       completedAt: number;
-      /**
-       * Typed representation of the `ListVercelCiJobRunsResponseJobRunsItemCompletedConclusion` API schema.
-       */
       conclusion: ListVercelCiJobRunsResponseJobRunsItemCompletedConclusion;
       [key: string]: any;
     };
@@ -301,9 +298,6 @@ export function listVercelCiJobRuns(
           };
           completed?: {
             completedAt: number;
-            /**
-             * Typed representation of the `ListVercelCiJobRunsResponseJobRunsItemCompletedConclusion` API schema.
-             */
             conclusion: ListVercelCiJobRunsResponseJobRunsItemCompletedConclusion;
             [key: string]: any;
           };
@@ -331,9 +325,9 @@ export function listVercelCiJobRuns(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["jobRuns"]);
           checkItems(value, path, "jobRuns", (value, path) => {
             requireFields(value, path, [
@@ -403,9 +397,6 @@ export function getVercelCiJobRun(
     };
     completed?: {
       completedAt: number;
-      /**
-       * Typed representation of the `GetVercelCiJobRunResponseJobRunCompletedConclusion` API schema.
-       */
       conclusion: GetVercelCiJobRunResponseJobRunCompletedConclusion;
       [key: string]: any;
     };
@@ -428,9 +419,6 @@ export function getVercelCiJobRun(
           };
           completed?: {
             completedAt: number;
-            /**
-             * Typed representation of the `GetVercelCiJobRunResponseJobRunCompletedConclusion` API schema.
-             */
             conclusion: GetVercelCiJobRunResponseJobRunCompletedConclusion;
             [key: string]: any;
           };
@@ -459,9 +447,9 @@ export function getVercelCiJobRun(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["jobRun"]);
           checkField(value, path, "jobRun", (value, path) => {
             requireFields(value, path, [
@@ -534,9 +522,6 @@ export function listVercelCiTaskDefinitions(
     taskDefinitionId: string;
     name: string;
     packageDirectory?: string;
-    /**
-     * Typed representation of the `ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperation` API schema.
-     */
     operation: ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperation;
     dependencyTaskDefinitionIds: string[];
     createdAt: number;
@@ -555,9 +540,6 @@ export function listVercelCiTaskDefinitions(
           taskDefinitionId: string;
           name: string;
           packageDirectory?: string;
-          /**
-           * Typed representation of the `ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperation` API schema.
-           */
           operation: ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperation;
           dependencyTaskDefinitionIds: string[];
           createdAt: number;
@@ -586,9 +568,9 @@ export function listVercelCiTaskDefinitions(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["taskDefinitions"]);
           checkItems(value, path, "taskDefinitions", (value, path) => {
             requireFields(value, path, [
@@ -668,9 +650,6 @@ export function listVercelCiTaskRuns(
     };
     completed?: {
       completedAt: number;
-      /**
-       * Typed representation of the `ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusion` API schema.
-       */
       conclusion: ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusion;
       [key: string]: any;
     };
@@ -702,9 +681,6 @@ export function listVercelCiTaskRuns(
           };
           completed?: {
             completedAt: number;
-            /**
-             * Typed representation of the `ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusion` API schema.
-             */
             conclusion: ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusion;
             [key: string]: any;
           };
@@ -741,9 +717,9 @@ export function listVercelCiTaskRuns(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["taskRuns"]);
           checkItems(value, path, "taskRuns", (value, path) => {
             requireFields(value, path, [
@@ -826,7 +802,7 @@ export function getVercelCiInvocationLogs(
 }> {
   return sdkPromise(
     async () => {
-      if (level != null) {
+      if (level !== undefined) {
         validateItems("level", level, { min: 1 });
       }
 
@@ -858,9 +834,9 @@ export function getVercelCiInvocationLogs(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["lines"]);
           checkItems(value, path, "lines", (value, path) => {
             requireFields(value, path, ["level", "timestamp", "message"]);

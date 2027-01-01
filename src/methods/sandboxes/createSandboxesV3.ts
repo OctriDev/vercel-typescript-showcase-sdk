@@ -133,8 +133,6 @@ export interface CreateSandboxesV3Params {
  *
  * @param teamId - The Team identifier to perform the request on behalf of.
  * @param slug - The Team slug to perform the request on behalf of.
- * @param networkPolicy - Typed representation of the
- *   `CreateSandboxesV3RequestNetworkPolicy` API schema.
  * @param architecture - CPU architecture. Inherits a snapshot or single image
  *   manifest when omitted. Image indexes default to amd64. Must match the source.
  *   ARM64 creation requires API v3 or v4 without runtime and team access.
@@ -206,27 +204,27 @@ export function createSandboxesV3(
 }> {
   return sdkPromise(
     async () => {
-      if (ports != null) {
+      if (ports !== undefined) {
         validateItems("ports", ports, { max: 15 });
       }
 
-      if (image != null) {
+      if (image !== undefined) {
         validateLength("image", image, { max: 255 });
       }
 
-      if (timeout != null) {
+      if (timeout !== undefined) {
         validateRange("timeout", timeout, { min: 1000 });
       }
 
-      if (failoverRegions != null) {
+      if (failoverRegions !== undefined) {
         validateItems("failoverRegions", failoverRegions, { max: 19 });
       }
 
-      if (networkId != null) {
+      if (networkId !== undefined) {
         validateLength("networkId", networkId, { max: 255 });
       }
 
-      if (name != null) {
+      if (name !== undefined) {
         validateLength("name", name, { max: 128 });
         validatePattern("name", name, "^[a-zA-Z0-9_-]+$");
       }
@@ -275,12 +273,12 @@ export function createSandboxesV3(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["routes", "sandbox", "session"]);
               checkItems(value, path, "routes", checkSandboxPublicRoute);
               checkField(value, path, "sandbox", checkNamedSandbox);
@@ -407,8 +405,6 @@ export interface CreateSandboxesV4Params {
  *
  * @param teamId - The Team identifier to perform the request on behalf of.
  * @param slug - The Team slug to perform the request on behalf of.
- * @param networkPolicy - Typed representation of the
- *   `CreateSandboxesV4RequestNetworkPolicy` API schema.
  * @param architecture - CPU architecture. Inherits a snapshot or single image
  *   manifest when omitted. Image indexes default to amd64. Must match the source.
  *   ARM64 creation requires API v3 or v4 without runtime and team access.
@@ -482,27 +478,27 @@ export function createSandboxesV4(
 }> {
   return sdkPromise(
     async () => {
-      if (ports != null) {
+      if (ports !== undefined) {
         validateItems("ports", ports, { max: 15 });
       }
 
-      if (image != null) {
+      if (image !== undefined) {
         validateLength("image", image, { max: 255 });
       }
 
-      if (timeout != null) {
+      if (timeout !== undefined) {
         validateRange("timeout", timeout, { min: 1000 });
       }
 
-      if (failoverRegions != null) {
+      if (failoverRegions !== undefined) {
         validateItems("failoverRegions", failoverRegions, { max: 19 });
       }
 
-      if (networkId != null) {
+      if (networkId !== undefined) {
         validateLength("networkId", networkId, { max: 255 });
       }
 
-      if (name != null) {
+      if (name !== undefined) {
         validateLength("name", name, { max: 128 });
         validatePattern("name", name, "^[a-zA-Z0-9_-]+$");
       }
@@ -551,12 +547,12 @@ export function createSandboxesV4(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["routes", "sandbox", "session"]);
               checkItems(value, path, "routes", checkSandboxPublicRoute);
               checkField(value, path, "sandbox", checkNamedSandbox);

@@ -74,9 +74,9 @@ export function createProjectTransferRequest(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["code"]);
         }),
       ),
@@ -145,7 +145,7 @@ export function acceptProjectTransferRequest(
 }> {
   return sdkPromise(
     async () => {
-      if (newProjectName != null) {
+      if (newProjectName !== undefined) {
         validateLength("newProjectName", newProjectName, { max: 100 });
       }
 
@@ -183,9 +183,9 @@ export function acceptProjectTransferRequest(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, [
             "partnerCalls",
             "projectName",

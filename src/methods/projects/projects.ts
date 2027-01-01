@@ -237,9 +237,6 @@ export function listProjects(
       buildCommand?: string | null;
       commandForIgnoringBuildStep?: string | null;
       createdAt?: number;
-      /**
-       * Typed representation of the `ListProjectsResponseItemCreator` API schema.
-       */
       creator?: ListProjectsResponseItemCreator;
       customerSupportCodeVisibility?: boolean;
       /**
@@ -275,9 +272,6 @@ export function listProjects(
       env?: {
         comment?: string;
         configurationId?: string | null;
-        /**
-         * Typed representation of the `ListProjectsResponseItemEnvItemContentHint` API schema.
-         */
         contentHint?: ListProjectsResponseItemEnvItemContentHint | null;
         createdAt?: number;
         createdBy?: string | null;
@@ -560,9 +554,6 @@ export function listProjects(
         withCache?: boolean;
         [key: string]: any;
       }[];
-      /**
-       * Typed representation of the `ListProjectsResponseItemLink` API schema.
-       */
       link?: ListProjectsResponseItemLink;
       live?: boolean;
       name: string;
@@ -802,9 +793,6 @@ export function listProjects(
               | "scheme"
               | "trusted_source"
               | (string & {});
-            /**
-             * Typed representation of the `ListProjectsResponseItemSecurityFirewallRoutesItemHasItemValue` API schema.
-             */
             value?: ListProjectsResponseItemSecurityFirewallRoutesItemHasItemValue;
             [key: string]: any;
           }[];
@@ -827,9 +815,6 @@ export function listProjects(
               | "scheme"
               | "trusted_source"
               | (string & {});
-            /**
-             * Typed representation of the `ListProjectsResponseItemSecurityFirewallRoutesItemMissingItemValue` API schema.
-             */
             value?: ListProjectsResponseItemSecurityFirewallRoutesItemMissingItemValue;
             [key: string]: any;
           }[];
@@ -857,15 +842,9 @@ export function listProjects(
           responseHas?: {
             key?: string;
             type: "response_status" | (string & {});
-            /**
-             * Typed representation of the `ListProjectsResponseItemSecurityFirewallRoutesItemResponseHasItemValue` API schema.
-             */
             value?: ListProjectsResponseItemSecurityFirewallRoutesItemResponseHasItemValue;
             [key: string]: any;
           }[];
-          /**
-           * Typed representation of the `ListProjectsResponseItemSecurityFirewallRoutesItemSrc` API schema.
-           */
           src?: ListProjectsResponseItemSecurityFirewallRoutesItemSrc;
           status?: number;
           tierRequirement?: "priority" | (string & {});
@@ -5977,7 +5956,7 @@ export function listProjects(
 > {
   return sdkPromise(
     async () => {
-      if (search != null) {
+      if (search !== undefined) {
         validateLength("search", search, { max: 100 });
       }
 
@@ -6107,9 +6086,6 @@ export function listProjects(
             buildCommand?: string | null;
             commandForIgnoringBuildStep?: string | null;
             createdAt?: number;
-            /**
-             * Typed representation of the `ListProjectsResponseItemCreator` API schema.
-             */
             creator?: ListProjectsResponseItemCreator;
             customerSupportCodeVisibility?: boolean;
             /**
@@ -6145,9 +6121,6 @@ export function listProjects(
             env?: {
               comment?: string;
               configurationId?: string | null;
-              /**
-               * Typed representation of the `ListProjectsResponseItemEnvItemContentHint` API schema.
-               */
               contentHint?: ListProjectsResponseItemEnvItemContentHint | null;
               createdAt?: number;
               createdBy?: string | null;
@@ -6430,9 +6403,6 @@ export function listProjects(
               withCache?: boolean;
               [key: string]: any;
             }[];
-            /**
-             * Typed representation of the `ListProjectsResponseItemLink` API schema.
-             */
             link?: ListProjectsResponseItemLink;
             live?: boolean;
             name: string;
@@ -6672,9 +6642,6 @@ export function listProjects(
                     | "scheme"
                     | "trusted_source"
                     | (string & {});
-                  /**
-                   * Typed representation of the `ListProjectsResponseItemSecurityFirewallRoutesItemHasItemValue` API schema.
-                   */
                   value?: ListProjectsResponseItemSecurityFirewallRoutesItemHasItemValue;
                   [key: string]: any;
                 }[];
@@ -6697,9 +6664,6 @@ export function listProjects(
                     | "scheme"
                     | "trusted_source"
                     | (string & {});
-                  /**
-                   * Typed representation of the `ListProjectsResponseItemSecurityFirewallRoutesItemMissingItemValue` API schema.
-                   */
                   value?: ListProjectsResponseItemSecurityFirewallRoutesItemMissingItemValue;
                   [key: string]: any;
                 }[];
@@ -6727,15 +6691,9 @@ export function listProjects(
                 responseHas?: {
                   key?: string;
                   type: "response_status" | (string & {});
-                  /**
-                   * Typed representation of the `ListProjectsResponseItemSecurityFirewallRoutesItemResponseHasItemValue` API schema.
-                   */
                   value?: ListProjectsResponseItemSecurityFirewallRoutesItemResponseHasItemValue;
                   [key: string]: any;
                 }[];
-                /**
-                 * Typed representation of the `ListProjectsResponseItemSecurityFirewallRoutesItemSrc` API schema.
-                 */
                 src?: ListProjectsResponseItemSecurityFirewallRoutesItemSrc;
                 status?: number;
                 tierRequirement?: "priority" | (string & {});
@@ -11919,12 +11877,12 @@ export function listProjects(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               checkEach(value, path, (value, path) => {
                 requireFields(value, path, [
                   "accountId",
@@ -13820,9 +13778,6 @@ export function listProjects(
                 buildCommand?: string | null;
                 commandForIgnoringBuildStep?: string | null;
                 createdAt?: number;
-                /**
-                 * Typed representation of the `ListProjectsResponseItemCreator` API schema.
-                 */
                 creator?: ListProjectsResponseItemCreator;
                 customerSupportCodeVisibility?: boolean;
                 /**
@@ -13858,9 +13813,6 @@ export function listProjects(
                 env?: {
                   comment?: string;
                   configurationId?: string | null;
-                  /**
-                   * Typed representation of the `ListProjectsResponseItemEnvItemContentHint` API schema.
-                   */
                   contentHint?: ListProjectsResponseItemEnvItemContentHint | null;
                   createdAt?: number;
                   createdBy?: string | null;
@@ -14148,9 +14100,6 @@ export function listProjects(
                   withCache?: boolean;
                   [key: string]: any;
                 }[];
-                /**
-                 * Typed representation of the `ListProjectsResponseItemLink` API schema.
-                 */
                 link?: ListProjectsResponseItemLink;
                 live?: boolean;
                 name: string;
@@ -14393,9 +14342,6 @@ export function listProjects(
                         | "scheme"
                         | "trusted_source"
                         | (string & {});
-                      /**
-                       * Typed representation of the `ListProjectsResponseItemSecurityFirewallRoutesItemHasItemValue` API schema.
-                       */
                       value?: ListProjectsResponseItemSecurityFirewallRoutesItemHasItemValue;
                       [key: string]: any;
                     }[];
@@ -14418,9 +14364,6 @@ export function listProjects(
                         | "scheme"
                         | "trusted_source"
                         | (string & {});
-                      /**
-                       * Typed representation of the `ListProjectsResponseItemSecurityFirewallRoutesItemMissingItemValue` API schema.
-                       */
                       value?: ListProjectsResponseItemSecurityFirewallRoutesItemMissingItemValue;
                       [key: string]: any;
                     }[];
@@ -14448,15 +14391,9 @@ export function listProjects(
                     responseHas?: {
                       key?: string;
                       type: "response_status" | (string & {});
-                      /**
-                       * Typed representation of the `ListProjectsResponseItemSecurityFirewallRoutesItemResponseHasItemValue` API schema.
-                       */
                       value?: ListProjectsResponseItemSecurityFirewallRoutesItemResponseHasItemValue;
                       [key: string]: any;
                     }[];
-                    /**
-                     * Typed representation of the `ListProjectsResponseItemSecurityFirewallRoutesItemSrc` API schema.
-                     */
                     src?: ListProjectsResponseItemSecurityFirewallRoutesItemSrc;
                     status?: number;
                     tierRequirement?: "priority" | (string & {});

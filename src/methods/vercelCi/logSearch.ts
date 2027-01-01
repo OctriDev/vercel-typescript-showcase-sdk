@@ -70,9 +70,6 @@ export function searchVercelCiLogs(
       taskDefinitionId: string;
       taskName: string;
       taskRunAttempt?: number;
-      /**
-       * Typed representation of the `SearchVercelCiLogsResponseInvocationsItemTasksItemConclusion` API schema.
-       */
       conclusion?: SearchVercelCiLogsResponseInvocationsItemTasksItemConclusion;
       lines: {
         level: string;
@@ -96,7 +93,7 @@ export function searchVercelCiLogs(
 
       validateLength("search", search, { max: 256 });
 
-      if (level != null) {
+      if (level !== undefined) {
         validateItems("level", level, { min: 1 });
       }
 
@@ -111,9 +108,6 @@ export function searchVercelCiLogs(
             taskDefinitionId: string;
             taskName: string;
             taskRunAttempt?: number;
-            /**
-             * Typed representation of the `SearchVercelCiLogsResponseInvocationsItemTasksItemConclusion` API schema.
-             */
             conclusion?: SearchVercelCiLogsResponseInvocationsItemTasksItemConclusion;
             lines: {
               level: string;
@@ -152,9 +146,9 @@ export function searchVercelCiLogs(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["invocations", "hasMore"]);
           checkItems(value, path, "invocations", (value, path) => {
             requireFields(value, path, ["invocationId", "attempt", "tasks"]);

@@ -46,10 +46,10 @@ export function createAiGatewayRule(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkAiGatewayRule)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkAiGatewayRule)),
+        response.data,
       ),
   );
 }
@@ -69,7 +69,7 @@ function _listAiGatewayRules(
 ): SdkPromise<SdkResource<AiGatewayRuleList>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1 });
       }
 
@@ -89,10 +89,10 @@ function _listAiGatewayRules(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkAiGatewayRuleList)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkAiGatewayRuleList)),
+        response.data,
       ),
   );
 }
@@ -124,8 +124,8 @@ export async function* listAiGatewayRules(
     const _items = _page.rules ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextCursor;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextCursor ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -140,10 +140,10 @@ export async function* listAiGatewayRulesPages(
     const _page = await _listAiGatewayRules(config, { ...params, cursor: _cursor }, requestOptions);
     const _items = _page.rules ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextCursor;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextCursor ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -182,10 +182,10 @@ export function updateAiGatewayRule(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkAiGatewayRule)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkAiGatewayRule)),
+        response.data,
       ),
   );
 }

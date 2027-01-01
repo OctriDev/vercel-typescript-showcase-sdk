@@ -54,14 +54,14 @@ export function getEdgeConfigItems(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResources(
-        sdkDecode(_resp, () =>
-          checkResponse(_resp.data, (value, path) => {
+        sdkDecode(response, () =>
+          checkResponse(response.data, (value, path) => {
             checkEach(value, path, checkGlobalConfigItem);
           }),
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -113,9 +113,9 @@ export function patchEdgeConfigItems(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["status"]);
         }),
       ),

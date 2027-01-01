@@ -45,9 +45,9 @@ export function getRollingReleaseBillingStatus(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, checkGetRollingReleaseBillingStatusResponse),
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, checkGetRollingReleaseBillingStatusResponse),
       ),
   );
 }

@@ -46,19 +46,10 @@ export interface Team {
    * The team's billing plan.
    */
   billing: {
-    /**
-     * Required enumerated value serialized in the `plan` wire field.
-     */
     plan: "enterprise" | "hobby" | "pro" | (string & {});
     [key: string]: any;
   } | null;
-  /**
-   * Optional object value serialized in the `connect` wire field.
-   */
   connect?: {
-    /**
-     * Optional enumerated value serialized in the `enabled` wire field.
-     */
     enabled?: boolean;
     [key: string]: any;
   };
@@ -82,23 +73,11 @@ export interface Team {
    * Default deployment protection for this team null indicates protection is disabled
    */
   defaultDeploymentProtection?: {
-    /**
-     * Optional object value serialized in the `passwordProtection` wire field.
-     */
     passwordProtection?: {
-      /**
-       * Required `string` value serialized in the `deploymentType` wire field.
-       */
       deploymentType: string;
       [key: string]: any;
     } | null;
-    /**
-     * Optional object value serialized in the `ssoProtection` wire field.
-     */
     ssoProtection?: {
-      /**
-       * Required `string` value serialized in the `deploymentType` wire field.
-       */
       deploymentType: string;
       [key: string]: any;
     } | null;
@@ -199,9 +178,6 @@ export interface Team {
    * Default roles for the team.
    */
   defaultRoles?: {
-    /**
-     * Optional array value serialized in the `teamPermissions` wire field.
-     */
     teamPermissions?: (
       | "AiGatewayBudgetManager"
       | "AiGatewayCredits"
@@ -224,9 +200,6 @@ export interface Team {
       | "WorkflowDecryptor"
       | (string & {})
     )[];
-    /**
-     * Optional array value serialized in the `teamRoles` wire field.
-     */
     teamRoles?: (
       | "BILLING"
       | "CONTRIBUTOR"
@@ -244,21 +217,9 @@ export interface Team {
    * Composable deployment-time policy for the team. Used as the default for every project on the team, with optional per-project overrides on `project.deploymentPolicy`.
    */
   deploymentPolicy?: {
-    /**
-     * Optional array value serialized in the `deploymentSources` wire field.
-     */
     deploymentSources?: {
-      /**
-       * Required enumerated value serialized in the `enabled` wire field.
-       */
       enabled: boolean;
-      /**
-       * Required array value serialized in the `environments` wire field.
-       */
       environments: TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItem[];
-      /**
-       * Required array value serialized in the `sources` wire field.
-       */
       sources: (
         | "cli"
         | "deploy-hook"
@@ -270,21 +231,9 @@ export interface Team {
       )[];
       [key: string]: any;
     }[];
-    /**
-     * Optional array value serialized in the `gitSources` wire field.
-     */
     gitSources?: {
-      /**
-       * Required enumerated value serialized in the `enabled` wire field.
-       */
       enabled: boolean;
-      /**
-       * Required array value serialized in the `environments` wire field.
-       */
       environments: TeamDeploymentPolicyGitSourcesItemEnvironmentsItem[];
-      /**
-       * Required array value serialized in the `sources` wire field.
-       */
       sources: TeamDeploymentPolicyGitSourcesItemSourcesItem[];
       [key: string]: any;
     }[];
@@ -294,9 +243,6 @@ export interface Team {
    * Pro deployment-storage pricing rollout cohort and milestones. Absent when the team has not been placed in a rollout cohort yet.
    */
   deploymentStorageRollout?: {
-    /**
-     * Required enumerated value serialized in the `cohort` wire field.
-     */
     cohort:
       | "already_metered"
       | "extreme"
@@ -310,9 +256,6 @@ export interface Team {
      * When team-wide metering was recorded for this rollout.
      */
     meteredAt?: number;
-    /**
-     * Optional enumerated value serialized in the `meterReason` wire field.
-     */
     meterReason?: "low_scheduled" | "medium_scheduled" | "retention_opt_out" | (string & {});
     /**
      * When the calendar retention-reduce migration applied 30d retention.
@@ -330,9 +273,6 @@ export interface Team {
    * @example "Our mission is to make cloud computing accessible to everyone."
    */
   description: string | null;
-  /**
-   * Optional API value serialized in the `disableHardAutoBlocks` wire field.
-   */
   disableHardAutoBlocks?: number | boolean;
   /**
    * Default for projects in the team. When `true`, projects in this team will not emit GitHub
@@ -402,21 +342,9 @@ export interface Team {
    * @example "hasihf9e89"
    */
   inviteCode?: string;
-  /**
-   * Optional array value serialized in the `ipBuckets` wire field.
-   */
   ipBuckets?: {
-    /**
-     * Required `string` value serialized in the `bucket` wire field.
-     */
     bucket: string;
-    /**
-     * Optional enumerated value serialized in the `default` wire field.
-     */
     default?: boolean;
-    /**
-     * Optional `number` value serialized in the `supportUntil` wire field.
-     */
     supportUntil?: number;
     [key: string]: any;
   }[];
@@ -428,67 +356,22 @@ export interface Team {
    * The membership of the authenticated User in relation to the Team.
    */
   membership?: {
-    /**
-     * Optional `number` value serialized in the `accessRequestedAt` wire field.
-     */
     accessRequestedAt?: number;
-    /**
-     * Required enumerated value serialized in the `confirmed` wire field.
-     */
     confirmed: boolean;
-    /**
-     * Required `number` value serialized in the `created` wire field.
-     */
     created: number;
-    /**
-     * Required `number` value serialized in the `createdAt` wire field.
-     */
     createdAt: number;
-    /**
-     * Optional array value serialized in the `entitlements` wire field.
-     */
     entitlements?: {
-      /**
-       * Required `string` value serialized in the `entitlement` wire field.
-       */
       entitlement: string;
       [key: string]: any;
     }[];
-    /**
-     * Optional enumerated value serialized in the `isOrgBackingTeamMembership` wire field.
-     */
     isOrgBackingTeamMembership?: boolean;
-    /**
-     * Optional object value serialized in the `joinedFrom` wire field.
-     */
     joinedFrom?: {
-      /**
-       * Optional `string` value serialized in the `commitId` wire field.
-       */
       commitId?: string;
-      /**
-       * Optional `number` value serialized in the `dsyncConnectedAt` wire field.
-       */
       dsyncConnectedAt?: number;
-      /**
-       * Optional `string` value serialized in the `dsyncUserId` wire field.
-       */
       dsyncUserId?: string;
-      /**
-       * Optional API value serialized in the `gitUserId` wire field.
-       */
       gitUserId?: string | number;
-      /**
-       * Optional `string` value serialized in the `gitUserLogin` wire field.
-       */
       gitUserLogin?: string;
-      /**
-       * Optional `string` value serialized in the `idpUserId` wire field.
-       */
       idpUserId?: string;
-      /**
-       * Required enumerated value serialized in the `origin` wire field.
-       */
       origin:
         | "account-update"
         | "bitbucket"
@@ -510,31 +393,13 @@ export interface Team {
         | "saml"
         | "teams"
         | (string & {});
-      /**
-       * Optional `string` value serialized in the `repoId` wire field.
-       */
       repoId?: string;
-      /**
-       * Optional `string` value serialized in the `repoPath` wire field.
-       */
       repoPath?: string;
-      /**
-       * Optional `number` value serialized in the `ssoConnectedAt` wire field.
-       */
       ssoConnectedAt?: number;
-      /**
-       * Optional `string` value serialized in the `ssoUserId` wire field.
-       */
       ssoUserId?: string;
       [key: string]: any;
     };
-    /**
-     * Optional `string` value serialized in the `organizationId` wire field.
-     */
     organizationId?: string;
-    /**
-     * Required enumerated value serialized in the `role` wire field.
-     */
     role:
       | "BILLING"
       | "CONTRIBUTOR"
@@ -545,13 +410,7 @@ export interface Team {
       | "VIEWER"
       | "VIEWER_FOR_PLUS"
       | (string & {});
-    /**
-     * Optional `string` value serialized in the `teamId` wire field.
-     */
     teamId?: string;
-    /**
-     * Optional array value serialized in the `teamPermissions` wire field.
-     */
     teamPermissions?: (
       | "AiGatewayBudgetManager"
       | "AiGatewayCredits"
@@ -574,9 +433,6 @@ export interface Team {
       | "WorkflowDecryptor"
       | (string & {})
     )[];
-    /**
-     * Optional array value serialized in the `teamRoles` wire field.
-     */
     teamRoles?: (
       | "BILLING"
       | "CONTRIBUTOR"
@@ -588,9 +444,6 @@ export interface Team {
       | "VIEWER_FOR_PLUS"
       | (string & {})
     )[];
-    /**
-     * Optional `string` value serialized in the `uid` wire field.
-     */
     uid?: string;
     [key: string]: any;
   };
@@ -604,9 +457,6 @@ export interface Team {
    * NSNB configuration for the team.
    */
   nsnbConfig?: {
-    /**
-     * Required enumerated value serialized in the `preference` wire field.
-     */
     preference: "auto-approval" | "block" | "manual-approval" | (string & {});
     [key: string]: any;
   };
@@ -645,9 +495,6 @@ export interface Team {
    * Is remote caching enabled for this team
    */
   remoteCaching?: {
-    /**
-     * Optional enumerated value serialized in the `enabled` wire field.
-     */
     enabled?: boolean;
     [key: string]: any;
   };
@@ -657,21 +504,12 @@ export interface Team {
    * `project.gitProviderOptions.requireVerifiedCommits` (gated by `Project:Update`).
    */
   requireVerifiedCommits?: boolean;
-  /**
-   * Optional object value serialized in the `resourceConfig` wire field.
-   */
   resourceConfig?: {
     /**
      * The maximum number of blob stores an account can create.
      */
     blobStores?: number;
-    /**
-     * Optional object value serialized in the `buildEntitlements` wire field.
-     */
     buildEntitlements?: {
-      /**
-       * Optional enumerated value serialized in the `enhancedBuilds` wire field.
-       */
       enhancedBuilds?: boolean;
       [key: string]: any;
     };
@@ -764,9 +602,6 @@ export interface Team {
        * @example "OktaSAML"
        */
       type: string;
-      /**
-       * Required `string` value serialized in the `status` wire field.
-       */
       status: string;
       [key: string]: any;
     };
@@ -898,13 +733,7 @@ export interface Team {
    * When enabled, creating and managing connectors requires Owner role or the ConnectorManager permission.
    */
   strictConnectors?: {
-    /**
-     * Required enumerated value serialized in the `enabled` wire field.
-     */
     enabled: boolean;
-    /**
-     * Required `number` value serialized in the `updatedAt` wire field.
-     */
     updatedAt: number;
     [key: string]: any;
   };
@@ -912,13 +741,7 @@ export interface Team {
    * When enabled, deployment protection settings require stricter permissions (owner-only).
    */
   strictDeploymentProtectionSettings?: {
-    /**
-     * Required enumerated value serialized in the `enabled` wire field.
-     */
     enabled: boolean;
-    /**
-     * Required `number` value serialized in the `updatedAt` wire field.
-     */
     updatedAt: number;
     [key: string]: any;
   };
@@ -926,13 +749,7 @@ export interface Team {
    * When enabled, adding, changing, or removing project password protection requires Owner role.
    */
   strictPasswordProtectionSettings?: {
-    /**
-     * Required enumerated value serialized in the `enabled` wire field.
-     */
     enabled: boolean;
-    /**
-     * Required `number` value serialized in the `updatedAt` wire field.
-     */
     updatedAt: number;
     [key: string]: any;
   };
@@ -940,13 +757,7 @@ export interface Team {
    * When enabled, creating shareable links requires Owner role.
    */
   strictShareableLinks?: {
-    /**
-     * Required enumerated value serialized in the `enabled` wire field.
-     */
     enabled: boolean;
-    /**
-     * Required `number` value serialized in the `updatedAt` wire field.
-     */
     updatedAt: number;
     [key: string]: any;
   };

@@ -99,12 +99,12 @@ export function exchangeSsoToken(
         body: toWire(body, "exchangeSsoToken body"),
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, checkExchangeSsoTokenResponse),
+            checkResponse(response.data, checkExchangeSsoTokenResponse),
             "ExchangeSsoTokenResponse",
           ) as ExchangeSsoTokenResponse,
       ),
@@ -130,7 +130,8 @@ export function listAuthTokens(
         ...requestOptions,
         config,
       }),
-    (_resp) => sdkDecode(_resp, () => checkResponse(_resp.data, checkListAuthTokensResponse)),
+    (response) =>
+      sdkDecode(response, () => checkResponse(response.data, checkListAuthTokensResponse)),
   );
 }
 
@@ -204,9 +205,9 @@ export function createAuthToken(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["bearerToken", "token"]);
           checkField(value, path, "token", checkAuthToken);
         }),
@@ -256,9 +257,9 @@ export function getAuthToken(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["token"]);
           checkField(value, path, "token", checkAuthToken);
         }),
@@ -322,9 +323,9 @@ export function deleteAuthToken(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["tokenId"]);
         }),
       ),

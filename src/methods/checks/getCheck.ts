@@ -174,12 +174,12 @@ export function getCheck(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, [
                 "blocking",
                 "createdAt",
@@ -486,11 +486,11 @@ export function updateCheck(
 }> {
   return sdkPromise(
     async () => {
-      if (name != null) {
+      if (name !== undefined) {
         validateLength("name", name, { max: 100 });
       }
 
-      if (path != null) {
+      if (path !== undefined) {
         validateLength("path", path, { max: 255 });
       }
 
@@ -577,12 +577,12 @@ export function updateCheck(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, [
                 "blocking",
                 "createdAt",

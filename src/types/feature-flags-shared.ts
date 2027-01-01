@@ -13,25 +13,10 @@ import {
   requireFields,
 } from "../response-checks";
 
-/**
- * Typed representation of the `Flag` API schema.
- */
 export interface Flag {
-  /**
-   * Required `number` value serialized in the `createdAt` wire field.
-   */
   createdAt: number;
-  /**
-   * Required `string` value serialized in the `createdBy` wire field.
-   */
   createdBy: string;
-  /**
-   * Optional `string` value serialized in the `description` wire field.
-   */
   description?: string;
-  /**
-   * Required object value serialized in the `environments` wire field.
-   */
   environments: {
     [key: string]: {
       active: boolean;
@@ -219,103 +204,31 @@ export interface Flag {
       [key: string]: any;
     };
   };
-  /**
-   * Required `string` value serialized in the `id` wire field.
-   */
   id: string;
-  /**
-   * Required enumerated value serialized in the `kind` wire field.
-   */
   kind: "boolean" | "json" | "number" | "string" | (string & {});
-  /**
-   * Optional array value serialized in the `maintainerIds` wire field.
-   */
   maintainerIds?: string[];
-  /**
-   * Required `string` value serialized in the `ownerId` wire field.
-   */
   ownerId: string;
-  /**
-   * Optional enumerated value serialized in the `permanent` wire field.
-   */
   permanent?: boolean;
-  /**
-   * Required `string` value serialized in the `projectId` wire field.
-   */
   projectId: string;
-  /**
-   * Required `number` value serialized in the `revision` wire field.
-   */
   revision: number;
-  /**
-   * Required `number` value serialized in the `seed` wire field.
-   */
   seed: number;
-  /**
-   * Optional enumerated value serialized in the `seenInProduction` wire field.
-   */
   seenInProduction?: boolean;
-  /**
-   * Required `string` value serialized in the `slug` wire field.
-   */
   slug: string;
-  /**
-   * Required enumerated value serialized in the `state` wire field.
-   */
   state: "active" | "archived" | (string & {});
-  /**
-   * Optional array value serialized in the `tags` wire field.
-   */
   tags?: string[];
-  /**
-   * Required enumerated value serialized in the `typeName` wire field.
-   */
   typeName: "flag";
-  /**
-   * Required `number` value serialized in the `updatedAt` wire field.
-   */
   updatedAt: number;
-  /**
-   * Optional `string` value serialized in the `updatedBy` wire field.
-   */
   updatedBy?: string;
-  /**
-   * Required array value serialized in the `variants` wire field.
-   */
   variants: {
-    /**
-     * Optional `string` value serialized in the `description` wire field.
-     */
     description?: string;
-    /**
-     * Required `string` value serialized in the `id` wire field.
-     */
     id: string;
-    /**
-     * Optional `string` value serialized in the `label` wire field.
-     */
     label?: string;
-    /**
-     * Required API value serialized in the `value` wire field.
-     */
     value: string | number | { [key: string]: unknown } | unknown[] | boolean | null;
     [key: string]: any;
   }[];
-  /**
-   * Optional object value serialized in the `metadata` wire field.
-   */
   metadata?: {
-    /**
-     * Optional object value serialized in the `creator` wire field.
-     */
     creator?: {
-      /**
-       * Required `string` value serialized in the `id` wire field.
-       */
       id: string;
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
       [key: string]: any;
     };
@@ -498,69 +411,21 @@ export const checkFlag: ResponseCheck = (value, path) => {
   });
 };
 
-/**
- * Typed representation of the `MarketplaceFlag` API schema.
- */
 export interface MarketplaceFlag {
-  /**
-   * Optional enumerated value serialized in the `category` wire field.
-   */
   category?: "experiment" | "flag" | (string & {});
-  /**
-   * Optional `number` value serialized in the `createdAt` wire field.
-   */
   createdAt?: number;
-  /**
-   * Optional `string` value serialized in the `description` wire field.
-   */
   description?: string;
-  /**
-   * Required `string` value serialized in the `externalId` wire field.
-   */
   externalId: string;
-  /**
-   * Required `string` value serialized in the `id` wire field.
-   */
   id: string;
-  /**
-   * Required `string` value serialized in the `integrationConfigurationId` wire field.
-   */
   integrationConfigurationId: string;
-  /**
-   * Optional `string` value serialized in the `name` wire field.
-   */
   name?: string;
-  /**
-   * Required `string` value serialized in the `origin` wire field.
-   */
   origin: string;
-  /**
-   * Required `string` value serialized in the `ownerId` wire field.
-   */
   ownerId: string;
-  /**
-   * Required `string` value serialized in the `projectId` wire field.
-   */
   projectId: string;
-  /**
-   * Required `string` value serialized in the `resourceId` wire field.
-   */
   resourceId: string;
-  /**
-   * Required `string` value serialized in the `slug` wire field.
-   */
   slug: string;
-  /**
-   * Required enumerated value serialized in the `state` wire field.
-   */
   state: "active" | "archived" | (string & {});
-  /**
-   * Required enumerated value serialized in the `typeName` wire field.
-   */
   typeName: "marketplaceFlag";
-  /**
-   * Optional `number` value serialized in the `updatedAt` wire field.
-   */
   updatedAt?: number;
   [key: string]: any;
 }
@@ -580,4 +445,256 @@ export const checkMarketplaceFlag: ResponseCheck = (value, path) => {
     "typeName",
   ]);
   checkEnum(value, path, "typeName", ["marketplaceFlag"]);
+};
+
+export interface Segment {
+  createdAt: number;
+  createdBy?: string;
+  data: {
+    exclude?: {
+      [key: string]: {
+        [key: string]: {
+          note?: string;
+          value: string;
+          [key: string]: any;
+        }[];
+      };
+    };
+    include?: {
+      [key: string]: {
+        [key: string]: {
+          note?: string;
+          value: string;
+          [key: string]: any;
+        }[];
+      };
+    };
+    rules?: {
+      conditions: {
+        cmp:
+          | "!contains"
+          | "!endsWith"
+          | "!eq"
+          | "!ex"
+          | "!oneOf"
+          | "!regex"
+          | "!startsWith"
+          | "after"
+          | "before"
+          | "contains"
+          | "containsAllOf"
+          | "containsAnyOf"
+          | "containsNoneOf"
+          | "endsWith"
+          | "eq"
+          | "ex"
+          | "gt"
+          | "gte"
+          | "lt"
+          | "lte"
+          | "oneOf"
+          | "regex"
+          | "startsWith"
+          | (string & {});
+        cmpOptions?: {
+          ignoreCase?: boolean;
+          [key: string]: any;
+        };
+        lhs: SegmentDataRulesItemConditionsItemLhs;
+        rhs?: SegmentDataRulesItemConditionsItemRhs;
+        [key: string]: any;
+      }[];
+      id: string;
+      outcome: SegmentDataRulesItemOutcome;
+      [key: string]: any;
+    }[];
+    [key: string]: any;
+  };
+  description?: string;
+  hint: string;
+  id: string;
+  label: string;
+  projectId: string;
+  slug: string;
+  typeName: "segment" | (string & {});
+  updatedAt: number;
+  usedByFlags?: string[];
+  usedBySegments?: string[];
+  metadata?: {
+    creator?: {
+      id: string;
+      name: string;
+      [key: string]: any;
+    };
+    [key: string]: any;
+  };
+  [key: string]: any;
+}
+
+/** Checks a {@link Segment} as the API sent it. */
+export const checkSegment: ResponseCheck = (value, path) => {
+  requireFields(value, path, [
+    "createdAt",
+    "data",
+    "hint",
+    "id",
+    "label",
+    "projectId",
+    "slug",
+    "typeName",
+    "updatedAt",
+  ]);
+  checkField(value, path, "data", (value, path) => {
+    checkField(value, path, "exclude", (value, path) => {
+      checkOtherFields(value, path, (value, path) => {
+        checkOtherFields(value, path, (value, path) => {
+          checkEach(value, path, (value, path) => {
+            requireFields(value, path, ["value"]);
+          });
+        });
+      });
+    });
+    checkField(value, path, "include", (value, path) => {
+      checkOtherFields(value, path, (value, path) => {
+        checkOtherFields(value, path, (value, path) => {
+          checkEach(value, path, (value, path) => {
+            requireFields(value, path, ["value"]);
+          });
+        });
+      });
+    });
+    checkItems(value, path, "rules", (value, path) => {
+      requireFields(value, path, ["conditions", "id", "outcome"]);
+      checkItems(value, path, "conditions", (value, path) => {
+        requireFields(value, path, ["cmp", "lhs"]);
+        checkField(value, path, "lhs", checkSegmentDataRulesItemConditionsItemLhs);
+        checkField(value, path, "rhs", checkSegmentDataRulesItemConditionsItemRhs);
+      });
+      checkField(value, path, "outcome", checkSegmentDataRulesItemOutcome);
+    });
+  });
+  checkField(value, path, "metadata", (value, path) => {
+    checkField(value, path, "creator", (value, path) => {
+      requireFields(value, path, ["id", "name"]);
+    });
+  });
+};
+
+export type SegmentDataRulesItemConditionsItemLhs =
+  | {
+      type: "segment";
+      [key: string]: any;
+    }
+  | {
+      attribute: string;
+      kind: string;
+      type: "entity";
+      [key: string]: any;
+    };
+
+/** Checks a {@link SegmentDataRulesItemConditionsItemLhs} as the API sent it. */
+export const checkSegmentDataRulesItemConditionsItemLhs: ResponseCheck = (value, path) => {
+  if (typeof value === "object") {
+    checkFirstFit(value, path, [
+      (value, path) => {
+        requireFields(value, path, ["type"]);
+        checkEnum(value, path, "type", ["segment"]);
+      },
+      (value, path) => {
+        requireFields(value, path, ["attribute", "kind", "type"]);
+        checkEnum(value, path, "type", ["entity"]);
+      },
+    ]);
+  }
+};
+
+export type SegmentDataRulesItemConditionsItemRhs =
+  | string
+  | number
+  | {
+      items: (
+        | {
+            label?: string;
+            note?: string;
+            value: number;
+            [key: string]: any;
+          }
+        | {
+            label?: string;
+            note?: string;
+            value: string;
+            [key: string]: any;
+          }
+      )[];
+      type: "list" | "list/inline" | (string & {});
+      [key: string]: any;
+    }
+  | {
+      flags: string;
+      pattern: string;
+      type: "regex" | (string & {});
+      [key: string]: any;
+    }
+  | boolean;
+
+/** Checks a {@link SegmentDataRulesItemConditionsItemRhs} as the API sent it. */
+export const checkSegmentDataRulesItemConditionsItemRhs: ResponseCheck = (value, path) => {
+  if (typeof value === "object") {
+    checkFirstFit(value, path, [
+      (value, path) => {
+        requireFields(value, path, ["items", "type"]);
+        checkItems(value, path, "items", (value, path) => {
+          if (typeof value === "object") {
+            checkFirstFit(value, path, [
+              (value, path) => {
+                requireFields(value, path, ["value"]);
+              },
+              (value, path) => {
+                requireFields(value, path, ["value"]);
+              },
+            ]);
+          }
+        });
+      },
+      (value, path) => {
+        requireFields(value, path, ["flags", "pattern", "type"]);
+      },
+    ]);
+  }
+};
+
+export type SegmentDataRulesItemOutcome =
+  | {
+      type: "all";
+      [key: string]: any;
+    }
+  | {
+      base: {
+        attribute: string;
+        kind: string;
+        type: "entity" | (string & {});
+        [key: string]: any;
+      };
+      passPromille: number;
+      type: "split";
+      [key: string]: any;
+    };
+
+/** Checks a {@link SegmentDataRulesItemOutcome} as the API sent it. */
+export const checkSegmentDataRulesItemOutcome: ResponseCheck = (value, path) => {
+  if (typeof value === "object") {
+    checkFirstFit(value, path, [
+      (value, path) => {
+        requireFields(value, path, ["type"]);
+        checkEnum(value, path, "type", ["all"]);
+      },
+      (value, path) => {
+        requireFields(value, path, ["base", "passPromille", "type"]);
+        checkField(value, path, "base", (value, path) => {
+          requireFields(value, path, ["attribute", "kind", "type"]);
+        });
+        checkEnum(value, path, "type", ["split"]);
+      },
+    ]);
+  }
 };

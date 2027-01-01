@@ -137,11 +137,11 @@ export function createCustomEnvironment(
 }> {
   return sdkPromise(
     async () => {
-      if (slug_2 != null) {
+      if (slug_2 !== undefined) {
         validateLength("slug", slug_2, { max: 32 });
       }
 
-      if (description != null) {
+      if (description !== undefined) {
         validateLength("description", description, { max: 256 });
       }
 
@@ -242,9 +242,9 @@ export function createCustomEnvironment(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["createdAt", "id", "slug", "type", "updatedAt"]);
           checkField(value, path, "branchMatcher", (value, path) => {
             requireFields(value, path, ["pattern", "type"]);
@@ -471,9 +471,9 @@ export function listEnvironmentCustom(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["accountLimit", "environments"]);
           checkField(value, path, "accountLimit", (value, path) => {
             requireFields(value, path, ["total"]);
@@ -686,9 +686,9 @@ export function getCustomEnvironment(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["createdAt", "id", "slug", "type", "updatedAt"]);
           checkField(value, path, "branchMatcher", (value, path) => {
             requireFields(value, path, ["pattern", "type"]);

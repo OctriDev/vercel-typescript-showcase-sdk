@@ -95,7 +95,7 @@ export function listPromoteAliases(
 > {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { max: 100 });
       }
 
@@ -131,6 +131,6 @@ export function listPromoteAliases(
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }

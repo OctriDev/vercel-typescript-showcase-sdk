@@ -52,10 +52,10 @@ export function getEdgeConfigItem(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkGlobalConfigItem)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkGlobalConfigItem)),
+        response.data,
       ),
   );
 }

@@ -67,7 +67,7 @@ export function listAccessGroupMembers(
 }> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 100 });
       }
 
@@ -113,9 +113,9 @@ export function listAccessGroupMembers(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["members", "pagination"]);
           checkItems(value, path, "members", (value, path) => {
             requireFields(value, path, ["email", "teamRole", "uid", "username"]);

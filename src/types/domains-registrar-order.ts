@@ -9,17 +9,8 @@ export type OrderId = string;
  * The total price of the order is too high.
  */
 export interface OrderTooExpensive {
-  /**
-   * Required enumerated value serialized in the `status` wire field.
-   */
   status: number;
-  /**
-   * Required enumerated value serialized in the `code` wire field.
-   */
   code: "order_too_expensive" | (string & {});
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
 }
 

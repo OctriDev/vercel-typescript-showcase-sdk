@@ -88,9 +88,9 @@ export function getSdkKeys(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["data"]);
           checkItems(value, path, "data", (value, path) => {
             requireFields(value, path, [
@@ -153,10 +153,10 @@ export function createSdkKey(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkFlagsSdkKeyWithSecrets)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkFlagsSdkKeyWithSecrets)),
+        response.data,
       ),
   );
 }

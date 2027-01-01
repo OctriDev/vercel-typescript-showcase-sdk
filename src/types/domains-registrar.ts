@@ -15,17 +15,8 @@ import {
  * Additional contact information is required for the TLD.
  */
 export interface AdditionalContactInfoRequired {
-  /**
-   * Required enumerated value serialized in the `status` wire field.
-   */
   status: number;
-  /**
-   * Required enumerated value serialized in the `code` wire field.
-   */
   code: "additional_contact_info_required" | (string & {});
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
 }
 
@@ -34,21 +25,9 @@ export const checkAdditionalContactInfoRequired: ResponseCheck = (value, path) =
   requireFields(value, path, ["status", "code", "message"]);
 };
 
-/**
- * Typed representation of the `BadRequest` API schema.
- */
 export interface BadRequest {
-  /**
-   * Required enumerated value serialized in the `status` wire field.
-   */
   status: number;
-  /**
-   * Required enumerated value serialized in the `code` wire field.
-   */
   code: "bad_request" | (string & {});
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
 }
 
@@ -61,17 +40,8 @@ export const checkBadRequest: ResponseCheck = (value, path) => {
  * The domain was bought too recently to determine verification status.
  */
 export interface BoughtTooRecently {
-  /**
-   * Required enumerated value serialized in the `status` wire field.
-   */
   status: number;
-  /**
-   * Required enumerated value serialized in the `code` wire field.
-   */
   code: "bought_too_recently" | (string & {});
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
 }
 
@@ -88,17 +58,8 @@ export type DateFromString = string;
  * The operation cannot be completed because DNSSEC is enabled for the domain.
  */
 export interface DNSSECEnabled {
-  /**
-   * Required enumerated value serialized in the `status` wire field.
-   */
   status: number;
-  /**
-   * Required enumerated value serialized in the `code` wire field.
-   */
   code: "dnssec_enabled" | (string & {});
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
 }
 
@@ -111,17 +72,8 @@ export const checkDNSSECEnabled: ResponseCheck = (value, path) => {
  * Duplicate domains were provided.
  */
 export interface DuplicateDomains {
-  /**
-   * Required enumerated value serialized in the `status` wire field.
-   */
   status: number;
-  /**
-   * Required enumerated value serialized in the `code` wire field.
-   */
   code: "duplicate_domains" | (string & {});
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
 }
 
@@ -138,17 +90,8 @@ export type EmailAddress = string;
  * The TLD does not support emoji domain names.
  */
 export interface EmojiTldNotSupported {
-  /**
-   * Required enumerated value serialized in the `status` wire field.
-   */
   status: number;
-  /**
-   * Required enumerated value serialized in the `code` wire field.
-   */
   code: "emoji_tld_not_supported" | (string & {});
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
 }
 
@@ -161,17 +104,8 @@ export const checkEmojiTldNotSupported: ResponseCheck = (value, path) => {
  * The expected price passed does not match the actual price.
  */
 export interface ExpectedPriceMismatch {
-  /**
-   * Required enumerated value serialized in the `status` wire field.
-   */
   status: number;
-  /**
-   * Required enumerated value serialized in the `code` wire field.
-   */
   code: "expected_price_mismatch" | (string & {});
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
 }
 
@@ -180,21 +114,9 @@ export const checkExpectedPriceMismatch: ResponseCheck = (value, path) => {
   requireFields(value, path, ["status", "code", "message"]);
 };
 
-/**
- * Typed representation of the `Forbidden` API schema.
- */
 export interface Forbidden {
-  /**
-   * Required enumerated value serialized in the `status` wire field.
-   */
   status: number;
-  /**
-   * Required enumerated value serialized in the `code` wire field.
-   */
   code: "forbidden";
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
 }
 
@@ -208,13 +130,7 @@ export const checkForbidden: ResponseCheck = (value, path) => {
  * The request did not match the expected schema
  */
 export interface HttpApiDecodeError {
-  /**
-   * Required array value serialized in the `issues` wire field.
-   */
   issues: Issue[];
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
 }
 
@@ -224,21 +140,9 @@ export const checkHttpApiDecodeError: ResponseCheck = (value, path) => {
   checkItems(value, path, "issues", checkIssue);
 };
 
-/**
- * Typed representation of the `InternalServerError` API schema.
- */
 export interface InternalServerError {
-  /**
-   * Required enumerated value serialized in the `status` wire field.
-   */
   status: number;
-  /**
-   * Required enumerated value serialized in the `code` wire field.
-   */
   code: "internal_server_error" | (string & {});
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
 }
 
@@ -251,17 +155,8 @@ export const checkInternalServerError: ResponseCheck = (value, path) => {
  * Additional contact information provided for the TLD is invalid.
  */
 export interface InvalidAdditionalContactInfo {
-  /**
-   * Required enumerated value serialized in the `status` wire field.
-   */
   status: number;
-  /**
-   * Required enumerated value serialized in the `code` wire field.
-   */
   code: "invalid_additional_contact_info" | (string & {});
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
 }
 
@@ -294,17 +189,8 @@ export const checkIssue: ResponseCheck = (value, path) => {
  * A language code is required for punycode domains.
  */
 export interface LanguageCodeRequired {
-  /**
-   * Required enumerated value serialized in the `status` wire field.
-   */
   status: number;
-  /**
-   * Required enumerated value serialized in the `code` wire field.
-   */
   code: "language_code_required" | (string & {});
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
 }
 
@@ -321,13 +207,7 @@ export type PropertyKey =
   | string
   | number
   | {
-      /**
-       * Required enumerated value serialized in the `_tag` wire field.
-       */
       tag: "symbol" | (string & {});
-      /**
-       * Required `string` value serialized in the `key` wire field.
-       */
       key: string;
     };
 
@@ -380,25 +260,10 @@ export const checkSearchDomainsResponseResultsItem: ResponseCheck = (value, path
   }
 };
 
-/**
- * Typed representation of the `Unauthorized` API schema.
- */
 export interface Unauthorized {
-  /**
-   * Required enumerated value serialized in the `status` wire field.
-   */
   status: number;
-  /**
-   * Required enumerated value serialized in the `code` wire field.
-   */
   code: "unauthorized" | (string & {});
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
-  /**
-   * Optional `string` value serialized in the `reason` wire field.
-   */
   reason?: string;
 }
 

@@ -223,9 +223,6 @@ export function getMicrofrontendsInGroup(
         }[]
       | null;
     createdAt?: number;
-    /**
-     * Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemCreator` API schema.
-     */
     creator?: GetMicrofrontendsInGroupResponseProjectsItemCreator;
     crons?: {
       definitions: {
@@ -483,9 +480,6 @@ export function getMicrofrontendsInGroup(
       action: "accept" | "cancel" | "delete" | (string & {});
       dismissedAt: number;
       key: string;
-      /**
-       * Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemDismissedToastsItemValue` API schema.
-       */
       value: GetMicrofrontendsInGroupResponseProjectsItemDismissedToastsItemValue | null;
       [key: string]: any;
     }[];
@@ -496,9 +490,6 @@ export function getMicrofrontendsInGroup(
     env?: {
       comment?: string;
       configurationId?: string | null;
-      /**
-       * Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHint` API schema.
-       */
       contentHint?: GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHint | null;
       createdAt?: number;
       createdBy?: string | null;
@@ -545,9 +536,6 @@ export function getMicrofrontendsInGroup(
       vsmValue?: string;
       [key: string]: any;
     }[];
-    /**
-     * Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemExpiration` API schema.
-     */
     expiration?: GetMicrofrontendsInGroupResponseProjectsItemExpiration;
     features?: {
       webAnalytics?: boolean;
@@ -825,14 +813,8 @@ export function getMicrofrontendsInGroup(
       withCache?: boolean;
       [key: string]: any;
     }[];
-    /**
-     * Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemLink` API schema.
-     */
     link?: GetMicrofrontendsInGroupResponseProjectsItemLink;
     live?: boolean;
-    /**
-     * Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemMicrofrontends` API schema.
-     */
     microfrontends?: GetMicrofrontendsInGroupResponseProjectsItemMicrofrontends;
     name: string;
     nodeVersion:
@@ -2669,9 +2651,6 @@ export function getMicrofrontendsInGroup(
     transferredFromAccountId?: string;
     transferStartedAt?: number;
     transferToAccountId?: string;
-    /**
-     * Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemTrustedIps` API schema.
-     */
     trustedIps?: GetMicrofrontendsInGroupResponseProjectsItemTrustedIps | null;
     trustedSources?: {
       /**
@@ -2955,9 +2934,6 @@ export function getMicrofrontendsInGroup(
               }[]
             | null;
           createdAt?: number;
-          /**
-           * Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemCreator` API schema.
-           */
           creator?: GetMicrofrontendsInGroupResponseProjectsItemCreator;
           crons?: {
             definitions: {
@@ -3215,9 +3191,6 @@ export function getMicrofrontendsInGroup(
             action: "accept" | "cancel" | "delete" | (string & {});
             dismissedAt: number;
             key: string;
-            /**
-             * Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemDismissedToastsItemValue` API schema.
-             */
             value: GetMicrofrontendsInGroupResponseProjectsItemDismissedToastsItemValue | null;
             [key: string]: any;
           }[];
@@ -3228,9 +3201,6 @@ export function getMicrofrontendsInGroup(
           env?: {
             comment?: string;
             configurationId?: string | null;
-            /**
-             * Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHint` API schema.
-             */
             contentHint?: GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHint | null;
             createdAt?: number;
             createdBy?: string | null;
@@ -3277,9 +3247,6 @@ export function getMicrofrontendsInGroup(
             vsmValue?: string;
             [key: string]: any;
           }[];
-          /**
-           * Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemExpiration` API schema.
-           */
           expiration?: GetMicrofrontendsInGroupResponseProjectsItemExpiration;
           features?: {
             webAnalytics?: boolean;
@@ -3563,14 +3530,8 @@ export function getMicrofrontendsInGroup(
             withCache?: boolean;
             [key: string]: any;
           }[];
-          /**
-           * Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemLink` API schema.
-           */
           link?: GetMicrofrontendsInGroupResponseProjectsItemLink;
           live?: boolean;
-          /**
-           * Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemMicrofrontends` API schema.
-           */
           microfrontends?: GetMicrofrontendsInGroupResponseProjectsItemMicrofrontends;
           name: string;
           nodeVersion:
@@ -5407,9 +5368,6 @@ export function getMicrofrontendsInGroup(
           transferredFromAccountId?: string;
           transferStartedAt?: number;
           transferToAccountId?: string;
-          /**
-           * Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemTrustedIps` API schema.
-           */
           trustedIps?: GetMicrofrontendsInGroupResponseProjectsItemTrustedIps | null;
           trustedSources?: {
             /**
@@ -5544,12 +5502,12 @@ export function getMicrofrontendsInGroup(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["projects"]);
               checkItems(value, path, "projects", (value, path) => {
                 requireFields(value, path, [
@@ -6191,9 +6149,6 @@ export function getMicrofrontendsInGroup(
                   }[]
                 | null;
               createdAt?: number;
-              /**
-               * Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemCreator` API schema.
-               */
               creator?: GetMicrofrontendsInGroupResponseProjectsItemCreator;
               crons?: {
                 definitions: {
@@ -6454,9 +6409,6 @@ export function getMicrofrontendsInGroup(
                 action: "accept" | "cancel" | "delete" | (string & {});
                 dismissedAt: number;
                 key: string;
-                /**
-                 * Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemDismissedToastsItemValue` API schema.
-                 */
                 value: GetMicrofrontendsInGroupResponseProjectsItemDismissedToastsItemValue | null;
                 [key: string]: any;
               }[];
@@ -6467,9 +6419,6 @@ export function getMicrofrontendsInGroup(
               env?: {
                 comment?: string;
                 configurationId?: string | null;
-                /**
-                 * Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHint` API schema.
-                 */
                 contentHint?: GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHint | null;
                 createdAt?: number;
                 createdBy?: string | null;
@@ -6516,9 +6465,6 @@ export function getMicrofrontendsInGroup(
                 vsmValue?: string;
                 [key: string]: any;
               }[];
-              /**
-               * Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemExpiration` API schema.
-               */
               expiration?: GetMicrofrontendsInGroupResponseProjectsItemExpiration;
               features?: {
                 webAnalytics?: boolean;
@@ -6802,14 +6748,8 @@ export function getMicrofrontendsInGroup(
                 withCache?: boolean;
                 [key: string]: any;
               }[];
-              /**
-               * Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemLink` API schema.
-               */
               link?: GetMicrofrontendsInGroupResponseProjectsItemLink;
               live?: boolean;
-              /**
-               * Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemMicrofrontends` API schema.
-               */
               microfrontends?: GetMicrofrontendsInGroupResponseProjectsItemMicrofrontends;
               name: string;
               nodeVersion:
@@ -8654,9 +8594,6 @@ export function getMicrofrontendsInGroup(
               transferredFromAccountId?: string;
               transferStartedAt?: number;
               transferToAccountId?: string;
-              /**
-               * Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemTrustedIps` API schema.
-               */
               trustedIps?: GetMicrofrontendsInGroupResponseProjectsItemTrustedIps | null;
               trustedSources?: {
                 /**

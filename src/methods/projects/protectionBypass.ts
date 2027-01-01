@@ -155,9 +155,9 @@ export function updateProjectProtectionBypass(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           checkField(value, path, "protectionBypass", (value, path) => {
             checkOtherFields(value, path, (value, path) => {
               if (typeof value === "object") {

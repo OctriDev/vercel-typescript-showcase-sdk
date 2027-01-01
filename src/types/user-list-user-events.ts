@@ -13,41 +13,17 @@ import { checkUserEventPrincipal, checkUserEventViaItem } from "./user-event-pri
  * The payload of the event, if requested.
  */
 export interface DeploymentCheckUpdatedPayload {
-  /**
-   * Required `string` value serialized in the `checkId` wire field.
-   */
   checkId: string;
-  /**
-   * Required `string` value serialized in the `checkName` wire field.
-   */
   checkName: string;
-  /**
-   * Optional object value serialized in the `next` wire field.
-   */
   next?: {
-    /**
-     * Required array value serialized in the `targets` wire field.
-     */
     targets: string[];
     [key: string]: any;
   };
-  /**
-   * Optional object value serialized in the `previous` wire field.
-   */
   previous?: {
-    /**
-     * Required array value serialized in the `targets` wire field.
-     */
     targets: string[];
     [key: string]: any;
   };
-  /**
-   * Required `string` value serialized in the `projectId` wire field.
-   */
   projectId: string;
-  /**
-   * Required `string` value serialized in the `projectName` wire field.
-   */
   projectName: string;
   [key: string]: any;
 }
@@ -147,13 +123,7 @@ export interface UserEvent {
    * @example "uev_bfmMjiMnXfnPbT97dGdpJbCN"
    */
   id: string;
-  /**
-   * Optional API value serialized in the `payload` wire field.
-   */
   payload?: UserEventPayload;
-  /**
-   * Optional API value serialized in the `principal` wire field.
-   */
   principal?: UserEventPrincipal;
   /**
    * The ID of the principal who generated the event. The principal is typically a user, but it
@@ -161,9 +131,6 @@ export interface UserEvent {
    * acting party, and so {@link viaIds} should be checked as well.
    */
   principalId: string;
-  /**
-   * Optional `string` value serialized in the `requestId` wire field.
-   */
   requestId?: string;
   /**
    * The ID of the session that the principal's token belongs to, when it belongs to one.
@@ -915,25 +882,10 @@ export interface UserEvent {
    * Metadata for {@link userId}.
    */
   user?: {
-    /**
-     * Required `string` value serialized in the `avatar` wire field.
-     */
     avatar: string;
-    /**
-     * Required `string` value serialized in the `email` wire field.
-     */
     email: string;
-    /**
-     * Optional `string` value serialized in the `slug` wire field.
-     */
     slug?: string;
-    /**
-     * Required `string` value serialized in the `uid` wire field.
-     */
     uid: string;
-    /**
-     * Required `string` value serialized in the `username` wire field.
-     */
     username: string;
     [key: string]: any;
   };

@@ -23,53 +23,20 @@ export interface AuthUser {
      * Whether this user can cancel their optional Account Update flow.
      */
     canOptOut: boolean;
-    /**
-     * Required array value serialized in the `managedTeams` wire field.
-     */
     managedTeams: {
-      /**
-       * Required `string` value serialized in the `avatar` wire field.
-       */
       avatar: string | null;
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
-      /**
-       * Required `string` value serialized in the `slug` wire field.
-       */
       slug: string;
-      /**
-       * Required `string` value serialized in the `teamId` wire field.
-       */
       teamId: string;
-      /**
-       * Required `string` value serialized in the `workEmail` wire field.
-       */
       workEmail: string;
       [key: string]: any;
     }[];
-    /**
-     * Optional object value serialized in the `organization` wire field.
-     */
     organization?: {
-      /**
-       * Required `string` value serialized in the `id` wire field.
-       */
       id: string;
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
-      /**
-       * Required `string` value serialized in the `slug` wire field.
-       */
       slug: string;
       [key: string]: any;
     };
-    /**
-     * Required array value serialized in the `verifiedEmuDomains` wire field.
-     */
     verifiedEmuDomains: string[];
     [key: string]: any;
   };
@@ -77,21 +44,9 @@ export interface AuthUser {
    * set of dashboard view preferences (cards or list) per scopeId
    */
   activeDashboardViews?: {
-    /**
-     * Optional enumerated value serialized in the `favoritesViewPreference` wire field.
-     */
     favoritesViewPreference?: "closed" | "open" | null | (string & {});
-    /**
-     * Optional enumerated value serialized in the `recentsViewPreference` wire field.
-     */
     recentsViewPreference?: "closed" | "open" | null | (string & {});
-    /**
-     * Required `string` value serialized in the `scopeId` wire field.
-     */
     scopeId: string;
-    /**
-     * Optional enumerated value serialized in the `viewPreference` wire field.
-     */
     viewPreference?: "cards" | "list" | null | (string & {});
     [key: string]: any;
   }[];
@@ -115,9 +70,6 @@ export interface AuthUser {
    * data cache settings
    */
   dataCache?: {
-    /**
-     * Optional enumerated value serialized in the `excessBillingEnabled` wire field.
-     */
     excessBillingEnabled?: boolean;
     [key: string]: any;
   };
@@ -129,23 +81,11 @@ export interface AuthUser {
    * A record of when, under a certain scopeId, a toast was dismissed
    */
   dismissedToasts?: {
-    /**
-     * Required array value serialized in the `dismissals` wire field.
-     */
     dismissals: {
-      /**
-       * Required `number` value serialized in the `createdAt` wire field.
-       */
       createdAt: number;
-      /**
-       * Required `string` value serialized in the `scopeId` wire field.
-       */
       scopeId: string;
       [key: string]: any;
     }[];
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
     name: string;
     [key: string]: any;
   }[];
@@ -159,13 +99,7 @@ export interface AuthUser {
    * A list of projects and spaces across teams that a user has marked as a favorite.
    */
   favoriteProjectsAndSpaces?: {
-    /**
-     * Required `string` value serialized in the `projectId` wire field.
-     */
     projectId: string;
-    /**
-     * Required `string` value serialized in the `teamId` wire field.
-     */
     teamId: string;
     [key: string]: any;
   }[];
@@ -177,39 +111,15 @@ export interface AuthUser {
      * Client-facing view of the `speedInsightsFree` ingestion block. The dashboard needs `blockReason` to tell usage pauses apart from admin blocks.
      */
     speedInsightsFree?: {
-      /**
-       * Optional `number` value serialized in the `blockedFrom` wire field.
-       */
       blockedFrom?: number;
-      /**
-       * Optional `number` value serialized in the `blockedUntil` wire field.
-       */
       blockedUntil?: number;
-      /**
-       * Required enumerated value serialized in the `blockReason` wire field.
-       */
       blockReason: "admin_override" | "hard_blocked" | "limits_exceeded" | (string & {});
-      /**
-       * Required enumerated value serialized in the `isCurrentlyBlocked` wire field.
-       */
       isCurrentlyBlocked: boolean;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `webAnalytics` wire field.
-     */
     webAnalytics?: {
-      /**
-       * Optional `number` value serialized in the `blockedFrom` wire field.
-       */
       blockedFrom?: number;
-      /**
-       * Optional `number` value serialized in the `blockedUntil` wire field.
-       */
       blockedUntil?: number;
-      /**
-       * Required enumerated value serialized in the `isCurrentlyBlocked` wire field.
-       */
       isCurrentlyBlocked: boolean;
       [key: string]: any;
     };
@@ -225,17 +135,8 @@ export interface AuthUser {
    * @example "AEIIDYVk59zbFF2Sxfyxxmua"
    */
   id: string;
-  /**
-   * Optional API value serialized in the `importFlowGitNamespace` wire field.
-   */
   importFlowGitNamespace?: string | number | null;
-  /**
-   * Optional API value serialized in the `importFlowGitNamespaceId` wire field.
-   */
   importFlowGitNamespaceId?: string | number | null;
-  /**
-   * Optional enumerated value serialized in the `importFlowGitProvider` wire field.
-   */
   importFlowGitProvider?:
     | "bitbucket"
     | "cursor-origin"
@@ -260,17 +161,8 @@ export interface AuthUser {
    * @example "John Doe"
    */
   name: string | null;
-  /**
-   * Optional array value serialized in the `preferredScopesAndGitNamespaces` wire field.
-   */
   preferredScopesAndGitNamespaces?: {
-    /**
-     * Required API value serialized in the `gitNamespaceId` wire field.
-     */
     gitNamespaceId: string | number | null;
-    /**
-     * Required `string` value serialized in the `scopeId` wire field.
-     */
     scopeId: string;
     [key: string]: any;
   }[];
@@ -278,9 +170,6 @@ export interface AuthUser {
    * remote caching settings
    */
   remoteCaching?: {
-    /**
-     * Optional enumerated value serialized in the `enabled` wire field.
-     */
     enabled?: boolean;
     [key: string]: any;
   };
@@ -452,13 +341,7 @@ export interface AuthUser {
    * When the User account has been "soft blocked", this property will contain the date when the restriction was enacted, and the identifier for why.
    */
   softBlock: {
-    /**
-     * Required `number` value serialized in the `blockedAt` wire field.
-     */
     blockedAt: number;
-    /**
-     * Optional enumerated value serialized in the `blockedDueToOverageType` wire field.
-     */
     blockedDueToOverageType?:
       | "analyticsUsage"
       | "artifacts"
@@ -500,9 +383,6 @@ export interface AuthUser {
       | "wafRateLimitRequest"
       | "webAnalyticsEvent"
       | (string & {});
-    /**
-     * Required enumerated value serialized in the `reason` wire field.
-     */
     reason:
       | "BLOCKED_FOR_PLATFORM_ABUSE"
       | "DOMAIN_OWNER_DELETION_REQUEST"

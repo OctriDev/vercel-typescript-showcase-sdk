@@ -59,7 +59,7 @@ export function listDrives(
 }> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 50 });
       }
 
@@ -90,9 +90,9 @@ export function listDrives(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["drives", "pagination"]);
           checkItems(value, path, "drives", checkDrive);
           checkField(value, path, "pagination", (value, path) => {
@@ -160,9 +160,9 @@ export function getDrive(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["drive"]);
           checkField(value, path, "drive", checkDrive);
         }),
@@ -258,9 +258,9 @@ export function getOrCreateDrive(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["drive"]);
           checkField(value, path, "drive", checkDrive);
         }),
@@ -325,9 +325,9 @@ export function deleteDrive(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["drive"]);
           checkField(value, path, "drive", checkDrive);
         }),
@@ -400,9 +400,9 @@ export function forkDrive(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["drive"]);
           checkField(value, path, "drive", checkDrive);
         }),

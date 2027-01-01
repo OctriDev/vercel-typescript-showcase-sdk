@@ -80,11 +80,11 @@ export function recordEvents(
 ): SdkPromise<void> {
   return sdkPromise(
     async () => {
-      if (xArtifactClientCi != null) {
+      if (xArtifactClientCi !== undefined) {
         validateLength("x-artifact-client-ci", xArtifactClientCi, { max: 50 });
       }
 
-      if (xArtifactClientInteractive != null) {
+      if (xArtifactClientInteractive !== undefined) {
         validateRange("x-artifact-client-interactive", xArtifactClientInteractive, {
           min: 0,
           max: 1,
@@ -150,7 +150,7 @@ export function status(
         },
         config,
       }),
-    (_resp) => sdkDecode(_resp, () => checkResponse(_resp.data, checkStatusResponse)),
+    (response) => sdkDecode(response, () => checkResponse(response.data, checkStatusResponse)),
   );
 }
 
@@ -212,26 +212,26 @@ export function uploadArtifact(
 }> {
   return sdkPromise(
     async () => {
-      if (xArtifactClientCi != null) {
+      if (xArtifactClientCi !== undefined) {
         validateLength("x-artifact-client-ci", xArtifactClientCi, { max: 50 });
       }
 
-      if (xArtifactClientInteractive != null) {
+      if (xArtifactClientInteractive !== undefined) {
         validateRange("x-artifact-client-interactive", xArtifactClientInteractive, {
           min: 0,
           max: 1,
         });
       }
 
-      if (xArtifactTag != null) {
+      if (xArtifactTag !== undefined) {
         validateLength("x-artifact-tag", xArtifactTag, { max: 600 });
       }
 
-      if (xArtifactSha != null) {
+      if (xArtifactSha !== undefined) {
         validateLength("x-artifact-sha", xArtifactSha, { max: 200 });
       }
 
-      if (xArtifactDirtyHash != null) {
+      if (xArtifactDirtyHash !== undefined) {
         validateLength("x-artifact-dirty-hash", xArtifactDirtyHash, { max: 200 });
       }
 
@@ -264,9 +264,9 @@ export function uploadArtifact(
         config,
       });
     },
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["urls"]);
         }),
       ),
@@ -305,11 +305,11 @@ export function downloadArtifact(
 ): SdkDownload {
   return sdkDownload(
     async (responseDecoder) => {
-      if (xArtifactClientCi != null) {
+      if (xArtifactClientCi !== undefined) {
         validateLength("x-artifact-client-ci", xArtifactClientCi, { max: 50 });
       }
 
-      if (xArtifactClientInteractive != null) {
+      if (xArtifactClientInteractive !== undefined) {
         validateRange("x-artifact-client-interactive", xArtifactClientInteractive, {
           min: 0,
           max: 1,
@@ -459,9 +459,9 @@ export function artifactQuery(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           checkOtherFields(value, path, (value, path) => {
             if (typeof value === "object") {
               checkFirstFit(value, path, [
@@ -521,9 +521,9 @@ export function deleteAllArtifacts(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["deletedCount"]);
         }),
       ),

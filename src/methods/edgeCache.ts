@@ -89,7 +89,7 @@ export function dangerouslyDeleteByTags(
 ): SdkPromise<void> {
   return sdkPromise(
     async () => {
-      if (revalidationDeadlineSeconds != null) {
+      if (revalidationDeadlineSeconds !== undefined) {
         validateRange("revalidationDeadlineSeconds", revalidationDeadlineSeconds, {
           min: 0,
           max: 31536000,
@@ -205,7 +205,7 @@ export function dangerouslyDeleteBySrcImages(
     async () => {
       validateItems("srcImages", srcImages, { min: 1, max: 8 });
 
-      if (revalidationDeadlineSeconds != null) {
+      if (revalidationDeadlineSeconds !== undefined) {
         validateRange("revalidationDeadlineSeconds", revalidationDeadlineSeconds, {
           min: 0,
           max: 31536000,

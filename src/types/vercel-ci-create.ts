@@ -3,21 +3,9 @@
 
 import { type ResponseCheck, checkField, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `CreateVercelCiTaskAnalysisInternalServerError` API schema.
- */
 export interface CreateVercelCiTaskAnalysisInternalServerError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };
@@ -32,21 +20,9 @@ export const checkCreateVercelCiTaskAnalysisInternalServerError: ResponseCheck =
   });
 };
 
-/**
- * Typed representation of the `CreateVercelCiTaskAnalysisPermissionDeniedError` API schema.
- */
 export interface CreateVercelCiTaskAnalysisPermissionDeniedError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };
@@ -64,29 +40,11 @@ export const checkCreateVercelCiTaskAnalysisPermissionDeniedError: ResponseCheck
   });
 };
 
-/**
- * Typed representation of the `CreateVercelCiTaskAnalysisRateLimitError` API schema.
- */
 export interface CreateVercelCiTaskAnalysisRateLimitError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
     name: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
-    /**
-     * Required `number` value serialized in the `limit` wire field.
-     */
     limit: number;
     [key: string]: any;
   };
@@ -101,21 +59,9 @@ export const checkCreateVercelCiTaskAnalysisRateLimitError: ResponseCheck = (val
   });
 };
 
-/**
- * Typed representation of the `CreateVercelCiTaskAnalysisUnauthorizedError` API schema.
- */
 export interface CreateVercelCiTaskAnalysisUnauthorizedError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };
@@ -130,21 +76,9 @@ export const checkCreateVercelCiTaskAnalysisUnauthorizedError: ResponseCheck = (
   });
 };
 
-/**
- * Typed representation of the `CreateVercelCiTaskConfigurationPullRequestInternalServerError` API schema.
- */
 export interface CreateVercelCiTaskConfigurationPullRequestInternalServerError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };
@@ -162,21 +96,9 @@ export const checkCreateVercelCiTaskConfigurationPullRequestInternalServerError:
   });
 };
 
-/**
- * Typed representation of the `CreateVercelCiTaskConfigurationPullRequestPermissionDeniedError` API schema.
- */
 export interface CreateVercelCiTaskConfigurationPullRequestPermissionDeniedError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };
@@ -194,29 +116,11 @@ export const checkCreateVercelCiTaskConfigurationPullRequestPermissionDeniedErro
   });
 };
 
-/**
- * Typed representation of the `CreateVercelCiTaskConfigurationPullRequestRateLimitError` API schema.
- */
 export interface CreateVercelCiTaskConfigurationPullRequestRateLimitError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
     name: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
-    /**
-     * Required `number` value serialized in the `limit` wire field.
-     */
     limit: number;
     [key: string]: any;
   };
@@ -234,21 +138,9 @@ export const checkCreateVercelCiTaskConfigurationPullRequestRateLimitError: Resp
   });
 };
 
-/**
- * Typed representation of the `CreateVercelCiTaskConfigurationPullRequestUnauthorizedError` API schema.
- */
 export interface CreateVercelCiTaskConfigurationPullRequestUnauthorizedError {
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string;
     [key: string]: any;
   };

@@ -37,7 +37,7 @@ export function getEdgeConfigSchema(
         },
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -80,7 +80,7 @@ export function patchEdgeConfigSchema(
         },
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
